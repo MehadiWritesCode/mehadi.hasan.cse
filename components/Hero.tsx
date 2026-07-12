@@ -65,9 +65,31 @@ export default function Hero() {
           {/* ── Text ── */}
           <div>
             {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2.5 border border-black/10 rounded-full px-4 py-1.5 mb-10 opacity-0 animate-fadeUp delay-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-mono-custom text-[11px] text-black/40 tracking-[0.15em] uppercase">
+            <div
+              className="
+    relative overflow-hidden
+    inline-flex items-center gap-2.5
+    px-5 py-2
+    mb-10
+    rounded-full
+
+    bg-black/[0.03]
+    backdrop-blur-xl
+    border border-black/10
+
+    shadow-[0_4px_20px_rgba(0,0,0,0.06)]
+    opacity-0 animate-fadeUp delay-1
+  "
+            >
+              {/* Gloss */}
+              <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/70 via-white/20 to-transparent pointer-events-none" />
+
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70 animate-ping"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+              </span>
+
+              <span className="relative font-mono-custom text-[11px] tracking-[0.15em] uppercase text-black/60">
                 Available for opportunities
               </span>
             </div>

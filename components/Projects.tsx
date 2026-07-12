@@ -25,7 +25,7 @@ export default function Projects() {
       <div className="max-w-5xl mx-auto px-8 lg:px-16">
         {/* Label */}
         <div className="flex items-center gap-4 mb-16">
-          <span className="font-mono-custom text-[11px] text-black/30 uppercase tracking-[0.25em]">
+          <span className="font-mono-custom text-[11px] text-black/45 uppercase tracking-[0.25em]">
             04 — Projects
           </span>
           <div className="flex-1 h-px bg-black/[0.07]" />
@@ -36,7 +36,7 @@ export default function Projects() {
             <h2 className="font-display font-semibold text-[clamp(1.9rem,3.5vw,2.8rem)] text-black leading-[1.15]">
               Small but mine.
             </h2>
-            <p className="text-black/35 mt-2 text-[13px] leading-relaxed max-w-sm">
+            <p className="text-black/50 mt-2 text-[13px] leading-relaxed max-w-sm">
               Not a lot — but every line is something I actually cared about
               building.
             </p>
@@ -45,7 +45,7 @@ export default function Projects() {
             href="https://github.com/MehadiWritesCode"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-2 text-[13px] text-black/35 hover:text-black transition-colors font-medium"
+            className="hidden md:inline-flex items-center gap-2 text-[13px] text-black/50 hover:text-black transition-colors font-medium"
           >
             <GithubIcon size={14} />
             All on GitHub
@@ -61,7 +61,7 @@ export default function Projects() {
               className={`px-5 py-2 rounded-lg text-[13px] font-medium transition-all duration-200 ${
                 activeTab === tab.key
                   ? "bg-white text-black shadow-sm border border-black/[0.08]"
-                  : "text-black/40 hover:text-black/70"
+                  : "text-black/55 hover:text-black/80"
               }`}
             >
               {tab.label}
@@ -71,7 +71,7 @@ export default function Projects() {
 
         {/* Grid */}
         {filtered.length === 0 ? (
-          <p className="text-black/30 text-sm py-16 text-center">
+          <p className="text-black/45 text-sm py-16 text-center">
             No projects in this category yet.
           </p>
         ) : (
@@ -92,7 +92,7 @@ export default function Projects() {
                 {/* Top row */}
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono-custom text-[11px] text-black/20 uppercase tracking-[0.2em]">
+                    <span className="font-mono-custom text-[11px] text-black/35 uppercase tracking-[0.2em]">
                       {p.num}
                     </span>
                     {activeTab === "others" && p.stars !== undefined && (
@@ -114,7 +114,7 @@ export default function Projects() {
                       href={p.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-7 h-7 flex items-center justify-center rounded-lg border border-black/[0.08] text-black/30 hover:text-black hover:border-black/20 transition-all"
+                      className="w-7 h-7 flex items-center justify-center rounded-lg border border-black/[0.08] text-black/45 hover:text-black hover:border-black/20 transition-all"
                     >
                       <GithubIcon size={13} />
                     </Link>
@@ -123,7 +123,7 @@ export default function Projects() {
                         href={p.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-7 h-7 flex items-center justify-center rounded-lg border border-black/[0.08] text-black/30 hover:text-black hover:border-black/20 transition-all"
+                        className="w-7 h-7 flex items-center justify-center rounded-lg border border-black/[0.08] text-black/45 hover:text-black hover:border-black/20 transition-all"
                       >
                         <ArrowUpRight size={13} />
                       </Link>
@@ -134,7 +134,7 @@ export default function Projects() {
                 <h3 className="font-display font-semibold text-xl text-black mb-3">
                   {p.title}
                 </h3>
-                <p className="text-black/40 text-[13px] leading-relaxed mb-6">
+                <p className="text-black/55 text-[13px] leading-relaxed mb-6">
                   {p.description}
                 </p>
 

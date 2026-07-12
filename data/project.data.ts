@@ -14,9 +14,9 @@ export type Project = {
 };
 
 export const TABS: { key: Tab; label: string }[] = [
-  { key: "favs", label: "⭐ My Favs" },
-  { key: "saas", label: "SaaS" },
-  { key: "others", label: "Others" },
+  { key: "favs", label: "⭐ Top Picks" },
+  { key: "saas", label: "Solid Builds" },
+  { key: "others", label: "The Rest" },
 ];
 
 export const ACCENT_COLORS = [
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     live: "https://nixbird.com",
     featured: true,
     inProgress: false,
-    cats: ["favs", "saas"],
+    cats: ["favs"],
   },
   {
     num: "02",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     live: "",
     featured: true,
     inProgress: false,
-    cats: ["favs"],
+    cats: ["saas"],
   },
   {
     num: "04",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     live: "https://xonexa-client.vercel.app",
     featured: true,
     inProgress: false,
-    cats: ["favs", "saas"],
+    cats: ["saas"],
   },
   {
     num: "05",
@@ -125,7 +125,7 @@ export const projects: Project[] = [
     live: "https://space-viz.netlify.app",
     featured: true,
     inProgress: false,
-    cats: ["favs"],
+    cats: ["saas"],
   },
   {
     num: "06",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     ],
     github:
       "https://github.com/MehadiWritesCode/Citizen-Govt-Connection-Platform",
-    live: "",
+    live: "https://cgcp-bd.vercel.app",
     featured: true,
     inProgress: true,
     cats: ["favs"],
@@ -201,5 +201,27 @@ export const projects: Project[] = [
     inProgress: false,
     cats: ["others"],
     stars: 4,
+  },
+  {
+    num: "11",
+    title: "VaultGuard",
+    description:
+      "Zero-knowledge, end-to-end encrypted password manager with client-side AES-256 encryption for passwords, notes, and cards.",
+    tags: [
+      "Nextjs",
+      "typescript",
+      "supabase",
+      "Oauth",
+      "AES-256",
+      "crypto-js",
+      "Tailwind",
+      "netlify",
+      "RLS",
+    ],
+    github: "https://github.com/MehadiWritesCode/smart-password-manager",
+    live: "https://smart-password-manager.netlify.app/auth/login",
+    featured: true,
+    inProgress: false,
+    cats: ["saas"],
   },
 ];

@@ -130,7 +130,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="group flex items-center gap-4 p-4 rounded-2xl border border-black/[0.08] hover:border-black hover:bg-black hover:shadow-none transition-all duration-200"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-black/[0.04] group-hover:bg-white/10 flex items-center justify-center transition-colors flex-shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-black/[0.04] group-hover:bg-white/10 text-black/50 group-hover:text-white flex items-center justify-center transition-colors flex-shrink-0">
                     <Icon size={15} />
                   </div>
                   <div>
