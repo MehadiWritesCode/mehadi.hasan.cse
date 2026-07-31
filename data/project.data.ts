@@ -269,7 +269,7 @@ export const projects: Project[] = [
       "Linux",
       "GCC",
     ],
-    github: "https://github.com/MehadiWritesCode/ShiftC",
+    github: "https://github.com/MehadiWritesCode/shiftC",
     live: "",
     featured: true,
     inProgress: true,
