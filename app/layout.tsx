@@ -1,50 +1,82 @@
-import type { Metadata } from 'next'
-import './globals.css'
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://mehadihassan.netlify.app'),
+  metadataBase: new URL("https://mehadihassan.netlify.app"),
   title: {
-    default: 'Mehadi Hasan | Full Stack Developer',
-    template: '%s | Mehadi Hasan',
+    default: "Mehadi Hasan | Full Stack Developer",
+    template: "%s | Mehadi Hasan",
   },
   description:
-    'CSE Student & Full Stack Developer from Bangladesh. Building web apps with Next.js, React, Node.js, Supabase and more.',
+    "CSE Student & Full Stack Developer from Bangladesh. Building web apps with Next.js, React, Node.js, Supabase and more.",
   keywords: [
-    'Mehadi Hasan',
-    'Full Stack Developer',
-    'CSE Student',
-    'Next.js Developer',
-    'React Developer',
-    'Bangladesh Developer',
-    'Web Developer Bangladesh',
+    "Mehadi Hasan",
+    "Full Stack Developer",
+    "CSE Student",
+    "Next.js Developer",
+    "React Developer",
+    "Bangladesh Developer",
+    "Web Developer Bangladesh",
   ],
-  authors: [{ name: 'Mehadi Hasan', url: 'https://mehadihassan.netlify.app' }],
-  creator: 'Mehadi Hasan',
+  authors: [{ name: "Mehadi Hasan", url: "https://mehadihassan.netlify.app" }],
+  creator: "Mehadi Hasan",
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://mehadihassan.netlify.app',
-    title: 'Mehadi Hasan | Full Stack Developer',
-    description: 'CSE Student & Full Stack Developer from Bangladesh.',
-    siteName: 'Mehadi Hasan Portfolio',
-    images: [{ url: '/my_image.jpg', width: 1200, height: 630, alt: 'Mehadi Hasan Portfolio' }],
+    type: "website",
+    locale: "en_US",
+    url: "https://mehadihassan.netlify.app",
+    title: "Mehadi Hasan | Full Stack Developer",
+    description: "CSE Student & Full Stack Developer from Bangladesh.",
+    siteName: "Mehadi Hasan Portfolio",
+    images: [
+      {
+        url: "/my_image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Mehadi Hasan Portfolio",
+      },
+    ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Mehadi Hasan | Full Stack Developer',
-    description: 'CSE Student & Full Stack Developer from Bangladesh.',
-    images: ['/og-image.png'],
+    card: "summary_large_image",
+    title: "Mehadi Hasan | Full Stack Developer",
+    description: "CSE Student & Full Stack Developer from Bangladesh.",
+    images: ["/og-image.png"],
   },
   robots: { index: true, follow: true },
-  alternates: { canonical: 'https://mehadihassan.netlify.app' },
-}
+  alternates: { canonical: "https://mehadihassan.netlify.app" },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Mehadi Hasan",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icons/icon-180x180.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: ["/icons/favicon.ico"],
+  },
+};
 
-export default function RootLayout({ children }: { children: React.ReactNode }){
+export const viewport: Viewport = {
+  themeColor: "#8B0020",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         {children}
       </body>
     </html>
-  )
+  );
 }
