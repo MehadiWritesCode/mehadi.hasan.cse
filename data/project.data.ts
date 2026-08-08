@@ -323,4 +323,27 @@ export const projects: Project[] = [
     inProgress: false,
     cats: ["favs"],
   },
+  {
+    num: "16",
+    title: "Keyra",
+    description:
+      "Zero-knowledge password manager with client-side AES-256-GCM encryption and Argon2id key derivation — features file uploads, trash/recycle, folder organization, and full account management, built on Next.js and Supabase.",
+    tags: [
+      "Nextjs",
+      "TypeScript",
+      "Tailwind",
+      "Supabase",
+      "Google-Auth",
+      "Zero-Knowledge-Encryption",
+      "AES-256-GCM",
+      "Argon2id",
+      "Zustand",
+      "Full-Stack",
+    ],
+    github: "https://github.com/MehadiWritesCode/keyra",
+    live: "",
+    featured: true,
+    inProgress: false,
+    cats: ["favs"],
+  },
 ];
