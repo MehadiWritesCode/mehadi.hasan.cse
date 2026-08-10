@@ -4,7 +4,7 @@
 
 **My personal developer portfolio — built with Next.js 15 and Tailwind CSS.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-mehadihasan.netlify.app-black?style=for-the-badge&logo=netlify)](https://mehadihassan.netlify.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-mehadi-hasan-cse.netlify.app-black?style=for-the-badge&logo=netlify)](https://mehadihassan.netlify.app)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)](https://typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com)
@@ -34,14 +34,14 @@ This is my personal portfolio website where I showcase my projects, skills, and 
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 15 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Icons | Lucide React |
-| Images | next/image |
-| Deployment | Netlify |
+| Layer      | Technology              |
+| ---------- | ----------------------- |
+| Framework  | Next.js 15 (App Router) |
+| Language   | TypeScript              |
+| Styling    | Tailwind CSS v4         |
+| Icons      | Lucide React            |
+| Images     | next/image              |
+| Deployment | Netlify                 |
 
 ---
 
