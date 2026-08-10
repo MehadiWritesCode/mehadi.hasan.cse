@@ -1,248 +1,223 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { ArrowUpRight, Download } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
-/* ── Icons ──────────────────────────────────────────────────────────────── */
-const IconFilm = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-    <rect
-      x="2"
-      y="4"
-      width="16"
-      height="12"
-      rx="2"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    />
-    <path
-      d="M2 7h16M2 13h16M6 4v3M10 4v3M14 4v3M6 13v3M10 13v3M14 13v3"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-const IconGamepad = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-    <path
-      d="M3 8c0-2.2 1.8-4 4-4h6c2.2 0 4 1.8 4 4v1l1 5c.2 1-.6 2-1.6 2s-1.8-.6-2.2-1.5L13.5 14h-7l-.7 1.5C5.4 16.4 4.6 17 3.6 17S1.8 16 2 15l1-5V8z"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M7.5 9v1.5M6.5 10h2M12.5 9.5h1M13 9v1"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-const IconBook = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-    <path
-      d="M4 3h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M15 14H5M7 3v11"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-/* ── Data ───────────────────────────────────────────────────────────────── */
-type HobbyItem = { label: string; sub?: string };
-type HobbyBlock = {
-  id: string;
-  category: string;
-  tag: string;
-  icon: React.ReactNode;
-  items: HobbyItem[];
-};
-
-const hobbies: HobbyBlock[] = [
-  {
-    id: "movies",
-    category: "Movies & Series",
-    tag: "Cinephile",
-    icon: <IconFilm />,
-    items: [
-      { label: "Fantasy", sub: "Favourite genre" },
-      { label: "Gothic Horror", sub: "Dark atmosphere" },
-      { label: "Sci-Fi", sub: "Mind-bending" },
-      { label: "Animated", sub: "Art direction" },
-      { label: "Web Series", sub: "Binge-worthy" },
-    ],
-  },
-  {
-    id: "gaming",
-    category: "Competitive Gaming",
-    tag: "Gamer",
-    icon: <IconGamepad />,
-    items: [
-      { label: "Free Fire", sub: "BR" },
-      { label: "Call of Duty: Mobile", sub: "FPS" },
-      { label: "MLBB", sub: "MOBA" },
-      { label: "League of Legends", sub: "MOBA" },
-      { label: "Clash of Clans", sub: "Strategy" },
-    ],
-  },
-  {
-    id: "books",
-    category: "Books & Reading",
-    tag: "Reader",
-    icon: <IconBook />,
-    items: [
-      { label: "The Laws of Human Nature", sub: "Psychology" },
-      { label: "Influence", sub: "Persuasion" },
-      { label: "The 48 Laws of Power", sub: "Dark psychology" },
-      { label: "Manufacturing Consent", sub: "Media & power" },
-      { label: "The Gift of Fear", sub: "Intuition" },
-      { label: "A Brief History of Time", sub: "Science" },
-      { label: "Thinking, Fast and Slow", sub: "Cognitive sci." },
-      { label: "The Dictator's Handbook", sub: "Political sci." },
-    ],
-  },
+const roles = [
+  "Full Stack Developer",
+  "CSE Student",
+  "UI Enthusiast",
+  "Open Source Builder",
 ];
 
-/* ── Fade-in hook ───────────────────────────────────────────────────────── */
-function useFadeIn() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.12 },
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, []);
-  return { ref, visible };
-}
+export default function Hero() {
+  const roleRef = useRef<HTMLSpanElement>(null);
 
-/* ── Card ───────────────────────────────────────────────────────────────── */
-function HobbyCard({ block, delay }: { block: HobbyBlock; delay: number }) {
-  const { ref, visible } = useFadeIn();
+  useEffect(() => {
+    let i = 0,
+      charIdx = 0,
+      deleting = false;
+    const tick = () => {
+      const cur = roles[i % roles.length];
+      if (roleRef.current)
+        roleRef.current.textContent = deleting
+          ? cur.substring(0, charIdx--)
+          : cur.substring(0, charIdx++);
+      if (!deleting && charIdx > cur.length)
+        setTimeout(() => {
+          deleting = true;
+        }, 1800);
+      else if (deleting && charIdx < 0) {
+        deleting = false;
+        i++;
+      }
+      setTimeout(tick, deleting ? 45 : 90);
+    };
+    tick();
+  }, []);
 
   return (
-    <div
-      ref={ref}
-      className="group bg-white border border-black/[0.08] rounded-2xl p-7 flex flex-col gap-6 hover:border-black/25 hover:shadow-sm transition-all duration-300"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(18px)",
-        transition: `opacity 0.5s ease ${delay}ms, transform 0.5s ease ${delay}ms, border-color 0.2s, box-shadow 0.2s`,
-      }}
+    <section
+      id="home"
+      className="lg:ml-[240px] min-h-screen flex flex-col justify-center relative overflow-hidden pt-16 lg:pt-0 bg-white dark:bg-black"
     >
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl border border-black/[0.08] flex items-center justify-center text-black/60 group-hover:text-black group-hover:border-black/25 transition-all duration-200">
-          {block.icon}
-        </div>
-        <div>
-          <h3 className="text-[14px] font-semibold text-black leading-none">
-            {block.category}
-          </h3>
-          <span className="text-[10px] text-black/50 uppercase tracking-[0.18em] font-medium mt-1 block">
-            {block.tag}
-          </span>
+      {/* Subtle grid background */}
+      <div
+        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
+        style={{
+          backgroundImage:
+            "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      />
+
+      {/* Accent blob top-right */}
+      <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-black/[0.025] dark:bg-white/[0.04] blur-3xl pointer-events-none" />
+
+      {/* Large ghosted number */}
+      <span className="absolute right-8 bottom-10 font-display font-bold text-[200px] leading-none text-black/[0.025] dark:text-white/[0.04] select-none pointer-events-none hidden lg:block">
+        01
+      </span>
+
+      <div className="max-w-5xl mx-auto px-8 lg:px-16 w-full py-16">
+        <div className="grid lg:grid-cols-[1fr_360px] gap-16 items-center">
+          {/* ── Text ── */}
+          <div>
+            {/* Eyebrow badge */}
+            <div
+              className="
+    relative overflow-hidden
+    inline-flex items-center gap-2.5
+    px-5 py-2
+    mb-10
+    rounded-full
+
+    bg-black/[0.03] dark:bg-white/[0.05]
+    backdrop-blur-xl
+    border border-black/10 dark:border-white/10
+
+    shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-none
+    opacity-0 animate-fadeUp delay-1
+  "
+            >
+              {/* Gloss */}
+              <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/70 dark:from-white/10 via-white/20 dark:via-white/5 to-transparent pointer-events-none" />
+
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70 animate-ping"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+              </span>
+
+              <span className="relative font-mono-custom text-[11px] tracking-[0.15em] uppercase text-black/60 dark:text-white/60">
+                Available for opportunities
+              </span>
+            </div>
+
+            {/* Main headline */}
+            <h1 className="font-display font-semibold leading-[1.06] mb-7">
+              <span className="block text-[clamp(2.2rem,5vw,4rem)] text-black/20 dark:text-white/20 opacity-0 animate-fadeUp delay-1">
+                Hello, I`m
+              </span>
+              <span className="block text-[clamp(2.8rem,6vw,5rem)] text-black dark:text-white opacity-0 animate-fadeUp delay-2">
+                Mehadi Hasan
+              </span>
+              <span className="block text-[clamp(1.5rem,3vw,2.5rem)] text-black/30 dark:text-white/30 opacity-0 animate-fadeUp delay-3 mt-1">
+                <span ref={roleRef} className="text-black dark:text-white" />
+                <span className="inline-block w-[2px] h-[0.85em] bg-black dark:bg-white ml-1 align-middle animate-pulse" />
+              </span>
+            </h1>
+
+            {/* Subtitle */}
+            <p className="text-black/45 dark:text-white/45 text-lg leading-relaxed max-w-lg mb-11 opacity-0 animate-fadeUp delay-4">
+              CSE student from Dhaka, Bangladesh — building clean, fast, and
+              user-focused web apps with a deep love for great design.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-3 mb-14 opacity-0 animate-fadeUp delay-5">
+              <Link
+                href="#projects"
+                className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-black/80 dark:hover:bg-white/80 transition-colors duration-200"
+              >
+                View Projects
+                <ArrowUpRight size={15} />
+              </Link>
+              <Link
+                href="/resume.pdf"
+                target="_blank"
+                className="inline-flex items-center gap-2 border border-black/15 dark:border-white/15 text-black dark:text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:border-black dark:hover:border-white hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-all duration-200"
+              >
+                <Download size={14} />
+                Resume
+              </Link>
+            </div>
+
+            {/* Stats */}
+            <div className="flex gap-10 opacity-0 animate-fadeUp delay-6">
+              {[
+                { n: "1+", label: "Years exp." },
+                { n: "15+", label: "Projects" },
+                { n: "0", label: "Clients" },
+              ].map((s) => (
+                <div key={s.label}>
+                  <p className="font-display font-bold text-2xl text-black dark:text-white">
+                    {s.n}
+                  </p>
+                  <p className="text-[12px] text-black/35 dark:text-white/35 mt-0.5 tracking-wide uppercase font-mono-custom">
+                    {s.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Photo Card ── */}
+          <div className="relative hidden lg:flex justify-center items-center opacity-0 animate-fadeUp delay-3">
+            {/* Spinning dashed ring */}
+            <div className="absolute w-[350px] h-[350px] rounded-full border border-dashed border-black/10 dark:border-white/10 animate-spin-slow" />
+
+            {/* Photo frame */}
+            <div className="relative w-[280px] h-[340px] rounded-3xl overflow-hidden border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.03] shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-none">
+              <Image
+                src="/my_image.jpg"
+                alt="Mehadi Hasan"
+                fill
+                sizes="280px"
+                className="object-cover object-top"
+                priority
+              />
+
+              {/* Bottom name strip */}
+              <div className="absolute bottom-0 left-0 right-0 bg-white/85 dark:bg-black/75 backdrop-blur-sm border-t border-black/[0.07] dark:border-white/[0.1] px-5 py-3">
+                <p className="text-[13px] font-semibold text-black dark:text-white">
+                  Mehadi Hasan
+                </p>
+                <p className="text-[11px] text-black/40 dark:text-white/40">
+                  Full-stack Developer · Dhaka 🇧🇩
+                </p>
+              </div>
+            </div>
+
+            {/* Floating tech chips */}
+            <div className="absolute -top-2 right-2 bg-white dark:bg-black border border-black/10 dark:border-white/10 rounded-xl px-3.5 py-2 animate-float shadow-sm dark:shadow-none">
+              <p className="text-[11px] font-semibold text-black dark:text-white">
+                Next.js 16
+              </p>
+            </div>
+            <div
+              className="absolute bottom-14 -left-8 bg-white dark:bg-black border border-black/10 dark:border-white/10 rounded-xl px-3.5 py-2 animate-float shadow-sm dark:shadow-none"
+              style={{ animationDelay: "1.5s" }}
+            >
+              <p className="text-[11px] font-semibold text-black dark:text-white">
+                Supabase
+              </p>
+            </div>
+            <div
+              className="absolute top-1/2 -right-6 -translate-y-1/2 bg-black dark:bg-white text-white dark:text-black rounded-xl px-3.5 py-2 animate-float"
+              style={{ animationDelay: "0.8s" }}
+            >
+              <p className="text-[11px] font-semibold">TypeScript</p>
+            </div>
+            <div
+              className="absolute -bottom-3 right-8 bg-white dark:bg-black border border-black/10 dark:border-white/10 rounded-xl px-3.5 py-2 animate-float shadow-sm dark:shadow-none"
+              style={{ animationDelay: "2.2s" }}
+            >
+              <p className="text-[11px] font-semibold text-black dark:text-white">
+                📍 Dhaka, BD
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Divider */}
-      <div className="h-px bg-black/[0.06] group-hover:bg-black/[0.12] transition-colors duration-300" />
-
-      {/* Items */}
-      <ul className="space-y-3.5">
-        {block.items.map((item) => (
-          <li
-            key={item.label}
-            className="flex items-center justify-between gap-2"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-black/40 group-hover:bg-black/70 transition-colors duration-200 flex-shrink-0" />
-              <span className="text-[13px] text-black/80 group-hover:text-black transition-colors duration-200 font-medium">
-                {item.label}
-              </span>
-            </div>
-            {item.sub && (
-              <span className="text-[10px] text-black/50 uppercase tracking-[0.12em] flex-shrink-0 font-medium">
-                {item.sub}
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/* ── Section ────────────────────────────────────────────────────────────── */
-export default function Hobbies() {
-  return (
-    <section
-      id="hobbies"
-      className="lg:ml-[240px] py-10 bg-white border-t border-black/[0.06]"
-    >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
-        {/* Label */}
-        <div className="flex items-center gap-4 mb-16">
-          <span className="font-mono text-[11px] text-black/30 uppercase tracking-[0.25em]">
-            05 — Beyond Code
-          </span>
-          <div className="flex-1 h-px bg-black/[0.07]" />
-        </div>
-
-        {/* Heading */}
-        <div className="mb-12">
-          <h2 className="font-semibold text-[clamp(1.9rem,3.5vw,2.8rem)] text-black leading-[1.15]">
-            When I&apos;m not coding
-          </h2>
-          <p className="text-black/60 mt-2 text-base max-w-lg">
-            A developer is more than their stack — here&apos;s what keeps me
-            entertained and sharp outside the editor.
-          </p>
-        </div>
-
-        {/* Cards — first two side by side, books full width below */}
-        <div className="flex flex-col gap-4">
-          <div className="grid sm:grid-cols-2 gap-4">
-            {hobbies.slice(0, 2).map((block, i) => (
-              <HobbyCard key={block.id} block={block} delay={i * 100} />
-            ))}
-          </div>
-
-          {/* Books card spans full width */}
-          <HobbyCard key={hobbies[2].id} block={hobbies[2]} delay={200} />
-        </div>
-
-        {/* Bottom quote strip */}
-        <div className="mt-12 border border-black/[0.07] rounded-2xl px-7 py-5 flex items-start gap-4">
-          <div className="w-7 h-7 rounded-lg border border-black/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path
-                d="M2 4.5C2 3.4 2.9 2.5 4 2.5h1.5V4H4v2H2V4.5zM8 4.5C8 3.4 8.9 2.5 10 2.5h1.5V4H10v2H8V4.5z"
-                fill="black"
-                fillOpacity="0.35"
-              />
-            </svg>
-          </div>
-          <p className="text-[13px] text-black/65 leading-relaxed">
-            Competitive gaming sharpens my decision-making under pressure, dark
-            cinema keeps my creative instincts alive, and books on psychology
-            and power deepen how I understand people and systems — all of it
-            feeds back into better, more thoughtful software.
-          </p>
-        </div>
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-12 flex flex-col items-center gap-1.5 opacity-20">
+        <span className="font-mono-custom text-[10px] uppercase tracking-[0.2em] text-black dark:text-white">
+          scroll
+        </span>
+        <div className="w-px h-10 bg-black dark:bg-white" />
       </div>
     </section>
   );

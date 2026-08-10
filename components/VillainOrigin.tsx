@@ -195,37 +195,37 @@ function PeeveCard({ item, index }: { item: PeeveItem; index: number }) {
       >
         {/* FRONT */}
         <div
-          className="absolute inset-0 flex flex-col border border-stone-300 bg-white shadow-[4px_4px_0px_#1c1917] p-6 rounded-sm"
+          className="absolute inset-0 flex flex-col border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 shadow-[4px_4px_0px_#1c1917] dark:shadow-[4px_4px_0px_#000] p-6 rounded-sm"
           style={{ backfaceVisibility: "hidden" }}
         >
           {/* tag */}
-          <span className="self-start mb-4 font-mono text-[10px] uppercase tracking-widest border border-stone-400 text-stone-500 px-2 py-0.5">
+          <span className="self-start mb-4 font-mono text-[10px] uppercase tracking-widest border border-stone-400 dark:border-stone-600 text-stone-500 dark:text-stone-400 px-2 py-0.5">
             #{item.tag}
           </span>
 
           {/* icon */}
-          <div className="mb-4 text-stone-700 group-hover:scale-110 transition-transform duration-300">
+          <div className="mb-4 text-stone-700 dark:text-stone-300 group-hover:scale-110 transition-transform duration-300">
             {item.icon}
           </div>
 
           {/* title */}
           <h3
-            className="font-serif text-2xl font-bold text-stone-900 leading-tight mb-1"
+            className="font-serif text-2xl font-bold text-stone-900 dark:text-stone-50 leading-tight mb-1"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             {item.title}
           </h3>
-          <p className="font-mono text-[11px] text-stone-400 italic mb-4">
+          <p className="font-mono text-[11px] text-stone-400 dark:text-stone-500 italic mb-4">
             {item.subtitle}
           </p>
 
           {/* desc */}
-          <p className="text-sm text-stone-600 leading-relaxed flex-1">
+          <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed flex-1">
             {item.desc}
           </p>
 
           {/* flip hint */}
-          <div className="mt-5 flex items-center gap-1.5 text-[11px] font-mono text-stone-400 group-hover:text-stone-600 transition-colors">
+          <div className="mt-5 flex items-center gap-1.5 text-[11px] font-mono text-stone-400 dark:text-stone-500 group-hover:text-stone-600 dark:group-hover:text-stone-300 transition-colors">
             <span className="inline-block animate-bounce">↩</span>
             <span>flip for the verdict</span>
           </div>
@@ -233,7 +233,7 @@ function PeeveCard({ item, index }: { item: PeeveItem; index: number }) {
 
         {/* BACK */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center border border-stone-800 bg-stone-900 text-[#faf8f4] shadow-[4px_4px_0px_#78716c] p-6 rounded-sm"
+          className="absolute inset-0 flex flex-col items-center justify-center border border-stone-800 dark:border-stone-600 bg-stone-900 dark:bg-black text-[#faf8f4] shadow-[4px_4px_0px_#78716c] dark:shadow-[4px_4px_0px_#3f3f46] p-6 rounded-sm"
           style={{
             backfaceVisibility: "hidden",
             transform: "rotateY(180deg)",
@@ -267,7 +267,7 @@ export default function VillainOrigin() {
 
       <section
         id="villain"
-        className="lg:ml-[240px] py-10 bg-white border-t border-black/[0.06]"
+        className="lg:ml-[240px] py-10 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08]"
       >
         {/* inner wrapper */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
@@ -275,7 +275,7 @@ export default function VillainOrigin() {
           <div className="mb-14 relative">
             {/* decorative background text */}
             <span
-              className="absolute -top-3 left-0 text-[clamp(60px,12vw,120px)] font-black text-stone-100 select-none pointer-events-none leading-none tracking-tighter"
+              className="absolute -top-3 left-0 text-[clamp(60px,12vw,120px)] font-black text-stone-100 dark:text-stone-900 select-none pointer-events-none leading-none tracking-tighter"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               aria-hidden
             >
@@ -283,28 +283,31 @@ export default function VillainOrigin() {
             </span>
 
             <div className="relative z-10 pt-8">
-              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-stone-400 border-b border-stone-300 pb-0.5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-stone-400 dark:text-stone-500 border-b border-stone-300 dark:border-stone-700 pb-0.5">
                 Origin Story
               </span>
 
               <h2
-                className="mt-3 font-serif text-[clamp(2rem,5vw,3.5rem)] font-black text-stone-900 leading-[1.05] max-w-xl"
+                className="mt-3 font-serif text-[clamp(2rem,5vw,3.5rem)] font-black text-stone-900 dark:text-stone-50 leading-[1.05] max-w-xl"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Every villain has a
-                <em className="not-italic text-red-800"> grievance.</em>
+                <em className="not-italic text-red-800 dark:text-red-400">
+                  {" "}
+                  grievance.
+                </em>
               </h2>
 
-              <p className="mt-4 max-w-lg text-stone-500 text-sm leading-relaxed">
+              <p className="mt-4 max-w-lg text-stone-500 dark:text-stone-400 text-sm leading-relaxed">
                 These are mine. Petty? Perhaps. Justified? Absolutely. Click
                 each card to deliver the sentence they deserve.
               </p>
 
               {/* ornament line */}
               <div className="mt-6 flex items-center gap-3">
-                <div className="h-px w-10 bg-stone-900" />
-                <SkullDeco className="w-6 h-6 text-stone-700" />
-                <div className="h-px w-10 bg-stone-900" />
+                <div className="h-px w-10 bg-stone-900 dark:bg-stone-100" />
+                <SkullDeco className="w-6 h-6 text-stone-700 dark:text-stone-300" />
+                <div className="h-px w-10 bg-stone-900 dark:bg-stone-100" />
               </div>
             </div>
           </div>
@@ -317,8 +320,8 @@ export default function VillainOrigin() {
           </div>
 
           {/* ── footer note ── */}
-          <div className="mt-14 flex items-start gap-3 border-l-2 border-stone-300 pl-4">
-            <p className="font-mono text-[11px] text-stone-400 italic leading-relaxed">
+          <div className="mt-14 flex items-start gap-3 border-l-2 border-stone-300 dark:border-stone-700 pl-4">
+            <p className="font-mono text-[11px] text-stone-400 dark:text-stone-500 italic leading-relaxed">
               &ldquo;Not all villains wear capes. Some just have a strong sense
               of justice and a very long memory.&rdquo;
             </p>

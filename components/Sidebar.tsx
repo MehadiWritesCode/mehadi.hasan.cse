@@ -24,6 +24,7 @@ import {
   LayoutGroup,
   type Variants,
 } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { label: "Home", href: "#home", icon: Home },
@@ -153,11 +154,11 @@ export default function Sidebar() {
   return (
     <>
       {/* ─── DESKTOP SIDEBAR ──────────────────────────────────────────── */}
-      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-[240px] flex-col bg-white border-r border-black/[0.07] z-50">
+      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-[240px] flex-col bg-white dark:bg-black border-r border-black/[0.07] dark:border-white/[0.08] z-50">
         {/* Logo */}
-        <div className="px-7 pt-9 pb-7 border-b border-black/[0.07]">
-          <Link href="#home" className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 border border-black/10">
+        <div className="px-7 pt-9 pb-7 border-b border-black/[0.07] dark:border-white/[0.08] flex items-center justify-between gap-2">
+          <Link href="#home" className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 border border-black/10 dark:border-white/10">
               <Image
                 src="/my_image.jpg"
                 alt="Mehadi Hasan"
@@ -166,15 +167,16 @@ export default function Sidebar() {
                 className="object-cover object-top w-full h-full"
               />
             </div>
-            <div>
-              <p className="text-[13px] font-semibold text-black leading-none tracking-tight">
+            <div className="min-w-0">
+              <p className="text-[13px] font-semibold text-black dark:text-white leading-none tracking-tight truncate">
                 Mehadi Hasan
               </p>
-              <p className="text-[11px] text-black/35 mt-0.5 tracking-widest uppercase">
+              <p className="text-[11px] text-black/35 dark:text-white/35 mt-0.5 tracking-widest uppercase">
                 Portfolio
               </p>
             </div>
           </Link>
+          <ThemeToggle />
         </div>
 
         {/* Nav */}
@@ -185,15 +187,16 @@ export default function Sidebar() {
                 key={label}
                 href={href}
                 onClick={() => setActive(label)}
-                className="relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13px] font-medium"
-                style={{
-                  color: active === label ? "#fff" : "rgba(0,0,0,0.75)",
-                }}
+                className={`relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${
+                  active === label
+                    ? "text-white dark:text-black"
+                    : "text-black/75 dark:text-white/75"
+                }`}
               >
                 {active === label && (
                   <motion.span
                     layoutId="desktop-active-pill"
-                    className="absolute inset-0 rounded-xl bg-black"
+                    className="absolute inset-0 rounded-xl bg-black dark:bg-white"
                     style={{ zIndex: -1 }}
                     transition={springTransition}
                   />
@@ -206,10 +209,10 @@ export default function Sidebar() {
         </nav>
 
         {/* Bottom */}
-        <div className="px-7 py-6 border-t border-black/[0.07] space-y-4">
+        <div className="px-7 py-6 border-t border-black/[0.07] dark:border-white/[0.08] space-y-4">
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[11px] text-black/40 tracking-wider uppercase font-medium">
+            <span className="text-[11px] text-black/40 dark:text-white/40 tracking-wider uppercase font-medium">
               Available
             </span>
           </div>
@@ -227,7 +230,7 @@ export default function Sidebar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg border border-black/10 text-black/35 hover:text-black hover:border-black/25 hover:bg-black/[0.03] transition-all duration-200"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg border border-black/10 dark:border-white/10 text-black/35 dark:text-white/35 hover:text-black dark:hover:text-white hover:border-black/25 dark:hover:border-white/25 hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-all duration-200"
                 >
                   <Icon size={15} />
                 </Link>
@@ -238,10 +241,10 @@ export default function Sidebar() {
       </aside>
 
       {/* ─── MOBILE TOP BAR ───────────────────────────────────────────── */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/[0.07]">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-sm border-b border-black/[0.07] dark:border-white/[0.08]">
         <div className="flex items-center justify-between px-5 py-3.5">
           <Link href="#home" className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 border border-black/10">
+            <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 border border-black/10 dark:border-white/10">
               <Image
                 src="/my_image.jpg"
                 alt="Mehadi Hasan"
@@ -250,27 +253,30 @@ export default function Sidebar() {
                 className="object-cover object-top w-full h-full"
               />
             </div>
-            <span className="text-[13px] font-semibold text-black truncate">
+            <span className="text-[13px] font-semibold text-black dark:text-white truncate">
               Mehadi Hasan
             </span>
           </Link>
-          <motion.button
-            onClick={() => setOpen(!open)}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.9 }}
-            className="w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-xl border border-black/10 text-black/60 hover:text-black transition-colors ml-3"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={open ? "x" : "menu"}
-                initial={{ opacity: 0, rotate: -45 }}
-                animate={{ opacity: 1, rotate: 0 }}
-                exit={{ opacity: 0, rotate: 45 }}
-                transition={{ duration: 0.15 }}
-              >
-                {open ? <X size={17} /> : <Menu size={17} />}
-              </motion.span>
-            </AnimatePresence>
-          </motion.button>
+          <div className="flex items-center gap-2 flex-shrink-0 ml-3">
+            <ThemeToggle />
+            <motion.button
+              onClick={() => setOpen(!open)}
+              whileTap={shouldReduceMotion ? {} : { scale: 0.9 }}
+              className="w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={open ? "x" : "menu"}
+                  initial={{ opacity: 0, rotate: -45 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 45 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  {open ? <X size={17} /> : <Menu size={17} />}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
+          </div>
         </div>
       </div>
 
@@ -278,28 +284,33 @@ export default function Sidebar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="lg:hidden fixed inset-0 z-[60] bg-white flex flex-col"
+            className="lg:hidden fixed inset-0 z-[60] bg-white dark:bg-black flex flex-col"
             variants={mobileMenuVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-black/[0.07]">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-black/[0.07] dark:border-white/[0.08]">
               <Link href="#home" className="flex items-center gap-2.5">
-                <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
-                  <span className="text-white text-xs font-bold">MH</span>
+                <div className="w-8 h-8 bg-black dark:bg-white rounded-lg flex items-center justify-center">
+                  <span className="text-white dark:text-black text-xs font-bold">
+                    MH
+                  </span>
                 </div>
-                <span className="text-[13px] font-semibold text-black">
+                <span className="text-[13px] font-semibold text-black dark:text-white">
                   Mehadi Hasan
                 </span>
               </Link>
-              <button
-                onClick={() => setOpen(false)}
-                className="w-9 h-9 flex items-center justify-center rounded-xl border border-black/10 text-black/60 hover:text-black transition-colors"
-              >
-                <X size={17} />
-              </button>
+              <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <button
+                  onClick={() => setOpen(false)}
+                  className="w-9 h-9 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors"
+                >
+                  <X size={17} />
+                </button>
+              </div>
             </div>
 
             {/* Links */}
@@ -320,19 +331,16 @@ export default function Sidebar() {
                         setActive(label);
                         setOpen(false);
                       }}
-                      className="relative flex items-center gap-4 px-5 py-4 rounded-2xl font-medium text-base overflow-hidden"
-                      style={{
-                        color: active === label ? "#fff" : "#000",
-                        border:
-                          active === label
-                            ? "none"
-                            : "1px solid rgba(0,0,0,0.08)",
-                      }}
+                      className={`relative flex items-center gap-4 px-5 py-4 rounded-2xl font-medium text-base overflow-hidden ${
+                        active === label
+                          ? "text-white dark:text-black border-none"
+                          : "text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1]"
+                      }`}
                     >
                       {active === label && (
                         <motion.span
                           layoutId="mobile-active-pill"
-                          className="absolute inset-0 bg-black"
+                          className="absolute inset-0 bg-black dark:bg-white"
                           style={{ zIndex: -1 }}
                           transition={springTransition}
                         />
@@ -346,8 +354,8 @@ export default function Sidebar() {
             </nav>
 
             {/* Socials */}
-            <div className="px-5 py-8 border-t border-black/[0.07]">
-              <p className="text-[11px] text-black/30 uppercase tracking-widest mb-4">
+            <div className="px-5 py-8 border-t border-black/[0.07] dark:border-white/[0.08]">
+              <p className="text-[11px] text-black/30 dark:text-white/30 uppercase tracking-widest mb-4">
                 Find me on
               </p>
               <div className="flex items-center gap-3">
@@ -363,7 +371,7 @@ export default function Sidebar() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-11 h-11 flex items-center justify-center rounded-xl border border-black/10 text-black/40 hover:text-black hover:border-black/30 transition-all"
+                      className="w-11 h-11 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/10 text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30 transition-all"
                     >
                       <Icon size={17} />
                     </Link>

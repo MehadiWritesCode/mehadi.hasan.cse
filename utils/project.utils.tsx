@@ -7,42 +7,42 @@ export function getTagColor(tag: string): string {
       t.includes(k),
     )
   )
-    return "bg-yellow-50 border-yellow-200 text-yellow-900";
+    return "bg-yellow-50 dark:bg-yellow-400/10 border-yellow-200 dark:border-yellow-400/30 text-yellow-900 dark:text-yellow-300";
   if (
     ["react", "nextjs", "next.js", "html", "css", "tailwind", "framer"].some(
       (k) => t.includes(k),
     )
   )
-    return "bg-blue-50 border-blue-200 text-blue-800";
+    return "bg-blue-50 dark:bg-blue-400/10 border-blue-200 dark:border-blue-400/30 text-blue-800 dark:text-blue-300";
   if (
     ["supabase", "postgresql", "mongodb", "mysql", "redis"].some((k) =>
       t.includes(k),
     )
   )
-    return "bg-green-50 border-green-200 text-green-800";
+    return "bg-green-50 dark:bg-green-400/10 border-green-200 dark:border-green-400/30 text-green-800 dark:text-green-300";
   if (
     ["vercel", "netlify", "render", "cloudflare", "docker"].some((k) =>
       t.includes(k),
     )
   )
-    return "bg-purple-50 border-purple-200 text-purple-800";
+    return "bg-purple-50 dark:bg-purple-400/10 border-purple-200 dark:border-purple-400/30 text-purple-800 dark:text-purple-300";
   if (
     ["oauth", "jwt", "auth", "bcrypt", "security", "cyber"].some((k) =>
       t.includes(k),
     )
   )
-    return "bg-red-50 border-red-200 text-red-800";
+    return "bg-red-50 dark:bg-red-400/10 border-red-200 dark:border-red-400/30 text-red-800 dark:text-red-300";
   if (
     ["api", "rest", "graphql", "expressjs", "node"].some((k) => t.includes(k))
   )
-    return "bg-orange-50 border-orange-200 text-orange-800";
+    return "bg-orange-50 dark:bg-orange-400/10 border-orange-200 dark:border-orange-400/30 text-orange-800 dark:text-orange-300";
   if (
     ["cloudinary", "resend", "stripe", "gemini", "openai"].some((k) =>
       t.includes(k),
     )
   )
-    return "bg-pink-50 border-pink-200 text-pink-800";
-  return "bg-slate-50 border-slate-200 text-slate-600";
+    return "bg-pink-50 dark:bg-pink-400/10 border-pink-200 dark:border-pink-400/30 text-pink-800 dark:text-pink-300";
+  return "bg-slate-50 dark:bg-slate-400/10 border-slate-200 dark:border-slate-400/30 text-slate-600 dark:text-slate-300";
 }
 
 export function StarRating({ count }: { count: number }) {
@@ -55,7 +55,7 @@ export function StarRating({ count }: { count: number }) {
           className={
             i < count
               ? "fill-amber-400 text-amber-400"
-              : "fill-black/[0.06] text-black/[0.06]"
+              : "fill-black/[0.06] text-black/[0.06] dark:fill-white/[0.1] dark:text-white/[0.1]"
           }
         />
       ))}
