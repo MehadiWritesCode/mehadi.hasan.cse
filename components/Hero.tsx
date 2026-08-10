@@ -41,7 +41,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="lg:ml-[240px] min-h-screen flex flex-col justify-center relative overflow-hidden pt-16 lg:pt-0 bg-white dark:bg-black"
+      className="lg:ml-[240px] min-h-[100dvh] flex flex-col justify-center relative overflow-hidden pt-16 lg:pt-0 bg-white dark:bg-black"
     >
       {/* Subtle grid background */}
       <div
@@ -61,7 +61,7 @@ export default function Hero() {
         01
       </span>
 
-      <div className="max-w-5xl mx-auto px-8 lg:px-16 w-full py-16">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-16 w-full py-16">
         <div className="grid lg:grid-cols-[1fr_360px] gap-16 items-center">
           {/* ── Text ── */}
           <div>
@@ -110,7 +110,7 @@ export default function Hero() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-black/45 dark:text-white/45 text-lg leading-relaxed max-w-lg mb-11 opacity-0 animate-fadeUp delay-4">
+            <p className="text-black/50 dark:text-white/50 text-lg leading-relaxed max-w-lg mb-11 opacity-0 animate-fadeUp delay-4">
               CSE student from Dhaka, Bangladesh — building clean, fast, and
               user-focused web apps with a deep love for great design.
             </p>
@@ -145,7 +145,7 @@ export default function Hero() {
                   <p className="font-display font-bold text-2xl text-black dark:text-white">
                     {s.n}
                   </p>
-                  <p className="text-[12px] text-black/35 dark:text-white/35 mt-0.5 tracking-wide uppercase font-mono-custom">
+                  <p className="text-[12px] text-black/45 dark:text-white/45 mt-0.5 tracking-wide uppercase font-mono-custom">
                     {s.label}
                   </p>
                 </div>
@@ -174,7 +174,7 @@ export default function Hero() {
                 <p className="text-[13px] font-semibold text-black dark:text-white">
                   Mehadi Hasan
                 </p>
-                <p className="text-[11px] text-black/40 dark:text-white/40">
+                <p className="text-[11px] text-black/45 dark:text-white/45">
                   Full-stack Developer · Dhaka 🇧🇩
                 </p>
               </div>

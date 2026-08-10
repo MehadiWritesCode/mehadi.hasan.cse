@@ -49,7 +49,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="lg:ml-[240px] mt-5 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08] overflow-visible">
+    <footer className="lg:ml-[240px] bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08] overflow-visible">
       <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-16 pt-10 pb-9">
         <div className="grid md:grid-cols-[1.3fr_1fr_1fr] gap-8 md:gap-8">
           {/* Brand */}

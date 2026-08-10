@@ -37,7 +37,7 @@ export default function Home() {
   };
 
   return (
-    <main className="bg-white text-black">
+    <main className="bg-white dark:bg-black text-black dark:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -81,16 +81,16 @@ export default function Contact() {
       id="contact"
       className="lg:ml-[240px] py-10 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08]"
     >
-      <div className="max-w-5xl mx-auto px-8 lg:px-16">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
         {/* Section label */}
-        <div className="flex items-center gap-4 mb-16">
-          <span className="font-mono-custom text-[11px] text-black/30 dark:text-white/30 uppercase tracking-[0.25em]">
+        <div className="flex items-center gap-4 mb-10 lg:mb-16">
+          <span className="font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-[0.25em]">
             05 — Contact
           </span>
           <div className="flex-1 h-px bg-black/[0.07] dark:bg-white/[0.08]" />
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-20 items-start">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Left */}
           <div>
             <h2 className="font-display font-semibold text-[clamp(1.9rem,3.5vw,2.8rem)] text-black dark:text-white leading-[1.15] mb-6">
@@ -108,17 +108,17 @@ export default function Contact() {
 
             <Link
               href="mailto:mehadi.hasan.engr@gmail.com"
-              className="inline-flex items-center gap-3 bg-black dark:bg-white text-white dark:text-black px-8 py-4 rounded-full font-medium text-base hover:bg-black/80 dark:hover:bg-white/80 transition-colors duration-300 group mb-8"
+              className="inline-flex items-center gap-3 bg-black dark:bg-white text-white dark:text-black px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-medium text-sm sm:text-base hover:bg-black/80 dark:hover:bg-white/80 transition-colors duration-300 group mb-8 max-w-full break-all sm:break-normal"
             >
-              <Mail size={18} />
+              <Mail size={18} className="flex-shrink-0" />
               mehadi.hasan.engr@gmail.com
               <Send
                 size={14}
-                className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200"
+                className="flex-shrink-0 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200"
               />
             </Link>
 
-            <div className="flex items-center gap-2 text-black/35 dark:text-white/35 text-sm mb-10">
+            <div className="flex items-center gap-2 text-black/45 dark:text-white/45 text-sm mb-10">
               <MapPin size={13} />
               <span>Dhaka, Bangladesh · UTC+6</span>
             </div>
@@ -136,15 +136,15 @@ export default function Contact() {
                   <div className="w-9 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] group-hover:bg-white/10 dark:group-hover:bg-black/10 text-black/50 dark:text-white/50 group-hover:text-white dark:group-hover:text-black flex items-center justify-center transition-colors flex-shrink-0">
                     <Icon size={15} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-semibold text-black dark:text-white group-hover:text-white dark:group-hover:text-black transition-colors">
                       {label}
                     </p>
-                    <p className="text-[12px] text-black/35 dark:text-white/35 group-hover:text-white/50 dark:group-hover:text-black/50 transition-colors font-mono-custom">
+                    <p className="text-[12px] text-black/45 dark:text-white/45 group-hover:text-white/60 dark:group-hover:text-black/60 transition-colors font-mono-custom truncate">
                       {handle}
                     </p>
                   </div>
-                  <span className="ml-auto text-black/20 dark:text-white/20 group-hover:text-white/50 dark:group-hover:text-black/50 text-lg transition-colors">
+                  <span className="ml-auto text-black/20 dark:text-white/20 group-hover:text-white/50 dark:group-hover:text-black/50 text-lg transition-colors flex-shrink-0">
                     →
                   </span>
                 </Link>
@@ -153,17 +153,17 @@ export default function Contact() {
           </div>
 
           {/* Right: Form */}
-          <div className="bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl p-8 hover:border-black/20 dark:hover:border-white/20 transition-colors duration-200">
+          <div className="bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl p-5 sm:p-8 hover:border-black/20 dark:hover:border-white/20 transition-colors duration-200">
             <h3 className="font-display font-semibold text-xl text-black dark:text-white mb-1">
               Send a message
             </h3>
-            <p className="text-black/35 dark:text-white/35 text-sm mb-7">
+            <p className="text-black/45 dark:text-white/45 text-sm mb-7">
               I typically reply within 24 hours.
             </p>
 
             <div className="space-y-4">
               <div>
-                <label className="block font-mono-custom text-[11px] text-black/30 dark:text-white/30 uppercase tracking-widest mb-2">
+                <label className="block font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-widest mb-2">
                   Name
                 </label>
                 <input
@@ -171,11 +171,11 @@ export default function Contact() {
                   placeholder="Enter your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-4 py-3 text-black dark:text-white text-sm placeholder:text-black/20 dark:placeholder:text-white/20 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+                  className="w-full bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-4 py-3 text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                 />
               </div>
               <div>
-                <label className="block font-mono-custom text-[11px] text-black/30 dark:text-white/30 uppercase tracking-widest mb-2">
+                <label className="block font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-widest mb-2">
                   Email
                 </label>
                 <input
@@ -183,11 +183,11 @@ export default function Contact() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-4 py-3 text-black dark:text-white text-sm placeholder:text-black/20 dark:placeholder:text-white/20 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+                  className="w-full bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-4 py-3 text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                 />
               </div>
               <div>
-                <label className="block font-mono-custom text-[11px] text-black/30 dark:text-white/30 uppercase tracking-widest mb-2">
+                <label className="block font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-widest mb-2">
                   Message
                 </label>
                 <textarea
@@ -195,13 +195,13 @@ export default function Contact() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your project..."
-                  className="w-full bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-4 py-3 text-black dark:text-white text-sm placeholder:text-black/20 dark:placeholder:text-white/20 focus:outline-none focus:border-black dark:focus:border-white transition-colors resize-none"
+                  className="w-full bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-4 py-3 text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:border-black dark:focus:border-white transition-colors resize-none"
                 />
               </div>
               <button
                 onClick={handleSubmit}
                 disabled={status === "sending"}
-                className="w-full bg-black dark:bg-white text-white dark:text-black py-3.5 rounded-xl font-semibold hover:bg-black/80 dark:hover:bg-white/80 transition-colors duration-200 flex items-center justify-center gap-2 text-sm"
+                className="w-full bg-black dark:bg-white text-white dark:text-black py-3.5 rounded-xl font-semibold hover:bg-black/80 dark:hover:bg-white/80 transition-colors duration-200 flex items-center justify-center gap-2 text-sm disabled:opacity-60"
               >
                 {status === "sending" ? "Sending..." : "Send Message"}
                 <Send size={14} />
