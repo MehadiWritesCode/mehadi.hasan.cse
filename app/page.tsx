@@ -16,7 +16,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Mehadi Hasan",
-    url: "https://mehadihasan.netlify.app",
+    url: "https://mehadi-hasan-cse.netlify.app",
     jobTitle: "Full Stack Developer",
     description: "CSE Student & Full Stack Developer from Bangladesh",
     knowsAbout: [

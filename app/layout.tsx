@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mehadihassan.netlify.app"),
+  metadataBase: new URL("https://mehadi-hasan-cse.netlify.app"),
   title: {
     default: "Mehadi Hasan | Full Stack Developer",
     template: "%s | Mehadi Hasan",
@@ -18,12 +18,14 @@ export const metadata: Metadata = {
     "Bangladesh Developer",
     "Web Developer Bangladesh",
   ],
-  authors: [{ name: "Mehadi Hasan", url: "https://mehadihassan.netlify.app" }],
+  authors: [
+    { name: "Mehadi Hasan", url: "https://mehadi-hasan-cse.netlify.app" },
+  ],
   creator: "Mehadi Hasan",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://mehadihassan.netlify.app",
+    url: "https://mehadi-hasan-cse.netlify.app",
     title: "Mehadi Hasan | Full Stack Developer",
     description: "CSE Student & Full Stack Developer from Bangladesh.",
     siteName: "Mehadi Hasan Portfolio",
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
   robots: { index: true, follow: true },
-  alternates: { canonical: "https://mehadihassan.netlify.app" },
+  alternates: { canonical: "https://mehadi-hasan-cse.netlify.app" },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

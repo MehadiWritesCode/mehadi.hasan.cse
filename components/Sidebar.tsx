@@ -32,7 +32,7 @@ const links = [
   { label: "Projects", href: "#projects", icon: Briefcase },
   { label: "Hobbies", href: "#hobbies", icon: Palette },
   { label: "My Rabbit Holes", href: "#rabbit-holes", icon: Telescope },
-  { label: "Am I Villain?", href: "#villain", icon: Skull },
+  { label: "Am I the Villain?", href: "#villain", icon: Skull },
   { label: "Contact", href: "#contact", icon: Mail },
 ];
 
