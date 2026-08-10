@@ -22,7 +22,7 @@ export default function Projects() {
       id="projects"
       className="lg:ml-[240px] py-10 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08]"
     >
-      <div className="max-w-5xl mx-auto px-8 lg:px-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-16">
         {/* Label */}
         <div className="flex items-center gap-4 mb-16">
           <span className="font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-[0.25em]">
@@ -53,12 +53,12 @@ export default function Projects() {
         </div>
 
         {/* Tab Bar */}
-        <div className="flex gap-1 mb-10 bg-black/[0.04] dark:bg-white/[0.06] w-fit p-1 rounded-xl border border-black/[0.06] dark:border-white/[0.08]">
+        <div className="flex gap-1 mb-10 bg-black/[0.04] dark:bg-white/[0.06] w-fit p-1 rounded-xl border border-black/[0.06] dark:border-white/[0.08] overflow-x-auto max-w-full">
           {TABS.map((tab) => (
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`px-5 py-2 rounded-lg text-[13px] font-medium transition-all duration-200 ${
+              className={`px-4 sm:px-5 py-2 rounded-lg text-[12px] sm:text-[13px] font-medium transition-all duration-200 whitespace-nowrap ${
                 activeTab === tab.key
                   ? "bg-white dark:bg-black text-black dark:text-white shadow-sm border border-black/[0.08] dark:border-white/[0.1]"
                   : "text-black/55 dark:text-white/55 hover:text-black/80 dark:hover:text-white/80"
@@ -75,11 +75,11 @@ export default function Projects() {
             No projects in this category yet.
           </p>
         ) : (
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
             {filtered.map((p, i) => (
               <div
                 key={p.num}
-                className="group relative bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.07] dark:border-white/[0.08] rounded-2xl p-8 hover:border-black/[0.16] dark:hover:border-white/[0.2] hover:bg-white dark:hover:bg-white/[0.05] hover:shadow-[0_8px_30px_rgba(0,0,0,0.07)] dark:hover:shadow-none transition-all duration-300 overflow-hidden"
+                className="group relative bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.07] dark:border-white/[0.08] rounded-2xl p-5 sm:p-8 hover:border-black/[0.16] dark:hover:border-white/[0.2] hover:bg-white dark:hover:bg-white/[0.05] hover:shadow-[0_8px_30px_rgba(0,0,0,0.07)] dark:hover:shadow-none transition-all duration-300 overflow-hidden"
               >
                 {/* Colored left accent on hover */}
                 <div
@@ -90,7 +90,7 @@ export default function Projects() {
                 />
 
                 {/* Top row */}
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between mb-5 sm:mb-6">
                   <div className="flex items-center gap-3">
                     <span className="font-mono-custom text-[11px] text-black/35 dark:text-white/35 uppercase tracking-[0.2em]">
                       {p.num}
@@ -131,10 +131,10 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <h3 className="font-display font-semibold text-xl text-black dark:text-white mb-3">
+                <h3 className="font-display font-semibold text-lg sm:text-xl text-black dark:text-white mb-2.5 sm:mb-3">
                   {p.title}
                 </h3>
-                <p className="text-black/55 dark:text-white/55 text-[13px] leading-relaxed mb-6">
+                <p className="text-black/55 dark:text-white/55 text-[13px] leading-relaxed mb-5 sm:mb-6">
                   {p.description}
                 </p>
 

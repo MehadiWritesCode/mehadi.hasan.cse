@@ -82,3 +82,10 @@
 .font-mono-custom {
   font-family: "Courier New", monospace;
 }
+
+html {
+  background-color: #fff;
+}
+.dark html {
+  background-color: #000;
+}

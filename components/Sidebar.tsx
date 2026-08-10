@@ -262,7 +262,7 @@ export default function Sidebar() {
             <motion.button
               onClick={() => setOpen(!open)}
               whileTap={shouldReduceMotion ? {} : { scale: 0.9 }}
-              className="w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors"
+              className="w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/20 text-black/60 dark:text-white/85 hover:text-black dark:hover:text-white transition-colors"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -306,7 +306,7 @@ export default function Sidebar() {
                 <ThemeToggle />
                 <button
                   onClick={() => setOpen(false)}
-                  className="w-9 h-9 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors"
+                  className="w-9 h-9 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/20 text-black/60 dark:text-white/85 hover:text-black dark:hover:text-white transition-colors"
                 >
                   <X size={17} />
                 </button>

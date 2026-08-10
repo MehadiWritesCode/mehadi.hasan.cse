@@ -85,13 +85,13 @@ export default function About() {
               {hobbies.map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="group flex flex-col items-center gap-2.5 py-5 px-3 bg-white dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl hover:border-black dark:hover:border-white hover:bg-black dark:hover:bg-white hover:shadow-none transition-all duration-250 cursor-default"
+                  className="group flex flex-col items-center gap-2.5 py-5 px-3 bg-white dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl hover:border-black dark:hover:border-white hover:bg-black dark:hover:bg-white hover:shadow-none transition-all duration-250 cursor-default"
                 >
                   <Icon
                     size={17}
-                    className="text-black/30 dark:text-white/30 group-hover:text-white dark:group-hover:text-black transition-colors"
+                    className="text-black/60 dark:text-white/70 group-hover:text-white dark:group-hover:text-black transition-colors"
                   />
-                  <span className="text-[12px] font-medium text-black/50 dark:text-white/50 group-hover:text-white dark:group-hover:text-black transition-colors">
+                  <span className="text-[12px] font-medium text-black/70 dark:text-white/80 group-hover:text-white dark:group-hover:text-black transition-colors">
                     {label}
                   </span>
                 </div>
@@ -100,10 +100,10 @@ export default function About() {
 
             {/* Quote */}
             <div className="mt-8 pl-4 border-l-2 border-black/15 dark:border-white/15">
-              <p className="text-black/40 dark:text-white/40 italic text-sm leading-relaxed">
+              <p className="text-black/60 dark:text-white/60 italic text-sm leading-relaxed">
                 Good design is as little design as possible.
               </p>
-              <p className="text-black/25 dark:text-white/25 text-[11px] font-mono-custom mt-1.5 uppercase tracking-wider">
+              <p className="text-black/40 dark:text-white/40 text-[11px] font-mono-custom mt-1.5 uppercase tracking-wider">
                 — Dieter Rams
               </p>
             </div>
