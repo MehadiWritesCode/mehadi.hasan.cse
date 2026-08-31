@@ -298,7 +298,7 @@ export const projects: Project[] = [
     live: "https://repo-explainer.netlify.app",
     featured: true,
     inProgress: false,
-    cats: ["favs"],
+    cats: ["saas"],
   },
   {
     num: "15",
@@ -321,7 +321,7 @@ export const projects: Project[] = [
     live: "https://filmlyz.netlify.app",
     featured: true,
     inProgress: false,
-    cats: ["favs"],
+    cats: ["saas"],
   },
   {
     num: "16",
