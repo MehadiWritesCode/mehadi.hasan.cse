@@ -149,7 +149,7 @@ export const projects: Project[] = [
       "https://github.com/MehadiWritesCode/Citizen-Govt-Connection-Platform",
     live: "https://cgcp-bd.vercel.app",
     featured: true,
-    inProgress: true,
+    inProgress: false,
     cats: ["favs"],
   },
   {
@@ -247,7 +247,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/feed-guard",
     live: "",
     featured: true,
-    inProgress: true,
+    inProgress: false,
     cats: ["favs", "ai"],
   },
   {
@@ -273,7 +273,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/shiftC",
     live: "",
     featured: true,
-    inProgress: true,
+    inProgress: false,
     cats: ["favs"],
   },
   {
