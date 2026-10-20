@@ -1,223 +1,358 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ArrowUpRight, Download } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+// components/Hobbies.tsx
 
-const roles = [
-  "Full Stack Developer",
-  "CSE Student",
-  "UI Enthusiast",
-  "Open Source Builder",
+import { useSyncExternalStore, type ReactNode } from "react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { Film, Gamepad2, Compass, BookOpen } from "lucide-react";
+import { itemVariants } from "@/ui/animation";
+
+/* ── Data (edit freely) ─────────────────────────────────────────────────── */
+type Item = { label: string; sub?: string };
+
+const MOVIES: Item[] = [
+  { label: "Fantasy", sub: "Favourite genre" },
+  { label: "Gothic Horror", sub: "Dark atmosphere" },
+  { label: "Sci-Fi", sub: "Mind-bending" },
+  { label: "Animated", sub: "Art direction" },
+  { label: "Web Series", sub: "Binge-worthy" },
 ];
 
-export default function Hero() {
-  const roleRef = useRef<HTMLSpanElement>(null);
+const GAMES: Item[] = [
+  { label: "Free Fire", sub: "Battle Royale" },
+  { label: "Call of Duty: Mobile", sub: "FPS" },
+  { label: "MLBB", sub: "MOBA" },
+  { label: "League of Legends", sub: "MOBA" },
+  { label: "Clash of Clans", sub: "Strategy" },
+  { label: "Clash Royale", sub: "Card Battler" },
+  { label: "FC Mobile", sub: "Football" },
+  { label: "eFootball", sub: "Football" },
+];
 
-  useEffect(() => {
-    let i = 0,
-      charIdx = 0,
-      deleting = false;
-    const tick = () => {
-      const cur = roles[i % roles.length];
-      if (roleRef.current)
-        roleRef.current.textContent = deleting
-          ? cur.substring(0, charIdx--)
-          : cur.substring(0, charIdx++);
-      if (!deleting && charIdx > cur.length)
-        setTimeout(() => {
-          deleting = true;
-        }, 1800);
-      else if (deleting && charIdx < 0) {
-        deleting = false;
-        i++;
-      }
-      setTimeout(tick, deleting ? 45 : 90);
-    };
-    tick();
-  }, []);
+// Placeholder tour themes — replace with real places you've been.
+const TOURS: Item[] = [
+  { label: "Hills & Forests", sub: "Nature" },
+  { label: "Rivers & Sea", sub: "Water" },
+  { label: "Old Cities", sub: "History" },
+  { label: "Local Food", sub: "Culture" },
+];
+
+const PSYCHOLOGY: Item[] = [
+  { label: "The Laws of Human Nature", sub: "Psychology" },
+  { label: "Influence", sub: "Persuasion" },
+  { label: "The 48 Laws of Power", sub: "Dark psychology" },
+  { label: "The Gift of Fear", sub: "Intuition" },
+  { label: "Thinking, Fast and Slow", sub: "Cognitive science" },
+];
+
+const UNIVERSAL: Item[] = [
+  { label: "A Brief History of Time", sub: "Cosmology" },
+  { label: "Manufacturing Consent", sub: "Media & power" },
+  { label: "The Dictator's Handbook", sub: "Political science" },
+];
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+const reducedItem: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.2 } },
+};
+
+/* ── Small pieces ───────────────────────────────────────────────────────── */
+function IconBox({
+  children,
+  dark = false,
+}: {
+  children: ReactNode;
+  dark?: boolean;
+}) {
+  return (
+    <div
+      className={`w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
+        dark
+          ? "border-white/15 text-white/70 group-hover:text-white group-hover:border-white/30"
+          : "border-black/[0.08] text-black/60 group-hover:text-black group-hover:border-black/25"
+      }`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function CardHeader({
+  icon,
+  title,
+  tag,
+  index,
+  dark = false,
+}: {
+  icon: ReactNode;
+  title: string;
+  tag: string;
+  index: string;
+  dark?: boolean;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-4">
+      <div className="flex items-center gap-3">
+        <IconBox dark={dark}>{icon}</IconBox>
+        <div>
+          <h3
+            className={`text-[15px] font-semibold leading-none ${
+              dark ? "text-white" : "text-black"
+            }`}
+          >
+            {title}
+          </h3>
+          <span
+            className={`text-[10px] uppercase tracking-[0.18em] font-medium mt-1.5 block ${
+              dark ? "text-white/45" : "text-black/45"
+            }`}
+          >
+            {tag}
+          </span>
+        </div>
+      </div>
+      <span
+        className={`font-mono-custom text-[11px] tracking-widest ${
+          dark ? "text-white/25" : "text-black/20"
+        }`}
+      >
+        {index}
+      </span>
+    </div>
+  );
+}
+
+function ItemRow({
+  item,
+  dark = false,
+  n,
+}: {
+  item: Item;
+  dark?: boolean;
+  n?: number;
+}) {
+  return (
+    <li
+      className={`flex items-center justify-between gap-3 py-2.5 border-b last:border-b-0 ${
+        dark ? "border-white/[0.08]" : "border-black/[0.06]"
+      }`}
+    >
+      <div className="flex items-center gap-3 min-w-0">
+        {n !== undefined ? (
+          <span
+            className={`font-mono-custom text-[10px] w-4 flex-shrink-0 ${
+              dark ? "text-white/30" : "text-black/25"
+            }`}
+          >
+            {String(n).padStart(2, "0")}
+          </span>
+        ) : (
+          <span
+            className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+              dark ? "bg-white/40" : "bg-black/35"
+            }`}
+          />
+        )}
+        <span
+          className={`text-[13.5px] font-medium truncate ${
+            dark ? "text-white/90" : "text-black/80"
+          }`}
+        >
+          {item.label}
+        </span>
+      </div>
+      {item.sub && (
+        <span
+          className={`text-[10px] uppercase tracking-[0.12em] font-medium flex-shrink-0 ${
+            dark ? "text-white/40" : "text-black/40"
+          }`}
+        >
+          {item.sub}
+        </span>
+      )}
+    </li>
+  );
+}
+
+function Card({
+  children,
+  variants,
+  className = "",
+  dark = false,
+}: {
+  children: ReactNode;
+  variants: Variants;
+  className?: string;
+  dark?: boolean;
+}) {
+  return (
+    <motion.div
+      variants={variants}
+      className={`group rounded-2xl border p-7 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-0.5 ${
+        dark
+          ? "bg-black border-black text-white hover:shadow-lg"
+          : "bg-white border-black/[0.08] hover:border-black/25 hover:shadow-sm"
+      } ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ── Section ────────────────────────────────────────────────────────────── */
+export default function Hobbies() {
+  const prefersReduced = useReducedMotion();
+  // false on server and on the first client render, true afterwards —
+  // keeps the initial markup identical so hydration doesn't mismatch.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const item = mounted && prefersReduced ? reducedItem : itemVariants;
 
   return (
     <section
-      id="home"
-      className="lg:ml-[240px] min-h-screen flex flex-col justify-center relative overflow-hidden pt-16 lg:pt-0 bg-white dark:bg-black"
+      id="hobbies-content"
+      className="lg:ml-[240px] py-10 bg-white border-t border-black/[0.06]"
     >
-      {/* Subtle grid background */}
-      <div
-        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
+        {/* Label */}
+        <motion.div variants={item} className="flex items-center gap-4 mb-16">
+          <span className="font-mono-custom text-[11px] text-black/30 uppercase tracking-[0.25em]">
+            05 — Hobbies
+          </span>
+          <div className="flex-1 h-px bg-black/[0.07]" />
+        </motion.div>
 
-      {/* Accent blob top-right */}
-      <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-black/[0.025] dark:bg-white/[0.04] blur-3xl pointer-events-none" />
+        {/* Heading */}
+        <motion.div variants={item} className="mb-12">
+          <h2 className="font-display font-semibold text-[clamp(1.9rem,3.5vw,2.8rem)] text-black leading-[1.15]">
+            When I&apos;m not coding
+          </h2>
+          <p className="text-black/55 mt-3 text-base max-w-lg leading-relaxed">
+            A developer is more than their stack. Stories, games, new places and
+            big ideas — this is what keeps me curious outside the editor.
+          </p>
+        </motion.div>
 
-      {/* Large ghosted number */}
-      <span className="absolute right-8 bottom-10 font-display font-bold text-[200px] leading-none text-black/[0.025] dark:text-white/[0.04] select-none pointer-events-none hidden lg:block">
-        01
-      </span>
+        <div className="flex flex-col gap-4">
+          {/* Row 1 — Movies + Games */}
+          <div className="grid lg:grid-cols-[1.25fr_1fr] gap-4">
+            <Card variants={item}>
+              <CardHeader
+                icon={<Film size={18} strokeWidth={1.6} />}
+                title="Movies & Series"
+                tag="Cinephile"
+                index="01"
+              />
+              <p className="text-[13px] text-black/50 leading-relaxed">
+                I go for worlds with their own rules — fantasy first, then
+                gothic dread, mind-bending sci-fi and animation with real art
+                direction.
+              </p>
+              <ul>
+                {MOVIES.map((m) => (
+                  <ItemRow key={m.label} item={m} />
+                ))}
+              </ul>
+            </Card>
 
-      <div className="max-w-5xl mx-auto px-8 lg:px-16 w-full py-16">
-        <div className="grid lg:grid-cols-[1fr_360px] gap-16 items-center">
-          {/* ── Text ── */}
-          <div>
-            {/* Eyebrow badge */}
-            <div
-              className="
-    relative overflow-hidden
-    inline-flex items-center gap-2.5
-    px-5 py-2
-    mb-10
-    rounded-full
-
-    bg-black/[0.03] dark:bg-white/[0.05]
-    backdrop-blur-xl
-    border border-black/10 dark:border-white/10
-
-    shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-none
-    opacity-0 animate-fadeUp delay-1
-  "
-            >
-              {/* Gloss */}
-              <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/70 dark:from-white/10 via-white/20 dark:via-white/5 to-transparent pointer-events-none" />
-
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70 animate-ping"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-              </span>
-
-              <span className="relative font-mono-custom text-[11px] tracking-[0.15em] uppercase text-black/60 dark:text-white/60">
-                Available for opportunities
-              </span>
-            </div>
-
-            {/* Main headline */}
-            <h1 className="font-display font-semibold leading-[1.06] mb-7">
-              <span className="block text-[clamp(2.2rem,5vw,4rem)] text-black/20 dark:text-white/20 opacity-0 animate-fadeUp delay-1">
-                Hello, I`m
-              </span>
-              <span className="block text-[clamp(2.8rem,6vw,5rem)] text-black dark:text-white opacity-0 animate-fadeUp delay-2">
-                Mehadi Hasan
-              </span>
-              <span className="block text-[clamp(1.5rem,3vw,2.5rem)] text-black/30 dark:text-white/30 opacity-0 animate-fadeUp delay-3 mt-1">
-                <span ref={roleRef} className="text-black dark:text-white" />
-                <span className="inline-block w-[2px] h-[0.85em] bg-black dark:bg-white ml-1 align-middle animate-pulse" />
-              </span>
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-black/45 dark:text-white/45 text-lg leading-relaxed max-w-lg mb-11 opacity-0 animate-fadeUp delay-4">
-              CSE student from Dhaka, Bangladesh — building clean, fast, and
-              user-focused web apps with a deep love for great design.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-3 mb-14 opacity-0 animate-fadeUp delay-5">
-              <Link
-                href="#projects"
-                className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-black/80 dark:hover:bg-white/80 transition-colors duration-200"
-              >
-                View Projects
-                <ArrowUpRight size={15} />
-              </Link>
-              <Link
-                href="/resume.pdf"
-                target="_blank"
-                className="inline-flex items-center gap-2 border border-black/15 dark:border-white/15 text-black dark:text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:border-black dark:hover:border-white hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-all duration-200"
-              >
-                <Download size={14} />
-                Resume
-              </Link>
-            </div>
-
-            {/* Stats */}
-            <div className="flex gap-10 opacity-0 animate-fadeUp delay-6">
-              {[
-                { n: "1+", label: "Years exp." },
-                { n: "15+", label: "Projects" },
-                { n: "0", label: "Clients" },
-              ].map((s) => (
-                <div key={s.label}>
-                  <p className="font-display font-bold text-2xl text-black dark:text-white">
-                    {s.n}
-                  </p>
-                  <p className="text-[12px] text-black/35 dark:text-white/35 mt-0.5 tracking-wide uppercase font-mono-custom">
-                    {s.label}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <Card variants={item} dark>
+              <CardHeader
+                icon={<Gamepad2 size={18} strokeWidth={1.6} />}
+                title="Video Games"
+                tag="Gamer"
+                index="02"
+                dark
+              />
+              <p className="text-[13px] text-white/50 leading-relaxed">
+                Fast decisions, team calls and clutch moments — competitive
+                games are my way to train focus under pressure.
+              </p>
+              <ul>
+                {GAMES.map((g) => (
+                  <ItemRow key={g.label} item={g} dark />
+                ))}
+              </ul>
+            </Card>
           </div>
 
-          {/* ── Photo Card ── */}
-          <div className="relative hidden lg:flex justify-center items-center opacity-0 animate-fadeUp delay-3">
-            {/* Spinning dashed ring */}
-            <div className="absolute w-[350px] h-[350px] rounded-full border border-dashed border-black/10 dark:border-white/10 animate-spin-slow" />
-
-            {/* Photo frame */}
-            <div className="relative w-[280px] h-[340px] rounded-3xl overflow-hidden border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.03] shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-none">
-              <Image
-                src="/my_image.jpg"
-                alt="Mehadi Hasan"
-                fill
-                sizes="280px"
-                className="object-cover object-top"
-                priority
-              />
-
-              {/* Bottom name strip */}
-              <div className="absolute bottom-0 left-0 right-0 bg-white/85 dark:bg-black/75 backdrop-blur-sm border-t border-black/[0.07] dark:border-white/[0.1] px-5 py-3">
-                <p className="text-[13px] font-semibold text-black dark:text-white">
-                  Mehadi Hasan
-                </p>
-                <p className="text-[11px] text-black/40 dark:text-white/40">
-                  Full-stack Developer · Dhaka 🇧🇩
-                </p>
+          {/* Row 2 — Tours */}
+          <Card variants={item}>
+            <CardHeader
+              icon={<Compass size={18} strokeWidth={1.6} />}
+              title="Tours & Travel"
+              tag="Explorer"
+              index="03"
+            />
+            <div className="grid md:grid-cols-[1fr_1fr] gap-x-10 gap-y-4 items-start">
+              <p className="text-[13px] text-black/50 leading-relaxed">
+                Nothing resets my head like a new place. Roads, rivers, hills
+                and street food — travelling gives me stories no screen can.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {TOURS.map((t) => (
+                  <span
+                    key={t.label}
+                    className="inline-flex items-center gap-2 rounded-full border border-black/[0.1] px-3.5 py-1.5 text-[12px] font-medium text-black/75 hover:border-black/30 hover:text-black transition-colors duration-200"
+                  >
+                    {t.label}
+                    <span className="text-[9px] uppercase tracking-[0.14em] text-black/35">
+                      {t.sub}
+                    </span>
+                  </span>
+                ))}
               </div>
             </div>
+          </Card>
 
-            {/* Floating tech chips */}
-            <div className="absolute -top-2 right-2 bg-white dark:bg-black border border-black/10 dark:border-white/10 rounded-xl px-3.5 py-2 animate-float shadow-sm dark:shadow-none">
-              <p className="text-[11px] font-semibold text-black dark:text-white">
-                Next.js 16
-              </p>
+          {/* Row 3 — Books */}
+          <Card variants={item}>
+            <CardHeader
+              icon={<BookOpen size={18} strokeWidth={1.6} />}
+              title="Books & Reading"
+              tag="Reader"
+              index="04"
+            />
+            <div className="grid md:grid-cols-2 gap-x-12 gap-y-6">
+              <div>
+                <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-black/35 mb-1">
+                  Psychology
+                </p>
+                <ul>
+                  {PSYCHOLOGY.map((b, i) => (
+                    <ItemRow key={b.label} item={b} n={i + 1} />
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-black/35 mb-1">
+                  Universal &amp; Big Ideas
+                </p>
+                <ul>
+                  {UNIVERSAL.map((b, i) => (
+                    <ItemRow key={b.label} item={b} n={i + 1} />
+                  ))}
+                </ul>
+              </div>
             </div>
-            <div
-              className="absolute bottom-14 -left-8 bg-white dark:bg-black border border-black/10 dark:border-white/10 rounded-xl px-3.5 py-2 animate-float shadow-sm dark:shadow-none"
-              style={{ animationDelay: "1.5s" }}
-            >
-              <p className="text-[11px] font-semibold text-black dark:text-white">
-                Supabase
-              </p>
-            </div>
-            <div
-              className="absolute top-1/2 -right-6 -translate-y-1/2 bg-black dark:bg-white text-white dark:text-black rounded-xl px-3.5 py-2 animate-float"
-              style={{ animationDelay: "0.8s" }}
-            >
-              <p className="text-[11px] font-semibold">TypeScript</p>
-            </div>
-            <div
-              className="absolute -bottom-3 right-8 bg-white dark:bg-black border border-black/10 dark:border-white/10 rounded-xl px-3.5 py-2 animate-float shadow-sm dark:shadow-none"
-              style={{ animationDelay: "2.2s" }}
-            >
-              <p className="text-[11px] font-semibold text-black dark:text-white">
-                📍 Dhaka, BD
-              </p>
-            </div>
-          </div>
+          </Card>
         </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-12 flex flex-col items-center gap-1.5 opacity-20">
-        <span className="font-mono-custom text-[10px] uppercase tracking-[0.2em] text-black dark:text-white">
-          scroll
-        </span>
-        <div className="w-px h-10 bg-black dark:bg-white" />
+        {/* Bottom note */}
+        <motion.div
+          variants={item}
+          className="mt-10 border border-black/[0.07] rounded-2xl px-7 py-5"
+        >
+          <p className="text-[13px] text-black/60 leading-relaxed">
+            Gaming sharpens my decisions under pressure, cinema feeds my
+            creative side, travel widens my view, and books on the mind and the
+            universe help me understand people and systems — all of it ends up
+            in the software I build.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

@@ -13,6 +13,7 @@ const sections = [
   "Backend",
   "Database",
   "Tools",
+  "AI & ML",
   "Languages",
 ] as const;
 type Section = (typeof sections)[number];
@@ -26,9 +27,10 @@ const categories = {
     { name: "HTML/CSS", level: 93 },
   ],
   Backend: [
-    { name: "Node.js", level: 78 },
-    { name: "Express", level: 75 },
+    { name: "Node.js", level: 80 },
+    { name: "Express", level: 80 },
     { name: "REST API", level: 80 },
+    { name: "FastAPI", level: 50 },
   ],
   Database: [
     { name: "PostgreSQL", level: 70 },
@@ -39,6 +41,16 @@ const categories = {
     { name: "VS Code", level: 95 },
     { name: "Vercel", level: 80 },
     { name: "Linux", level: 65 },
+  ],
+  "AI & ML": [
+    { name: "Machine Learning", level: 60 },
+    { name: "NLP", level: 50 },
+    { name: "Computer Vision", level: 55 },
+    { name: "PyTorch", level: 50 },
+    { name: "Hugging Face", level: 50 },
+    { name: "scikit-learn", level: 50 },
+    { name: "Google Colab", level: 70 },
+    { name: "Kaggle", level: 70 },
   ],
   Languages: [],
 };
@@ -54,6 +66,11 @@ const badges = [
   "Vercel",
   "Express",
   "REST API",
+  "FastAPI",
+  "PyTorch",
+  "Hugging Face",
+  "scikit-learn",
+  "Computer Vision",
 ];
 
 /* ─── Framer Motion Variants ─────────────────────────────────────────────── */
@@ -341,19 +358,19 @@ function SkillBar({ name, level }: { name: string; level: number }) {
     // motion.div handles fade+slide via parent stagger
     <motion.div ref={ref} variants={itemVariants} className="group">
       <div className="flex justify-between mb-1.5">
-        <span className="text-[13px] font-medium text-black/70 dark:text-white/70 group-hover:text-black dark:group-hover:text-white transition-colors duration-200">
+        <span className="text-[13px] font-medium text-black/70 group-hover:text-black transition-colors duration-200">
           {name}
         </span>
         <span
-          className="font-mono text-[11px] text-black/40 dark:text-white/40 group-hover:text-black dark:group-hover:text-white transition-colors duration-200"
+          className="font-mono text-[11px] text-black/40 group-hover:text-black transition-colors duration-200"
           style={{ fontVariantNumeric: "tabular-nums" }}
         >
           {level}%
         </span>
       </div>
-      <div className="h-[3px] bg-black/[0.06] dark:bg-white/[0.1] rounded-full overflow-hidden">
+      <div className="h-[3px] bg-black/[0.06] rounded-full overflow-hidden">
         <motion.div
-          className="h-full bg-black dark:bg-white rounded-full"
+          className="h-full bg-black rounded-full"
           initial={{ width: 0 }}
           animate={{ width: inView ? `${level}%` : 0 }}
           transition={{
@@ -411,9 +428,6 @@ export default function Skills() {
           transition: transform 0.2s ease;
           border-radius: 2px 2px 0 0;
         }
-        .dark .tab-btn::after {
-          background: white;
-        }
         .tab-btn.active::after,
         .tab-btn:hover::after { transform: scaleX(1); }
 
@@ -423,30 +437,30 @@ export default function Skills() {
 
       <section
         id="skills"
-        className="skills-section-wrap lg:ml-[240px] py-10 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08]"
+        className="skills-section-wrap lg:ml-[240px] py-10 bg-white border-t border-black/[0.06]"
       >
         <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
           {/* Label */}
           <div className="flex items-center gap-4 mb-16">
-            <span className="font-mono text-[11px] text-black/30 dark:text-white/30 uppercase tracking-[0.25em]">
+            <span className="font-mono text-[11px] text-black/30 uppercase tracking-[0.25em]">
               03 — Skills
             </span>
-            <div className="flex-1 h-px bg-black/[0.07] dark:bg-white/[0.08]" />
+            <div className="flex-1 h-px bg-black/[0.07]" />
           </div>
 
           {/* Heading */}
           <div className="mb-10">
-            <h2 className="font-semibold text-[clamp(1.9rem,3.5vw,2.8rem)] text-black dark:text-white leading-[1.15]">
+            <h2 className="font-semibold text-[clamp(1.9rem,3.5vw,2.8rem)] text-black leading-[1.15]">
               My tech stack
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-2 text-base">
+            <p className="text-black/40 mt-2 text-base">
               Tools I reach for when building products.
             </p>
           </div>
 
           {/* Sticky Nav */}
           <div
-            className="sticky top-0 z-20 bg-white/90 dark:bg-black/90 backdrop-blur-sm border-b border-black/[0.07] dark:border-white/[0.08] mb-10 -mx-5 sm:-mx-8 lg:-mx-16 px-5 sm:px-8 lg:px-16 overflow-hidden"
+            className="sticky top-0 z-20 bg-white/90 backdrop-blur-sm border-b border-black/[0.07] mb-10 -mx-5 sm:-mx-8 lg:-mx-16 px-5 sm:px-8 lg:px-16 overflow-hidden"
             style={{ transform: "translateZ(0)", willChange: "transform" }}
           >
             <nav
@@ -461,8 +475,8 @@ export default function Skills() {
                   onClick={() => handleNav(sec)}
                   className={`tab-btn flex-shrink-0 px-4 sm:px-5 py-4 text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-200 outline-none ${
                     active === sec
-                      ? "active text-black dark:text-white"
-                      : "text-black/35 dark:text-white/35 hover:text-black/70 dark:hover:text-white/70"
+                      ? "active text-black"
+                      : "text-black/35 hover:text-black/70"
                   }`}
                 >
                   {sec}
@@ -518,14 +532,14 @@ export default function Skills() {
                         boxShadow: "0 8px 24px rgba(0,0,0,0.10)",
                       }}
                       whileTap={{ scale: 0.96 }}
-                      className="bg-white dark:bg-white/[0.04] border border-black/[0.08] dark:border-white/[0.1] rounded-xl p-3 sm:p-4 flex flex-col items-center gap-2 cursor-default"
+                      className="bg-white border border-black/[0.08] rounded-xl p-3 sm:p-4 flex flex-col items-center gap-2 cursor-default"
                       style={{ willChange: "transform" }}
                     >
                       <LangIcon lang={lang.name} />
-                      <span className="text-[11px] sm:text-[12px] font-semibold text-black dark:text-white text-center leading-tight">
+                      <span className="text-[11px] sm:text-[12px] font-semibold text-black text-center leading-tight">
                         {lang.name}
                       </span>
-                      <span className="text-[9px] sm:text-[10px] text-black/35 dark:text-white/35 tracking-wide">
+                      <span className="text-[9px] sm:text-[10px] text-black/35 tracking-wide">
                         {lang.tag}
                       </span>
                     </motion.div>
@@ -536,12 +550,12 @@ export default function Skills() {
           </div>
 
           {/* Marquee badge strip */}
-          <div className="overflow-hidden border-y border-black/[0.07] dark:border-white/[0.08] py-4">
+          <div className="overflow-hidden border-y border-black/[0.07] py-4">
             <div className="flex animate-marquee gap-3 w-max">
               {[...badges, ...badges].map((b, i) => (
                 <span
                   key={i}
-                  className="flex-shrink-0 text-[11px] uppercase tracking-[0.15em] px-4 py-2 bg-white dark:bg-white/[0.04] border border-black/[0.08] dark:border-white/[0.1] rounded-full text-black dark:text-white hover:border-black/30 dark:hover:border-white/30 hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-colors duration-200 cursor-default"
+                  className="flex-shrink-0 text-[11px] uppercase tracking-[0.15em] px-4 py-2 bg-white border border-black/[0.08] rounded-full text-black hover:border-black/30 hover:bg-black hover:text-white transition-colors duration-200 cursor-default"
                 >
                   {b}
                 </span>

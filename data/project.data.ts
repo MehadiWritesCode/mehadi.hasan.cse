@@ -1,4 +1,4 @@
-export type Tab = "favs" | "saas" | "others";
+export type Tab = "favs" | "saas" | "ai" | "others";
 
 export type Project = {
   num: string;
@@ -16,6 +16,7 @@ export type Project = {
 export const TABS: { key: Tab; label: string }[] = [
   { key: "favs", label: "⭐ Top Picks" },
   { key: "saas", label: "Solid Builds" },
+  { key: "ai", label: "AI & ML" },
   { key: "others", label: "The Rest" },
 ];
 
@@ -247,7 +248,7 @@ export const projects: Project[] = [
     live: "",
     featured: true,
     inProgress: true,
-    cats: ["favs"],
+    cats: ["favs", "ai"],
   },
   {
     num: "13",
@@ -345,5 +346,78 @@ export const projects: Project[] = [
     featured: true,
     inProgress: false,
     cats: ["favs"],
+  },
+
+  {
+    num: "17",
+    title: "Doto",
+    description:
+      "Smart todo and productivity PWA with task management, subtasks, priorities, tags, push notifications, AI-powered task breakdown, natural language date parsing, habit tracking, and analytics — built with Next.js, TypeScript, Tailwind CSS, and Supabase.",
+    tags: [
+      "Nextjs",
+      "TypeScript",
+      "Tailwind",
+      "Supabase",
+      "PWA",
+      "Push-Notifications",
+      "AI-Integration",
+      "Task-Management",
+      "Framer-Motion",
+      "Full-Stack",
+    ],
+    github: "https://github.com/MehadiWritesCode/doto",
+    live: "https://smart-doto.vercel.app",
+    featured: true,
+    inProgress: false,
+    cats: ["favs"],
+  },
+
+  {
+    num: "18",
+    title: "Snapzen",
+    description:
+      "Client-side AI background remover and batch image toolkit with transparent PNG exports, image resizing, compression, format conversion, and ZIP downloads — powered by Transformers.js and ONNX Runtime Web, processing images entirely in the browser without a backend.",
+    tags: [
+      "Nextjs",
+      "TypeScript",
+      "Tailwind-CSS",
+      "Transformers.js",
+      "ONNX-Runtime",
+      "AI",
+      "Image-Processing",
+      "Batch-Processing",
+      "Privacy-First",
+      "Full-Stack",
+    ],
+    github: "https://github.com/MehadiWritesCode/snapzen",
+    live: "https://snapzen.vercel.app",
+    featured: false,
+    inProgress: false,
+    cats: ["saas"],
+  },
+
+  {
+    num: "19",
+    title: "bgRemove-Model",
+    description:
+      "AI background remover powered by a fine-tuned BiRefNet segmentation model, served through a FastAPI endpoint that returns transparent PNG cutouts. Model weights are hosted on Hugging Face Hub.",
+    tags: [
+      "Python",
+      "PyTorch",
+      "BiRefNet",
+      "Computer-Vision",
+      "Image-Segmentation",
+      "FastAPI",
+      "HuggingFace",
+      "Transformers",
+      "Pillow",
+      "REST-API",
+      "Vercel",
+    ],
+    github: "https://github.com/MehadiWritesCode/bgRemove-Model",
+    live: "",
+    featured: true,
+    inProgress: false,
+    cats: ["ai"],
   },
 ];

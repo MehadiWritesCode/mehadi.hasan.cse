@@ -13,7 +13,7 @@ import {
   Cpu,
   Mail,
   Palette,
-  Skull,
+  Meh,
   Telescope,
 } from "lucide-react";
 import Image from "next/image";
@@ -33,7 +33,7 @@ const links = [
   { label: "Projects", href: "#projects", icon: Briefcase },
   { label: "Hobbies", href: "#hobbies", icon: Palette },
   { label: "My Rabbit Holes", href: "#rabbit-holes", icon: Telescope },
-  { label: "Am I the Villain?", href: "#villain", icon: Skull },
+  { label: "Pet Peeves", href: "#villain", icon: Meh },
   { label: "Contact", href: "#contact", icon: Mail },
 ];
 
