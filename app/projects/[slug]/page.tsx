@@ -8,7 +8,10 @@ import { projectDetails } from "@/data/project.details";
 import { GithubIcon } from "@/utils/project.utils";
 import { pixel, press, clear } from "@/components/pixel-fonts";
 import ThemeToggle from "@/components/ThemeToggle";
-import ProjectShot from "@/components/ProjectShot";
+import ProjectGallery from "@/components/ProjectGallery";
+import ReadingProgress from "@/components/ReadingProgress";
+import TocNav from "@/components/TocNav";
+import Reveal from "@/components/Reveal";
 
 type Params = { slug: string };
 
@@ -116,6 +119,8 @@ export default async function ProjectPage({
 
   return (
     <main className="min-h-screen bg-white dark:bg-black text-black dark:text-white relative overflow-x-clip">
+      <ReadingProgress />
+
       {/* subtle grid, same as the home page */}
       <div
         className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
@@ -251,28 +256,9 @@ export default async function ProjectPage({
               </dl>
             </div>
 
-            <nav
-              aria-label="On this page"
-              className="hidden lg:block pix-frame pix-soft bg-white dark:bg-black p-5"
-            >
-              <p
-                className={`${press.className} text-[8px] leading-none text-violet-600 dark:text-violet-300 mb-4`}
-              >
-                ON THIS PAGE
-              </p>
-              <ul className="grid gap-2.5">
-                {toc.map((t) => (
-                  <li key={t.id}>
-                    <a
-                      href={`#${t.id}`}
-                      className="text-[13px] text-black/60 dark:text-white/60 hover:text-violet-600 dark:hover:text-violet-300 outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                    >
-                      {t.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div className="hidden lg:block">
+              <TocNav items={toc} />
+            </div>
           </div>
         </aside>
 
@@ -280,145 +266,157 @@ export default async function ProjectPage({
         <article className="lg:order-1 min-w-0">
           {/* Screenshots */}
           {d.screenshots && d.screenshots.length > 0 && (
-            <section className="mb-16">
-              <Heading id="screens" n={n("screens")}>
-                Screenshots
-              </Heading>
-              <div className="grid sm:grid-cols-2 gap-5">
-                {d.screenshots.map((s) => (
-                  <ProjectShot key={s.src} {...s} />
-                ))}
-              </div>
-            </section>
+            <Reveal className="mb-16">
+              <section>
+                <Heading id="screens" n={n("screens")}>
+                  Screenshots
+                </Heading>
+                <ProjectGallery shots={d.screenshots} />
+              </section>
+            </Reveal>
           )}
 
           {/* Problem */}
-          <section className="mb-16">
-            <Heading id="problem" n={n("problem")}>
-              The problem
-            </Heading>
-            <blockquote className="border-l-4 border-violet-600 pl-5 sm:pl-6 text-[17px] sm:text-[19px] leading-relaxed text-black/80 dark:text-white/80">
-              {d.problem}
-            </blockquote>
-          </section>
+          <Reveal className="mb-16">
+            <section>
+              <Heading id="problem" n={n("problem")}>
+                The problem
+              </Heading>
+              <blockquote className="border-l-4 border-violet-600 pl-5 sm:pl-6 text-[17px] sm:text-[19px] leading-relaxed text-black/80 dark:text-white/80">
+                {d.problem}
+              </blockquote>
+            </section>
+          </Reveal>
 
           {/* Features */}
-          <section className="mb-16">
-            <Heading id="features" n={n("features")}>
-              What it does
-            </Heading>
-            <ul className="grid sm:grid-cols-2 gap-4">
-              {d.features.map((f, i) => (
-                <li
-                  key={f}
-                  className="pix-frame pix-soft [--pix-b:1px] bg-white dark:bg-black p-4 flex gap-3"
-                >
-                  <span
-                    className={`${press.className} text-[9px] leading-[1.8] text-violet-600 dark:text-violet-300 flex-shrink-0`}
+          <Reveal className="mb-16">
+            <section>
+              <Heading id="features" n={n("features")}>
+                What it does
+              </Heading>
+              <ul className="grid sm:grid-cols-2 gap-4">
+                {d.features.map((f, i) => (
+                  <li
+                    key={f}
+                    className="pix-frame pix-soft [--pix-b:1px] bg-white dark:bg-black p-4 flex gap-3"
                   >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-[14px] leading-relaxed text-black/75 dark:text-white/75">
-                    {f}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
+                    <span
+                      className={`${press.className} text-[9px] leading-[1.8] text-violet-600 dark:text-violet-300 flex-shrink-0`}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[14px] leading-relaxed text-black/75 dark:text-white/75">
+                      {f}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Reveal>
 
           {/* How it works: vertical stepper */}
           {d.howItWorks && (
-            <section className="mb-16">
-              <Heading id="how" n={n("how")}>
-                How it works
-              </Heading>
-              <ol className="relative grid gap-6 before:content-[''] before:absolute before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-black/15 dark:before:bg-white/15">
-                {d.howItWorks.map((s, i) => (
-                  <li key={s} className="relative flex gap-5">
-                    <span
-                      className={`${press.className} relative z-10 w-8 h-8 flex-shrink-0 flex items-center justify-center text-[9px] pix-frame pix-fill bg-violet-600 text-white`}
-                    >
-                      {i + 1}
-                    </span>
-                    <p className="pt-1 text-[15px] leading-relaxed text-black/75 dark:text-white/75">
-                      {s}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <Reveal className="mb-16">
+              <section>
+                <Heading id="how" n={n("how")}>
+                  How it works
+                </Heading>
+                <ol className="relative grid gap-6 before:content-[''] before:absolute before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-black/15 dark:before:bg-white/15">
+                  {d.howItWorks.map((s, i) => (
+                    <li key={s} className="relative flex gap-5">
+                      <span
+                        className={`${press.className} relative z-10 w-8 h-8 flex-shrink-0 flex items-center justify-center text-[9px] pix-frame pix-fill bg-violet-600 text-white`}
+                      >
+                        {i + 1}
+                      </span>
+                      <p className="pt-1 text-[15px] leading-relaxed text-black/75 dark:text-white/75">
+                        {s}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            </Reveal>
           )}
 
           {d.diagram && (
-            <section className="mb-16">
-              <Heading id="diagram" n={n("diagram")}>
-                {slug === "shiftc" ? "ShiftLang" : "Architecture"}
-              </Heading>
-              <pre className="pix-frame pix-soft overflow-x-auto p-5 text-[13px] leading-relaxed bg-black/[0.03] dark:bg-white/[0.04]">
-                <code>{d.diagram}</code>
-              </pre>
-            </section>
+            <Reveal className="mb-16">
+              <section>
+                <Heading id="diagram" n={n("diagram")}>
+                  {slug === "shiftc" ? "ShiftLang" : "Architecture"}
+                </Heading>
+                <pre className="pix-frame pix-soft overflow-x-auto p-5 text-[13px] leading-relaxed bg-black/[0.03] dark:bg-white/[0.04]">
+                  <code>{d.diagram}</code>
+                </pre>
+              </section>
+            </Reveal>
           )}
 
           {/* Decisions */}
           {d.decisions && (
-            <section className="mb-16">
-              <Heading id="decisions" n={n("decisions")}>
-                Engineering decisions
-              </Heading>
-              <ul className="grid gap-4">
-                {d.decisions.map((f) => (
-                  <li
-                    key={f}
-                    className="border-l-4 border-amber-500 bg-amber-500/[0.06] pl-5 pr-4 py-3 text-[15px] leading-relaxed text-black/80 dark:text-white/80"
-                  >
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <Reveal className="mb-16">
+              <section>
+                <Heading id="decisions" n={n("decisions")}>
+                  Engineering decisions
+                </Heading>
+                <ul className="grid gap-4">
+                  {d.decisions.map((f) => (
+                    <li
+                      key={f}
+                      className="border-l-4 border-amber-500 bg-amber-500/[0.06] pl-5 pr-4 py-3 text-[15px] leading-relaxed text-black/80 dark:text-white/80"
+                    >
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Reveal>
           )}
 
           {/* Stack */}
-          <section className="mb-16">
-            <Heading id="stack" n={n("stack")}>
-              Tech stack
-            </Heading>
-            <dl className="grid sm:grid-cols-2 gap-4">
-              {d.stack.map((s) => (
-                <div
-                  key={s.layer}
-                  className="pix-frame pix-soft [--pix-b:1px] bg-white dark:bg-black p-4"
-                >
-                  <dt
-                    className={`${press.className} text-[8px] leading-none text-violet-600 dark:text-violet-300 mb-3 uppercase`}
+          <Reveal className="mb-16">
+            <section>
+              <Heading id="stack" n={n("stack")}>
+                Tech stack
+              </Heading>
+              <dl className="grid sm:grid-cols-2 gap-4">
+                {d.stack.map((s) => (
+                  <div
+                    key={s.layer}
+                    className="pix-frame pix-soft [--pix-b:1px] bg-white dark:bg-black p-4"
                   >
-                    {s.layer}
-                  </dt>
-                  <dd className="text-[14px] leading-relaxed text-black/80 dark:text-white/80">
-                    {s.tech}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+                    <dt
+                      className={`${press.className} text-[8px] leading-none text-violet-600 dark:text-violet-300 mb-3 uppercase`}
+                    >
+                      {s.layer}
+                    </dt>
+                    <dd className="text-[14px] leading-relaxed text-black/80 dark:text-white/80">
+                      {s.tech}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </Reveal>
 
           {d.next && (
-            <section className="mb-4">
-              <Heading id="next" n={n("next")}>
-                {d.next.title}
-              </Heading>
-              <ul className="grid gap-3 border border-dashed border-black/25 dark:border-white/25 p-5">
-                {d.next.items.map((f) => (
-                  <li
-                    key={f}
-                    className="relative pl-5 text-[15px] leading-relaxed text-black/70 dark:text-white/70 before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:bg-black/30 dark:before:bg-white/30"
-                  >
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <Reveal className="mb-4">
+              <section>
+                <Heading id="next" n={n("next")}>
+                  {d.next.title}
+                </Heading>
+                <ul className="grid gap-3 border border-dashed border-black/25 dark:border-white/25 p-5">
+                  {d.next.items.map((f) => (
+                    <li
+                      key={f}
+                      className="relative pl-5 text-[15px] leading-relaxed text-black/70 dark:text-white/70 before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:bg-black/30 dark:before:bg-white/30"
+                    >
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Reveal>
           )}
         </article>
       </div>
