@@ -13,10 +13,10 @@ import {
   Cpu,
   Mail,
   Palette,
-  Meh,
   Telescope,
 } from "lucide-react";
 import Image from "next/image";
+import { Pixelify_Sans } from "next/font/google";
 import {
   motion,
   AnimatePresence,
@@ -25,6 +25,12 @@ import {
   type Variants,
 } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
+import PixelSprite from "./PixelSprite";
+
+const pixel = Pixelify_Sans({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const links = [
   { label: "Home", href: "#home", icon: Home },
@@ -33,7 +39,6 @@ const links = [
   { label: "Projects", href: "#projects", icon: Briefcase },
   { label: "Hobbies", href: "#hobbies", icon: Palette },
   { label: "My Rabbit Holes", href: "#rabbit-holes", icon: Telescope },
-  { label: "Pet Peeves", href: "#villain", icon: Meh },
   { label: "Contact", href: "#contact", icon: Mail },
 ];
 
@@ -75,7 +80,7 @@ const socials = [
   { icon: XIcon, href: "https://x.com/Mehadi_Hasan68", label: "X / Twitter" },
 ];
 
-// ─── Variants (typed properly) ────────────────────────────────────────
+// ─── Variants ─────────────────────────────────────────────────────────
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const mobileMenuVariants: Variants = {
@@ -111,6 +116,10 @@ const socialVariants: Variants = {
     transition: { delay: 0.1 + i * 0.07, duration: 0.4, ease: EASE_EXPO },
   }),
 };
+
+// ─── Shared pixel classes (thin 1px border + soft lavender shadow) ────
+const pixelSocialBtn =
+  "pix-frame pix-soft pix-bv pix-hot pix-amber pix-press flex items-center justify-center bg-white dark:bg-black text-black dark:text-white";
 
 // ─── Component ────────────────────────────────────────────────────────
 export default function Sidebar() {
@@ -154,11 +163,11 @@ export default function Sidebar() {
   return (
     <>
       {/* ─── DESKTOP SIDEBAR ──────────────────────────────────────────── */}
-      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-[240px] flex-col bg-white dark:bg-black border-r border-black/[0.07] dark:border-white/[0.08] z-50">
+      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-[240px] flex-col bg-white dark:bg-black border-r border-black/15 dark:border-white/15 z-50">
         {/* Logo */}
-        <div className="px-7 pt-9 pb-7 border-b border-black/[0.07] dark:border-white/[0.08] flex items-center justify-between gap-2">
+        <div className="px-5 pt-8 pb-6 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
           <Link href="#home" className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 border border-black/10 dark:border-white/10">
+            <div className="w-9 h-9 overflow-hidden flex-shrink-0 pix-frame">
               <Image
                 src="/my_image.jpg"
                 alt="Mehadi Hasan"
@@ -168,10 +177,14 @@ export default function Sidebar() {
               />
             </div>
             <div className="min-w-0">
-              <p className="text-[13px] font-semibold text-black dark:text-white leading-none tracking-tight truncate">
+              <p
+                className={`${pixel.className} text-[14px] font-bold text-black dark:text-white leading-none truncate`}
+              >
                 Mehadi Hasan
               </p>
-              <p className="text-[11px] text-black/35 dark:text-white/35 mt-0.5 tracking-widest uppercase">
+              <p
+                className={`${pixel.className} text-[11px] text-violet-600 dark:text-violet-300 mt-1 tracking-widest uppercase`}
+              >
                 Portfolio
               </p>
             </div>
@@ -180,43 +193,56 @@ export default function Sidebar() {
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 px-3 py-5 space-y-0.5 overflow-y-auto">
+        <nav className="flex-1 px-3 py-5 space-y-2 overflow-y-auto">
           <LayoutGroup id="desktop-nav">
             {links.map(({ label, href, icon: Icon }) => (
               <Link
                 key={label}
                 href={href}
                 onClick={() => setActive(label)}
-                className={`relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${
+                className={`${pixel.className} relative isolate flex items-center gap-3 px-4 py-2.5 text-[13px] font-semibold uppercase tracking-wide border border-transparent transition-colors duration-75 ${
                   active === label
-                    ? "text-white dark:text-black"
-                    : "text-black/75 dark:text-white/75"
+                    ? "text-white"
+                    : "text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white hover:bg-violet-50 dark:hover:bg-violet-950/60 hover:border-black/15 dark:hover:border-white/15"
                 }`}
               >
                 {active === label && (
                   <motion.span
                     layoutId="desktop-active-pill"
-                    className="absolute inset-0 rounded-xl bg-black dark:bg-white"
+                    className="absolute -inset-px pix-frame pix-fill bg-violet-600"
                     style={{ zIndex: -1 }}
                     transition={springTransition}
                   />
                 )}
-                <Icon size={15} className="flex-shrink-0 relative z-10" />
+                <Icon
+                  size={16}
+                  strokeWidth={2}
+                  className="flex-shrink-0 relative z-10"
+                />
                 <span className="relative z-10">{label}</span>
+                {active === label && (
+                  <PixelSprite
+                    name="arrow"
+                    size={2}
+                    className="relative z-10 ml-auto pix-blink"
+                  />
+                )}
               </Link>
             ))}
           </LayoutGroup>
         </nav>
 
         {/* Bottom */}
-        <div className="px-7 py-6 border-t border-black/[0.07] dark:border-white/[0.08] space-y-4">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[11px] text-black/40 dark:text-white/40 tracking-wider uppercase font-medium">
+        <div className="px-5 py-6 border-t border-black/10 dark:border-white/10 space-y-5">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2 h-2 bg-emerald-500 animate-pulse" />
+            <span
+              className={`${pixel.className} text-[12px] text-black/70 dark:text-white/70 tracking-widest uppercase font-semibold`}
+            >
               Available
             </span>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             {socials.map(({ icon: Icon, href, label }, i) => (
               <motion.div
                 key={label}
@@ -230,7 +256,7 @@ export default function Sidebar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg border border-black/10 dark:border-white/10 text-black/35 dark:text-white/35 hover:text-black dark:hover:text-white hover:border-black/25 dark:hover:border-white/25 hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-all duration-200"
+                  className={`w-9 h-9 ${pixelSocialBtn}`}
                 >
                   <Icon size={15} />
                 </Link>
@@ -241,10 +267,10 @@ export default function Sidebar() {
       </aside>
 
       {/* ─── MOBILE TOP BAR ───────────────────────────────────────────── */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-sm border-b border-black/[0.07] dark:border-white/[0.08]">
-        <div className="flex items-center justify-between px-5 py-3.5">
-          <Link href="#home" className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 border border-black/10 dark:border-white/10">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white dark:bg-black border-b border-black/15 dark:border-white/15">
+        <div className="flex items-center justify-between px-5 py-3">
+          <Link href="#home" className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 overflow-hidden flex-shrink-0 pix-frame">
               <Image
                 src="/my_image.jpg"
                 alt="Mehadi Hasan"
@@ -253,16 +279,19 @@ export default function Sidebar() {
                 className="object-cover object-top w-full h-full"
               />
             </div>
-            <span className="text-[13px] font-semibold text-black dark:text-white truncate">
+            <span
+              className={`${pixel.className} text-[15px] font-bold text-black dark:text-white truncate`}
+            >
               Mehadi Hasan
             </span>
           </Link>
-          <div className="flex items-center gap-2 flex-shrink-0 ml-3">
+          <div className="flex items-center gap-3 flex-shrink-0 ml-3">
             <ThemeToggle />
             <motion.button
               onClick={() => setOpen(!open)}
-              whileTap={shouldReduceMotion ? {} : { scale: 0.9 }}
-              className="w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/20 text-black/60 dark:text-white/85 hover:text-black dark:hover:text-white transition-colors"
+              aria-label="Open menu"
+              whileTap={shouldReduceMotion ? {} : { scale: 0.92 }}
+              className={`w-9 h-9 flex-shrink-0 ${pixelSocialBtn}`}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -272,7 +301,11 @@ export default function Sidebar() {
                   exit={{ opacity: 0, rotate: 45 }}
                   transition={{ duration: 0.15 }}
                 >
-                  {open ? <X size={17} /> : <Menu size={17} />}
+                  {open ? (
+                    <X size={17} strokeWidth={2} />
+                  ) : (
+                    <Menu size={17} strokeWidth={2} />
+                  )}
                 </motion.span>
               </AnimatePresence>
             </motion.button>
@@ -291,30 +324,37 @@ export default function Sidebar() {
             exit="exit"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-black/[0.07] dark:border-white/[0.08]">
-              <Link href="#home" className="flex items-center gap-2.5">
-                <div className="w-8 h-8 bg-black dark:bg-white rounded-lg flex items-center justify-center">
-                  <span className="text-white dark:text-black text-xs font-bold">
-                    MH
-                  </span>
+            <div className="flex items-center justify-between px-5 py-3 border-b border-black/15 dark:border-white/15">
+              <Link
+                href="#home"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3"
+              >
+                <div
+                  className={`${pixel.className} w-9 h-9 pix-frame pix-fill flex items-center justify-center`}
+                >
+                  <span className="text-white text-xs font-bold">MH</span>
                 </div>
-                <span className="text-[13px] font-semibold text-black dark:text-white">
+                <span
+                  className={`${pixel.className} text-[15px] font-bold text-black dark:text-white`}
+                >
                   Mehadi Hasan
                 </span>
               </Link>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
                 <ThemeToggle />
                 <button
                   onClick={() => setOpen(false)}
-                  className="w-9 h-9 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/20 text-black/60 dark:text-white/85 hover:text-black dark:hover:text-white transition-colors"
+                  aria-label="Close menu"
+                  className={`w-9 h-9 ${pixelSocialBtn}`}
                 >
-                  <X size={17} />
+                  <X size={17} strokeWidth={2} />
                 </button>
               </div>
             </div>
 
             {/* Links */}
-            <nav className="flex-1 px-5 pt-6 space-y-2">
+            <nav className="flex-1 px-5 pt-6 space-y-3 overflow-y-auto">
               <LayoutGroup id="mobile-nav">
                 {links.map(({ label, href, icon: Icon }, i) => (
                   <motion.div
@@ -331,21 +371,25 @@ export default function Sidebar() {
                         setActive(label);
                         setOpen(false);
                       }}
-                      className={`relative flex items-center gap-4 px-5 py-4 rounded-2xl font-medium text-base overflow-hidden ${
+                      className={`${pixel.className} relative isolate flex items-center gap-4 px-5 py-3.5 text-lg font-semibold uppercase tracking-wide pix-frame pix-soft pix-bv pix-press ${
                         active === label
-                          ? "text-white dark:text-black border-none"
-                          : "text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1]"
+                          ? "text-white"
+                          : "text-black dark:text-white"
                       }`}
                     >
                       {active === label && (
                         <motion.span
                           layoutId="mobile-active-pill"
-                          className="absolute inset-0 bg-black dark:bg-white"
+                          className="absolute inset-0 pix-fill bg-violet-600"
                           style={{ zIndex: -1 }}
                           transition={springTransition}
                         />
                       )}
-                      <Icon size={18} className="relative z-10 flex-shrink-0" />
+                      <Icon
+                        size={18}
+                        strokeWidth={2}
+                        className="relative z-10 flex-shrink-0"
+                      />
                       <span className="relative z-10">{label}</span>
                     </Link>
                   </motion.div>
@@ -354,11 +398,13 @@ export default function Sidebar() {
             </nav>
 
             {/* Socials */}
-            <div className="px-5 py-8 border-t border-black/[0.07] dark:border-white/[0.08]">
-              <p className="text-[11px] text-black/30 dark:text-white/30 uppercase tracking-widest mb-4">
+            <div className="px-5 py-7 border-t border-black/15 dark:border-white/15">
+              <p
+                className={`${pixel.className} text-[12px] text-violet-600 dark:text-violet-300 uppercase tracking-widest mb-4`}
+              >
                 Find me on
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 {socials.map(({ icon: Icon, href, label }, i) => (
                   <motion.div
                     key={label}
@@ -371,7 +417,8 @@ export default function Sidebar() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-11 h-11 flex items-center justify-center rounded-xl border border-black/10 dark:border-white/10 text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30 transition-all"
+                      aria-label={label}
+                      className={`w-11 h-11 ${pixelSocialBtn}`}
                     >
                       <Icon size={17} />
                     </Link>

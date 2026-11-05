@@ -1,0 +1,14 @@
+import { Pixelify_Sans, Press_Start_2P } from "next/font/google";
+
+/** Headings, buttons, nav labels */
+export const pixel = Pixelify_Sans({
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/** True 8-bit arcade font. Use ONLY for tiny labels (8–10px): STAGE 02, PLAYER 1, LV 9 */
+export const press = Press_Start_2P({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});

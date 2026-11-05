@@ -8,7 +8,6 @@ import Footer from "@/components/Footer";
 import Sidebar from "@/components/Sidebar";
 import Hobbies from "@/components/Hobbies";
 import SectionWrapper from "@/ui/SectionWrapper";
-import VillainOrigin from "@/components/VillainOrigin";
 import RabbitHoles from "@/components/RabbitHoles";
 
 export default function Home() {
@@ -65,10 +64,6 @@ export default function Home() {
 
       <SectionWrapper id="rabbit-holes">
         <RabbitHoles />
-      </SectionWrapper>
-
-      <SectionWrapper id="villain">
-        <VillainOrigin />
       </SectionWrapper>
 
       <SectionWrapper id="contact">

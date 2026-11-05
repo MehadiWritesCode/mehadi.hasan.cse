@@ -4,8 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-import { type Tab, TABS, ACCENT_COLORS, projects } from "../data/project.data";
-import { getTagColor, StarRating, GithubIcon } from "../utils/project.utils";
+import { type Tab, TABS, projects } from "../data/project.data";
+import { StarRating, GithubIcon } from "../utils/project.utils";
+import { pixel, press } from "./pixel-fonts";
+import PixelSprite from "./PixelSprite";
+
+// Small square icon button (GitHub / live link): amber fill on hover
+const iconBtn =
+  "w-8 h-8 flex items-center justify-center pix-frame pix-soft pix-hover-line pix-amber pix-press bg-white dark:bg-black text-black/60 dark:text-white/60 outline-none focus-visible:ring-2 focus-visible:ring-violet-500";
 
 export default function Projects() {
   const [activeTab, setActiveTab] = useState<Tab>("favs");
@@ -20,23 +26,53 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="lg:ml-[240px] py-10 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08]"
+      className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-16">
-        {/* Label */}
-        <div className="flex items-center gap-4 mb-16">
-          <span className="font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-[0.25em]">
-            04 — Projects
+      {/* Chapter break */}
+      <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
+
+      {/* Subtle grid background */}
+      <div
+        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      />
+
+      {/* Large ghosted number */}
+      <span
+        className={`${pixel.className} absolute right-8 top-10 font-bold text-[200px] leading-none text-black/[0.025] dark:text-white/[0.04] select-none pointer-events-none hidden lg:block`}
+      >
+        04
+      </span>
+
+      <div className="relative max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
+        {/* Section label */}
+        <div className="flex items-center gap-4 mb-10 lg:mb-16">
+          <span
+            className={`${press.className} pix-frame pix-fill pix-dr-amber px-3 py-2 text-[10px] leading-none`}
+          >
+            STAGE 04
           </span>
-          <div className="flex-1 h-px bg-black/[0.07] dark:bg-white/[0.08]" />
+          <span
+            className={`${press.className} text-[10px] leading-none text-black/45 dark:text-white/45`}
+          >
+            PROJECTS
+          </span>
+          <div className="flex-1 pix-divider" />
         </div>
 
-        <div className="flex items-end justify-between mb-10">
+        {/* Heading */}
+        <div className="flex items-end justify-between gap-6 mb-10">
           <div>
-            <h2 className="font-display font-semibold text-[clamp(1.9rem,3.5vw,2.8rem)] text-black dark:text-white leading-[1.15]">
+            <h2
+              className={`${pixel.className} font-bold text-[clamp(1.8rem,3.4vw,2.7rem)] text-black dark:text-white leading-[1.15]`}
+            >
               Small but mine.
             </h2>
-            <p className="text-black/50 dark:text-white/50 mt-2 text-[13px] leading-relaxed max-w-sm">
+            <p className="text-black/50 dark:text-white/50 mt-3 text-[14px] leading-relaxed max-w-sm">
               Not a lot — but every line is something I actually cared about
               building.
             </p>
@@ -45,25 +81,39 @@ export default function Projects() {
             href="https://github.com/MehadiWritesCode"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-2 text-[13px] text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-medium"
+            className={`${pixel.className} hidden md:inline-flex items-center gap-2 px-3.5 py-2 mr-1 text-[13px] font-semibold uppercase tracking-wide pix-frame pix-bv pix-dr pix-amber pix-press bg-white dark:bg-black text-black dark:text-white flex-shrink-0`}
           >
             <GithubIcon size={14} />
             All on GitHub
           </Link>
         </div>
 
-        {/* Tab Bar */}
-        <div className="flex gap-1 mb-10 bg-black/[0.04] dark:bg-white/[0.06] w-fit p-1 rounded-xl border border-black/[0.06] dark:border-white/[0.08] overflow-x-auto max-w-full">
+        {/* Tabs */}
+        <div
+          role="tablist"
+          aria-label="Project categories"
+          className="flex gap-3 mb-10 overflow-x-auto max-w-full py-2 px-1"
+          style={{ scrollbarWidth: "none" }}
+        >
           {TABS.map((tab) => (
             <button
               key={tab.key}
+              role="tab"
+              aria-selected={activeTab === tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`px-4 sm:px-5 py-2 rounded-lg text-[12px] sm:text-[13px] font-medium transition-all duration-200 whitespace-nowrap ${
+              className={`${press.className} flex-shrink-0 mx-[2px] px-3.5 py-3 text-[10px] leading-none uppercase whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black ${
                 activeTab === tab.key
-                  ? "bg-white dark:bg-black text-black dark:text-white shadow-sm border border-black/[0.08] dark:border-white/[0.1]"
-                  : "text-black/55 dark:text-white/55 hover:text-black/80 dark:hover:text-white/80"
+                  ? "pix-frame pix-fill"
+                  : "pix-frame pix-hover-line [--pix-c:transparent] text-black/55 dark:text-white/55 hover:text-black dark:hover:text-white hover:bg-violet-50 dark:hover:bg-violet-950/60"
               }`}
             >
+              {activeTab === tab.key && (
+                <PixelSprite
+                  name="arrow"
+                  size={2}
+                  className="inline-block mr-2 -mt-[2px] pix-blink"
+                />
+              )}
               {tab.label}
             </button>
           ))}
@@ -71,42 +121,49 @@ export default function Projects() {
 
         {/* Grid */}
         {filtered.length === 0 ? (
-          <p className="text-black/45 dark:text-white/45 text-sm py-16 text-center">
-            No projects in this category yet.
-          </p>
+          <div className="pix-frame pix-soft py-14 text-center mx-[2px]">
+            <p
+              className={`${press.className} text-[10px] leading-none text-black/50 dark:text-white/50`}
+            >
+              NO QUEST FOUND
+            </p>
+            <p
+              className={`${press.className} mt-5 text-[8px] leading-none text-violet-600 dark:text-violet-300 pix-blink`}
+            >
+              TRY ANOTHER TAB
+            </p>
+          </div>
         ) : (
-          <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
-            {filtered.map((p, i) => (
+          <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
+            {filtered.map((p) => (
               <div
                 key={p.num}
-                className="group relative bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.07] dark:border-white/[0.08] rounded-2xl p-5 sm:p-8 hover:border-black/[0.16] dark:hover:border-white/[0.2] hover:bg-white dark:hover:bg-white/[0.05] hover:shadow-[0_8px_30px_rgba(0,0,0,0.07)] dark:hover:shadow-none transition-all duration-300 overflow-hidden"
+                className="group relative pix-frame pix-soft pix-bv pix-hot pix-lift bg-white dark:bg-black p-5 sm:p-7"
               >
-                {/* Colored left accent on hover */}
-                <div
-                  className="absolute left-0 top-6 bottom-6 w-[2.5px] scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top rounded-full"
-                  style={{
-                    background: ACCENT_COLORS[i % ACCENT_COLORS.length],
-                  }}
-                />
-
                 {/* Top row */}
-                <div className="flex items-center justify-between mb-5 sm:mb-6">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono-custom text-[11px] text-black/35 dark:text-white/35 uppercase tracking-[0.2em]">
+                <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="font-mono-custom text-[12px] text-violet-600 dark:text-violet-300 tracking-[0.2em]">
                       {p.num}
                     </span>
                     {activeTab === "others" && p.stars !== undefined && (
                       <StarRating count={p.stars} />
                     )}
                   </div>
-                  <div className="flex items-center gap-2">
+
+                  <div className="flex items-center gap-2.5 flex-shrink-0">
                     {p.inProgress && (
-                      <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-400/30 bg-amber-50 dark:bg-amber-400/10 px-2.5 py-0.5 rounded-full">
+                      <span className="pix-frame pix-c-amber [--pix-b:1px] text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-400/10 px-2 py-0.5">
                         In Progress
                       </span>
                     )}
                     {p.featured && !p.inProgress && activeTab !== "others" && (
-                      <span className="text-[11px] font-medium text-white dark:text-black border border-black/10 dark:border-white/10 px-2.5 py-0.5 rounded-full bg-black dark:bg-white">
+                      <span className="pix-frame [--pix-b:1px] inline-flex items-center gap-1.5 text-[11px] font-medium text-white bg-violet-600 px-2 py-0.5">
+                        <PixelSprite
+                          name="star"
+                          size={2}
+                          className="text-amber-300"
+                        />
                         Featured
                       </span>
                     )}
@@ -114,35 +171,37 @@ export default function Projects() {
                       href={p.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-7 h-7 flex items-center justify-center rounded-lg border border-black/[0.08] dark:border-white/[0.1] text-black/45 dark:text-white/45 hover:text-black dark:hover:text-white hover:border-black/20 dark:hover:border-white/20 transition-all"
+                      aria-label={`${p.title} on GitHub`}
+                      className={iconBtn}
                     >
-                      <GithubIcon size={13} />
+                      <GithubIcon size={14} />
                     </Link>
                     {p.live && (
                       <Link
                         href={p.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-7 h-7 flex items-center justify-center rounded-lg border border-black/[0.08] dark:border-white/[0.1] text-black/45 dark:text-white/45 hover:text-black dark:hover:text-white hover:border-black/20 dark:hover:border-white/20 transition-all"
+                        aria-label={`${p.title} live demo`}
+                        className={iconBtn}
                       >
-                        <ArrowUpRight size={13} />
+                        <ArrowUpRight size={14} strokeWidth={2} />
                       </Link>
                     )}
                   </div>
                 </div>
 
-                <h3 className="font-display font-semibold text-lg sm:text-xl text-black dark:text-white mb-2.5 sm:mb-3">
+                <h3 className="font-display font-semibold text-lg sm:text-xl text-black dark:text-white mb-2.5 leading-tight">
                   {p.title}
                 </h3>
-                <p className="text-black/55 dark:text-white/55 text-[13px] leading-relaxed mb-5 sm:mb-6">
+                <p className="text-black/55 dark:text-white/55 text-[14px] leading-relaxed mb-5 sm:mb-6">
                   {p.description}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2.5">
                   {p.tags.map((tag) => (
                     <span
                       key={tag}
-                      className={`text-[11px] uppercase tracking-wider px-3 py-1 border rounded-full ${getTagColor(tag)}`}
+                      className="pix-frame pix-soft [--pix-b:1px] text-[11px] uppercase tracking-wider px-2.5 py-1 text-black/65 dark:text-white/65"
                     >
                       {tag}
                     </span>
