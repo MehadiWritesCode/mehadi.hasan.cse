@@ -151,11 +151,11 @@ export default function Contact() {
             </p>
 
             <Link
-              href="mailto:mehadi.hasan.engr@gmail.com"
+              href="mailto:mehedihasan6838@gmail.com"
               className={`${pixel.className} group inline-flex items-center gap-3 mx-[2px] mb-8 max-w-[calc(100%-4px)] px-5 sm:px-7 py-3.5 text-[15px] sm:text-base font-semibold break-all sm:break-normal pix-frame pix-fill pix-dr-amber pix-lift pix-press outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black`}
             >
               <Mail size={18} strokeWidth={2.5} className="flex-shrink-0" />
-              mehadi.hasan.engr@gmail.com
+              mehedihasan6838@gmail.com
               <Send
                 size={14}
                 strokeWidth={2.5}

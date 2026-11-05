@@ -198,6 +198,15 @@ export default function Projects() {
                   {p.description}
                 </p>
 
+                {p.slug && (
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    className={`${press.className} inline-flex items-center gap-2 mb-5 sm:mb-6 text-[9px] leading-none uppercase text-violet-600 dark:text-violet-300 hover:underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-violet-500`}
+                  >
+                    Case study <ArrowUpRight size={12} strokeWidth={2} />
+                  </Link>
+                )}
+
                 <div className="flex flex-wrap gap-2.5">
                   {p.tags.map((tag) => (
                     <span

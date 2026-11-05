@@ -123,25 +123,30 @@ export default function Sidebar() {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const sectionIds = links.map((l) => l.href.replace("#", ""));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const label = links.find(
-              (l) => l.href === `#${entry.target.id}`,
-            )?.label;
-            if (label) setActive(label);
-          }
-        });
-      },
-      { threshold: 0.35 },
-    );
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    const update = () => {
+      const line = window.innerHeight * 0.35;
+      let current = links[0].label;
+
+      for (const l of links) {
+        const el = document.getElementById(l.href.slice(1));
+        if (el && el.getBoundingClientRect().top <= line) current = l.label;
+      }
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) current = links[links.length - 1].label;
+
+      setActive(current);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   useEffect(() => {

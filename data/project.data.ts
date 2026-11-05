@@ -11,6 +11,8 @@ export type Project = {
   inProgress: boolean;
   cats: Tab[];
   stars?: number;
+  /** If set, the card links to /projects/[slug] (needs an entry in project.details.ts) */
+  slug?: string;
 };
 
 export const TABS: { key: Tab; label: string }[] = [
@@ -54,6 +56,7 @@ export const projects: Project[] = [
       "https://github.com/MehadiWritesCode/Citizen-Govt-Connection-Platform",
     live: "https://cgcp-bd.vercel.app",
     featured: true,
+    slug: "cgcp",
     inProgress: false,
     cats: ["favs"],
   },
@@ -75,6 +78,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/NetSpy",
     live: "",
     featured: true,
+    slug: "netspy",
     inProgress: false,
     cats: ["favs"],
   },
@@ -154,6 +158,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/shiftC",
     live: "",
     featured: true,
+    slug: "shiftc",
     inProgress: false,
     cats: ["favs"],
   },
@@ -253,6 +258,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/feed-guard",
     live: "",
     featured: true,
+    slug: "feedguard",
     inProgress: false,
     cats: ["favs", "ai"],
   },
@@ -276,6 +282,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/nixbird",
     live: "https://nixbird.com",
     featured: true,
+    slug: "nixbird",
     inProgress: false,
     cats: ["favs"],
   },
@@ -302,6 +309,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/repo-explainer",
     live: "https://repo-explainer.netlify.app",
     featured: true,
+    slug: "repo-explainer",
     inProgress: false,
     cats: ["saas"],
   },
@@ -348,6 +356,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/keyra",
     live: "https://keyra-vault.vercel.app",
     featured: true,
+    slug: "keyra",
     inProgress: false,
     cats: ["saas"],
   },
@@ -448,6 +457,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/website-uptime-monitor",
     live: "https://mehadi-uptime-monitor.vercel.app",
     featured: true,
+    slug: "uptime-monitor",
     inProgress: false,
     cats: ["saas"],
   },
@@ -475,6 +485,7 @@ export const projects: Project[] = [
     github: "https://github.com/MehadiWritesCode/fair-fare",
     live: "https://rickshaw-bhara.vercel.app",
     featured: true,
+    slug: "fair-fare",
     inProgress: false,
     cats: ["favs", "ai"],
   },
