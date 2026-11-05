@@ -307,26 +307,7 @@ export default function Skills() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <style>{`
-        @keyframes marquee {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-          animation: marquee 26s linear infinite;
-          will-change: transform;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-marquee { animation: none; }
-        }
-        .skills-nav::-webkit-scrollbar { display: none; }
-        .skills-nav { -ms-overflow-style: none; scrollbar-width: none; }
-      `}</style>
-
-      <section
-        id="skills"
-        className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black"
-      >
+      <section className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black">
         {/* Chapter break */}
         <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
 

@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { type Tab, TABS, projects } from "../data/project.data";
 import { StarRating, GithubIcon } from "../utils/project.utils";
-import { pixel, press } from "./pixel-fonts";
+import { pixel, press, clear } from "./pixel-fonts";
 import PixelSprite from "./PixelSprite";
 
 // Small square icon button (GitHub / live link): amber fill on hover
@@ -24,10 +24,7 @@ export default function Projects() {
     });
 
   return (
-    <section
-      id="projects"
-      className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black"
-    >
+    <section className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black">
       {/* Chapter break */}
       <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
 
@@ -143,7 +140,9 @@ export default function Projects() {
                 {/* Top row */}
                 <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-mono-custom text-[12px] text-violet-600 dark:text-violet-300 tracking-[0.2em]">
+                    <span
+                      className={`${press.className} text-[10px] leading-none text-violet-600 dark:text-violet-300`}
+                    >
                       {p.num}
                     </span>
                     {activeTab === "others" && p.stars !== undefined && (
@@ -190,7 +189,9 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <h3 className="font-display font-semibold text-lg sm:text-xl text-black dark:text-white mb-2.5 leading-tight">
+                <h3
+                  className={`${clear.className} font-bold text-lg sm:text-xl tracking-tight text-black dark:text-white mb-2.5 leading-tight`}
+                >
                   {p.title}
                 </h3>
                 <p className="text-black/55 dark:text-white/55 text-[14px] leading-relaxed mb-5 sm:mb-6">

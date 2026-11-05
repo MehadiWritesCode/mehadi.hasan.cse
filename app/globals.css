@@ -54,6 +54,7 @@
 
 .animate-marquee {
   animation: marquee 25s linear infinite;
+  will-change: transform;
 }
 
 .delay-1 {
@@ -73,14 +74,6 @@
 }
 .delay-6 {
   animation-delay: 0.8s;
-}
-
-.font-display {
-  font-family: "Georgia", serif;
-}
-
-.font-mono-custom {
-  font-family: "Courier New", monospace;
 }
 
 html {
@@ -284,10 +277,28 @@ textarea {
   color: #fff;
 }
 
+/* skills tab bar: hide the horizontal scrollbar */
+.skills-nav::-webkit-scrollbar {
+  display: none;
+}
+.skills-nav {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* reduced motion: stop every looping animation, never leave content hidden */
 @media (prefers-reduced-motion: reduce) {
   .pix-blink,
-  .pix-bob {
+  .pix-bob,
+  .animate-float,
+  .animate-spin-slow,
+  .animate-marquee {
     animation: none;
+  }
+  .animate-fadeUp {
+    animation: none;
+    opacity: 1 !important;
+    transform: none;
   }
   .pix-lift,
   .pix-press {

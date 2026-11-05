@@ -17,7 +17,7 @@ const roles = [
 const stats = [
   { n: "1+", label: "Years exp." },
   { n: "15+", label: "Projects" },
-  { n: "0", label: "Clients" },
+  { n: "8", label: "Simulations" },
 ];
 
 // retro "stepped" bob for the floating chips

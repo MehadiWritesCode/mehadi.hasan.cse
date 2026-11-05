@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "./pixel.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mehadi Hasan | Full Stack Developer",
     description: "CSE Student & Full Stack Developer from Bangladesh.",
-    images: ["/og-image.png"],
+    images: ["/my_image.jpg"],
   },
   robots: { index: true, follow: true },
   alternates: { canonical: "https://mehadi-hasan-cse.netlify.app" },
@@ -61,12 +60,14 @@ export const metadata: Metadata = {
     apple: [
       { url: "/icons/icon-180x180.png", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: ["/icons/favicon.ico"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#8B0020",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
   width: "device-width",
   initialScale: 1,
 };

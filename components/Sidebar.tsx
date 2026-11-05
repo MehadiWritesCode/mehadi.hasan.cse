@@ -16,7 +16,6 @@ import {
   Telescope,
 } from "lucide-react";
 import Image from "next/image";
-import { Pixelify_Sans } from "next/font/google";
 import {
   motion,
   AnimatePresence,
@@ -26,11 +25,7 @@ import {
 } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import PixelSprite from "./PixelSprite";
-
-const pixel = Pixelify_Sans({
-  subsets: ["latin"],
-  display: "swap",
-});
+import { pixel } from "./pixel-fonts";
 
 const links = [
   { label: "Home", href: "#home", icon: Home },
@@ -330,10 +325,14 @@ export default function Sidebar() {
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3"
               >
-                <div
-                  className={`${pixel.className} w-9 h-9 pix-frame pix-fill flex items-center justify-center`}
-                >
-                  <span className="text-white text-xs font-bold">MH</span>
+                <div className="w-9 h-9 overflow-hidden flex-shrink-0 pix-frame">
+                  <Image
+                    src="/my_image.jpg"
+                    alt="Mehadi Hasan"
+                    width={36}
+                    height={36}
+                    className="object-cover object-top w-full h-full"
+                  />
                 </div>
                 <span
                   className={`${pixel.className} text-[15px] font-bold text-black dark:text-white`}

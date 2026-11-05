@@ -1,4 +1,8 @@
-import { Pixelify_Sans, Press_Start_2P } from "next/font/google";
+import {
+  Pixelify_Sans,
+  Press_Start_2P,
+  JetBrains_Mono,
+} from "next/font/google";
 
 /** Headings, buttons, nav labels */
 export const pixel = Pixelify_Sans({
@@ -9,6 +13,12 @@ export const pixel = Pixelify_Sans({
 /** True 8-bit arcade font. Use ONLY for tiny labels (8–10px): STAGE 02, PLAYER 1, LV 9 */
 export const press = Press_Start_2P({
   weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/** Clear, highly legible font for places where the pixel font is hard to read (e.g. project card titles) */
+export const clear = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
 });

@@ -24,10 +24,7 @@ const HP = [1, 1, 1, 1, 0];
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black"
-    >
+    <section className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black">
       {/* Chapter break */}
       <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
 

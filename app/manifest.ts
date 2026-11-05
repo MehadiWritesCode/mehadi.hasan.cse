@@ -4,13 +4,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "My Portfolio",
-    short_name: "Portfolio",
-    description: "My personal portfolio website",
+    name: "Mehadi Hasan | Portfolio",
+    short_name: "Mehadi",
+    description: "Full Stack Developer portfolio — Mehadi Hasan",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#8B0020",
+    theme_color: "#7c3aed",
     orientation: "portrait-primary",
     icons: [
       { src: "/icons/icon-72x72.png", sizes: "72x72", type: "image/png" },
