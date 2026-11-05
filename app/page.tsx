@@ -9,6 +9,7 @@ import Sidebar from "@/components/Sidebar";
 import Hobbies from "@/components/Hobbies";
 import SectionWrapper from "@/ui/SectionWrapper";
 import RabbitHoles from "@/components/RabbitHoles";
+import FootballPet from "@/components/FootballPet";
 
 export default function Home() {
   const jsonLd = {
@@ -31,7 +32,7 @@ export default function Home() {
     ],
     sameAs: [
       "https://github.com/MehadiWritesCode",
-      "https://www.linkedin.com/in/mehadi-hasan-4476b1392/",
+      "https://linkedin.com/in/MehadiWritesCode",
     ],
   };
 
@@ -71,6 +72,8 @@ export default function Home() {
       </SectionWrapper>
 
       <Footer />
+
+      <FootballPet />
     </main>
   );
 }
