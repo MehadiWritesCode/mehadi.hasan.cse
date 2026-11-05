@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, ArrowUp } from "lucide-react";
+import { pixel, press } from "./pixel-fonts";
+import PixelSprite from "./PixelSprite";
 
 function GithubIcon({ size = 15 }: { size?: number }) {
   return (
@@ -30,6 +32,8 @@ const navLinks = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Hobbies", href: "#hobbies" },
+  { label: "Rabbit Holes", href: "#rabbit-holes" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -47,21 +51,33 @@ const socials = [
   { icon: XIcon, href: "https://x.com/Mehadi_Hasan68", label: "X / Twitter" },
 ];
 
+// Same look as the Sidebar social buttons
+const pixelSocialBtn =
+  "pix-frame pix-soft pix-bv pix-hot pix-amber pix-press flex items-center justify-center bg-white dark:bg-black text-black dark:text-white outline-none focus-visible:ring-2 focus-visible:ring-violet-500";
+
+const linkClass =
+  "group inline-flex items-center gap-2 text-[14px] text-black/60 dark:text-white/60 hover:text-violet-600 dark:hover:text-violet-300 outline-none focus-visible:ring-2 focus-visible:ring-violet-500";
+
 export default function Footer() {
   return (
-    <footer className="lg:ml-[240px] bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08] overflow-visible">
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-16 pt-10 pb-9">
-        <div className="grid md:grid-cols-[1.3fr_1fr_1fr] gap-8 md:gap-8">
+    <footer className="lg:ml-[240px] relative bg-white dark:bg-black">
+      {/* Chapter break */}
+      <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
+
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-16 pt-16 pb-9">
+        <div className="grid md:grid-cols-[1.3fr_1fr_1fr] gap-10 md:gap-8">
           {/* Brand */}
           <div>
-            <p className="font-display font-semibold text-base text-black dark:text-white mb-2.5 leading-normal">
+            <p
+              className={`${pixel.className} font-bold text-[22px] text-black dark:text-white mb-3 leading-none [text-shadow:2px_2px_0_#fcd34d] dark:[text-shadow:2px_2px_0_#b45309]`}
+            >
               Mehadi Hasan
             </p>
-            <p className="text-black/40 dark:text-white/40 text-[13px] leading-relaxed max-w-xs mb-4">
+            <p className="text-black/50 dark:text-white/50 text-[13px] leading-relaxed max-w-xs mb-5">
               Full-stack developer building clean, fast, and user-focused web
               apps from Dhaka, Bangladesh.
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               {socials.map(({ icon: Icon, href, label }) => (
                 <Link
                   key={label}
@@ -69,9 +85,9 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-7 h-7 flex items-center justify-center rounded-lg border border-black/10 dark:border-white/10 text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white hover:border-black/25 dark:hover:border-white/25 hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-all duration-200"
+                  className={`w-9 h-9 ${pixelSocialBtn}`}
                 >
-                  <Icon size={13} />
+                  <Icon size={15} />
                 </Link>
               ))}
             </div>
@@ -79,17 +95,21 @@ export default function Footer() {
 
           {/* Nav */}
           <div>
-            <p className="font-mono-custom text-[10px] text-black/45 dark:text-white/45 uppercase tracking-[0.2em] mb-3">
-              Navigate
+            <p
+              className={`${press.className} text-[9px] leading-none text-violet-600 dark:text-violet-300 mb-5`}
+            >
+              NAVIGATE
             </p>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-[13px] text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors"
-                  >
-                    {link.label}
+                  <Link href={link.href} className={linkClass}>
+                    <PixelSprite
+                      name="arrow"
+                      size={2}
+                      className="opacity-0 group-hover:opacity-100 text-violet-600 dark:text-violet-300 -ml-4 group-hover:ml-0 transition-[margin] duration-75 [transition-timing-function:steps(2,end)]"
+                    />
+                    <span className={pixel.className}>{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -98,39 +118,51 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="font-mono-custom text-[10px] text-black/45 dark:text-white/45 uppercase tracking-[0.2em] mb-3">
-              Get in touch
+            <p
+              className={`${press.className} text-[9px] leading-none text-violet-600 dark:text-violet-300 mb-5`}
+            >
+              GET IN TOUCH
             </p>
-            <div className="space-y-2">
+            <div className="space-y-3">
               <Link
                 href="mailto:mehadi.hasan.engr@gmail.com"
-                className="flex items-center gap-2 text-[13px] text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors"
+                className="flex items-center gap-2.5 text-[13px] text-black/60 dark:text-white/60 hover:text-violet-600 dark:hover:text-violet-300 outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               >
-                <Mail size={12} className="flex-shrink-0" />
+                <Mail size={14} strokeWidth={2.5} className="flex-shrink-0" />
                 <span className="truncate">mehadi.hasan.engr@gmail.com</span>
               </Link>
-              <div className="flex items-center gap-2 text-[13px] text-black/50 dark:text-white/50">
-                <MapPin size={12} className="flex-shrink-0" />
+              <div className="flex items-center gap-2.5 text-[13px] text-black/60 dark:text-white/60">
+                <MapPin size={14} strokeWidth={2.5} className="flex-shrink-0" />
                 Dhaka, Bangladesh · UTC+6
+              </div>
+              <div className="flex items-center gap-2.5 pt-1">
+                <span className="w-2 h-2 bg-emerald-500 animate-pulse flex-shrink-0" />
+                <span
+                  className={`${press.className} text-[8px] leading-none text-black/60 dark:text-white/60`}
+                >
+                  AVAILABLE
+                </span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="h-px bg-black/[0.06] dark:bg-white/[0.08] my-6" />
+        <div className="pix-divider my-8" />
 
         {/* Bottom bar */}
-        <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-          <p className="font-mono-custom text-[11px] text-black/30 dark:text-white/30">
+        <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-5">
+          <p
+            className={`${pixel.className} text-[12px] text-black/45 dark:text-white/45 text-center sm:text-left`}
+          >
             © 2026 Md. Mehadi Hasan. Built with Next.js &amp; Tailwind CSS.
           </p>
           <Link
             href="#home"
-            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white border border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 rounded-full px-3 py-1.5 transition-all duration-200"
+            className={`${press.className} inline-flex items-center gap-2.5 mx-[2px] px-3.5 py-3 text-[9px] leading-none uppercase ${pixelSocialBtn}`}
           >
+            <ArrowUp size={12} strokeWidth={3} />
             Back to top
-            <ArrowUp size={11} />
           </Link>
         </div>
       </div>

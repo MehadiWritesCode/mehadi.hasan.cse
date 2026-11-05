@@ -3,6 +3,8 @@
 import { Mail, Send, MapPin } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
+import { pixel, press } from "./pixel-fonts";
+import PixelSprite from "./PixelSprite";
 
 function GithubIcon({ size = 16 }: { size?: number }) {
   return (
@@ -44,10 +46,16 @@ const socials = [
   {
     icon: XIcon,
     label: "Twitter / X",
-    handle: "@MehadiWritesCode",
+    handle: "@Mehadi_Hasan68",
     href: "https://x.com/Mehadi_Hasan68",
   },
 ];
+
+// Shared pixel input look: soft frame, turns violet on focus
+const fieldClass =
+  "block w-full pix-frame pix-soft pix-bv bg-white dark:bg-black px-4 py-3 text-[14px] text-black dark:text-white placeholder:text-black/35 dark:placeholder:text-white/35 outline-none focus:[--pix-c:var(--pix-violet)] focus:[--pix-b:3px]";
+
+const labelClass = `${press.className} block text-[8px] leading-none uppercase text-black/50 dark:text-white/50 mb-3`;
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
@@ -57,167 +65,282 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "sending") return;
     setStatus("sending");
 
-    const res = await fetch("https://formspree.io/f/xnjwdlrq", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, message }),
-    });
+    try {
+      const res = await fetch("https://formspree.io/f/xnjwdlrq", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ name, email, message }),
+      });
 
-    if (res.ok) {
-      setStatus("done");
-      setName("");
-      setEmail("");
-      setMessage("");
-    } else {
+      if (res.ok) {
+        setStatus("done");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      // network failure — don't leave the button stuck on "Sending..."
       setStatus("error");
     }
   }
+
   return (
-    <section
-      id="contact"
-      className="lg:ml-[240px] py-10 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08]"
-    >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
+    <section className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black">
+      {/* Chapter break */}
+      <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
+
+      {/* Subtle grid background */}
+      <div
+        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      />
+
+      {/* Large ghosted number */}
+      <span
+        className={`${pixel.className} absolute right-8 top-10 font-bold text-[200px] leading-none text-black/[0.025] dark:text-white/[0.04] select-none pointer-events-none hidden lg:block`}
+      >
+        07
+      </span>
+
+      <div className="relative max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
         {/* Section label */}
         <div className="flex items-center gap-4 mb-10 lg:mb-16">
-          <span className="font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-[0.25em]">
-            05 — Contact
+          <span
+            className={`${press.className} pix-frame pix-fill pix-dr-amber px-3 py-2 text-[10px] leading-none`}
+          >
+            STAGE 07
           </span>
-          <div className="flex-1 h-px bg-black/[0.07] dark:bg-white/[0.08]" />
+          <span
+            className={`${press.className} text-[10px] leading-none text-black/45 dark:text-white/45`}
+          >
+            CONTACT
+          </span>
+          <div className="flex-1 pix-divider" />
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-          {/* Left */}
+          {/* ── Left ── */}
           <div>
-            <h2 className="font-display font-semibold text-[clamp(1.9rem,3.5vw,2.8rem)] text-black dark:text-white leading-[1.15] mb-6">
-              Let`s build{" "}
-              <span className="italic text-black/30 dark:text-white/30">
+            <h2
+              className={`${pixel.className} font-bold text-[clamp(1.8rem,3.4vw,2.7rem)] text-black dark:text-white leading-[1.15] mb-6`}
+            >
+              Let&apos;s build{" "}
+              <span className="text-violet-600 dark:text-violet-300 [text-shadow:3px_3px_0_#fcd34d] dark:[text-shadow:3px_3px_0_#b45309]">
                 something
               </span>
               <br />
               great together.
             </h2>
-            <p className="text-black/45 dark:text-white/45 text-[1.05rem] leading-relaxed mb-10">
+            <p className="text-black/50 dark:text-white/50 text-[1.05rem] leading-relaxed mb-10">
               Whether you have a project in mind, want to collaborate, or just
               want to say hi — my inbox is always open.
             </p>
 
             <Link
               href="mailto:mehadi.hasan.engr@gmail.com"
-              className="inline-flex items-center gap-3 bg-black dark:bg-white text-white dark:text-black px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-medium text-sm sm:text-base hover:bg-black/80 dark:hover:bg-white/80 transition-colors duration-300 group mb-8 max-w-full break-all sm:break-normal"
+              className={`${pixel.className} group inline-flex items-center gap-3 mx-[2px] mb-8 max-w-[calc(100%-4px)] px-5 sm:px-7 py-3.5 text-[15px] sm:text-base font-semibold break-all sm:break-normal pix-frame pix-fill pix-dr-amber pix-lift pix-press outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black`}
             >
-              <Mail size={18} className="flex-shrink-0" />
+              <Mail size={18} strokeWidth={2.5} className="flex-shrink-0" />
               mehadi.hasan.engr@gmail.com
               <Send
                 size={14}
-                className="flex-shrink-0 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200"
+                strokeWidth={2.5}
+                className="flex-shrink-0 group-hover:translate-x-px group-hover:-translate-y-px"
               />
             </Link>
 
-            <div className="flex items-center gap-2 text-black/45 dark:text-white/45 text-sm mb-10">
-              <MapPin size={13} />
+            <div className="flex items-center gap-2.5 text-black/55 dark:text-white/55 text-sm mb-10">
+              <MapPin size={14} strokeWidth={2.5} className="flex-shrink-0" />
               <span>Dhaka, Bangladesh · UTC+6</span>
             </div>
 
             {/* Social links */}
-            <div className="space-y-2.5">
+            <p
+              className={`${press.className} text-[10px] leading-none text-violet-600 dark:text-violet-300 mb-5`}
+            >
+              FIND ME ON
+            </p>
+            <div className="space-y-4">
               {socials.map(({ icon: Icon, label, handle, href }) => (
                 <Link
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 p-4 rounded-2xl border border-black/[0.08] dark:border-white/[0.1] hover:border-black dark:hover:border-white hover:bg-black dark:hover:bg-white hover:shadow-none transition-all duration-200"
+                  className="group flex items-center gap-4 mx-[2px] p-4 pix-frame pix-soft pix-bv pix-hot pix-lift pix-press bg-white dark:bg-black outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] group-hover:bg-white/10 dark:group-hover:bg-black/10 text-black/50 dark:text-white/50 group-hover:text-white dark:group-hover:text-black flex items-center justify-center transition-colors flex-shrink-0">
-                    <Icon size={15} />
+                  <div className="w-10 h-10 flex items-center justify-center flex-shrink-0 pix-frame pix-soft bg-white dark:bg-black text-black/60 dark:text-white/60 group-hover:bg-violet-600 group-hover:text-white group-hover:[--pix-c:var(--pix-line)]">
+                    <Icon size={16} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-black dark:text-white group-hover:text-white dark:group-hover:text-black transition-colors">
+                    <p
+                      className={`${pixel.className} text-[15px] font-bold leading-none text-black dark:text-white`}
+                    >
                       {label}
                     </p>
-                    <p className="text-[12px] text-black/45 dark:text-white/45 group-hover:text-white/60 dark:group-hover:text-black/60 transition-colors font-mono-custom truncate">
+                    <p className="mt-1.5 text-[12px] text-black/50 dark:text-white/50 truncate">
                       {handle}
                     </p>
                   </div>
-                  <span className="ml-auto text-black/20 dark:text-white/20 group-hover:text-white/50 dark:group-hover:text-black/50 text-lg transition-colors flex-shrink-0">
-                    →
-                  </span>
+                  <PixelSprite
+                    name="arrow"
+                    size={2}
+                    className="ml-auto flex-shrink-0 text-black/25 dark:text-white/25 group-hover:text-violet-600 dark:group-hover:text-violet-300 group-hover:pix-blink"
+                  />
                 </Link>
               ))}
             </div>
           </div>
 
-          {/* Right: Form */}
-          <div className="bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl p-5 sm:p-8 hover:border-black/20 dark:hover:border-white/20 transition-colors duration-200">
-            <h3 className="font-display font-semibold text-xl text-black dark:text-white mb-1">
+          {/* ── Right: Form ── */}
+          <form
+            onSubmit={handleSubmit}
+            className="relative mx-[2px] pix-frame pix-bv pix-dr bg-white dark:bg-black p-5 pt-9 sm:p-8 sm:pt-10"
+          >
+            <span
+              className={`${press.className} absolute -top-[9px] left-4 px-2 py-1 bg-amber-300 text-black text-[9px] leading-none`}
+            >
+              NEW MESSAGE
+            </span>
+
+            <h3
+              className={`${pixel.className} font-bold text-xl text-black dark:text-white mb-1`}
+            >
               Send a message
             </h3>
-            <p className="text-black/45 dark:text-white/45 text-sm mb-7">
+            <p className="text-black/50 dark:text-white/50 text-sm mb-8">
               I typically reply within 24 hours.
             </p>
 
-            <div className="space-y-4">
+            <div className="space-y-6">
               <div>
-                <label className="block font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-widest mb-2">
+                <label htmlFor="contact-name" className={labelClass}>
                   Name
                 </label>
-                <input
-                  type="text"
-                  placeholder="Enter your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-4 py-3 text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-                />
+                <div className="mx-[2px]">
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    placeholder="Enter your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className={fieldClass}
+                  />
+                </div>
               </div>
+
               <div>
-                <label className="block font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-widest mb-2">
+                <label htmlFor="contact-email" className={labelClass}>
                   Email
                 </label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="w-full bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-4 py-3 text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-                />
+                <div className="mx-[2px]">
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={fieldClass}
+                  />
+                </div>
               </div>
+
               <div>
-                <label className="block font-mono-custom text-[11px] text-black/45 dark:text-white/45 uppercase tracking-widest mb-2">
+                <label htmlFor="contact-message" className={labelClass}>
                   Message
                 </label>
-                <textarea
-                  rows={5}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about your project..."
-                  className="w-full bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-4 py-3 text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:border-black dark:focus:border-white transition-colors resize-none"
-                />
+                <div className="mx-[2px]">
+                  <textarea
+                    id="contact-message"
+                    rows={5}
+                    required
+                    placeholder="Tell me about your project..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className={`${fieldClass} resize-none`}
+                  />
+                </div>
               </div>
-              <button
-                onClick={handleSubmit}
-                disabled={status === "sending"}
-                className="w-full bg-black dark:bg-white text-white dark:text-black py-3.5 rounded-xl font-semibold hover:bg-black/80 dark:hover:bg-white/80 transition-colors duration-200 flex items-center justify-center gap-2 text-sm disabled:opacity-60"
-              >
-                {status === "sending" ? "Sending..." : "Send Message"}
-                <Send size={14} />
-              </button>
-              {status === "done" && (
-                <p className="text-black dark:text-white text-sm text-center border border-black/10 dark:border-white/10 rounded-xl py-3">
-                  ✓ Message sent! I`ll reply soon.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="text-black dark:text-white text-sm text-center border border-black/10 dark:border-white/10 rounded-xl py-3">
-                  ✗ Something went wrong. Try again.
-                </p>
-              )}
+
+              <div className="mx-[2px]">
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className={`${pixel.className} w-full flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold uppercase tracking-wide pix-frame pix-fill pix-dr-amber pix-lift pix-press outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black disabled:opacity-60 disabled:pointer-events-none`}
+                >
+                  {status === "sending" ? (
+                    <>
+                      Sending
+                      <span className="pix-blink">...</span>
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <Send size={15} strokeWidth={2.5} />
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div aria-live="polite">
+                {status === "done" && (
+                  <div
+                    role="status"
+                    className="mx-[2px] flex items-start gap-3 pix-frame [--pix-c:#10b981] bg-emerald-50 dark:bg-emerald-400/10 px-4 py-3"
+                  >
+                    <PixelSprite
+                      name="heart"
+                      size={2}
+                      className="mt-[3px] flex-shrink-0 text-emerald-600 dark:text-emerald-400"
+                    />
+                    <div>
+                      <p
+                        className={`${press.className} text-[8px] leading-none text-emerald-700 dark:text-emerald-300`}
+                      >
+                        MESSAGE SENT
+                      </p>
+                      <p className="mt-2 text-sm text-black/70 dark:text-white/70">
+                        Thanks! I&apos;ll reply soon.
+                      </p>
+                    </div>
+                  </div>
+                )}
+                {status === "error" && (
+                  <div
+                    role="alert"
+                    className="mx-[2px] pix-frame [--pix-c:#ef4444] bg-red-50 dark:bg-red-400/10 px-4 py-3"
+                  >
+                    <p
+                      className={`${press.className} text-[8px] leading-none text-red-700 dark:text-red-300`}
+                    >
+                      GAME OVER
+                    </p>
+                    <p className="mt-2 text-sm text-black/70 dark:text-white/70">
+                      Something went wrong. Try again.
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          </form>
         </div>
       </div>
     </section>

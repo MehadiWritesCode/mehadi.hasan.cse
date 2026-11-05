@@ -6,6 +6,8 @@ import { useSyncExternalStore, type ReactNode } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { Film, Gamepad2, Compass, BookOpen } from "lucide-react";
 import { itemVariants } from "@/ui/animation";
+import { pixel, press } from "./pixel-fonts";
+import PixelSprite from "./PixelSprite";
 
 /* ── Data (edit freely) ─────────────────────────────────────────────────── */
 type Item = { label: string; sub?: string };
@@ -67,10 +69,10 @@ function IconBox({
 }) {
   return (
     <div
-      className={`w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
+      className={`w-10 h-10 mx-[2px] flex items-center justify-center flex-shrink-0 pix-frame ${
         featured
-          ? "border-white/15 text-white/70 group-hover:text-white group-hover:border-white/30"
-          : "border-black/[0.08] dark:border-white/[0.12] text-black/60 dark:text-white/60 group-hover:text-black dark:group-hover:text-white group-hover:border-black/25 dark:group-hover:border-white/30"
+          ? "bg-white/15 text-white [--pix-c:rgb(255_255_255/0.5)]"
+          : "pix-soft pix-bv bg-white dark:bg-black text-black/60 dark:text-white/60 group-hover:text-violet-600 dark:group-hover:text-violet-300 group-hover:[--pix-c:var(--pix-line)]"
       }`}
     >
       {children}
@@ -93,19 +95,21 @@ function CardHeader({
 }) {
   return (
     <div className="flex items-start justify-between gap-4">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <IconBox featured={featured}>{icon}</IconBox>
         <div>
           <h3
-            className={`text-[15px] font-semibold leading-none ${
+            className={`${pixel.className} text-[18px] font-bold leading-none ${
               featured ? "text-white" : "text-black dark:text-white"
             }`}
           >
             {title}
           </h3>
           <span
-            className={`text-[10px] uppercase tracking-[0.18em] font-medium mt-1.5 block ${
-              featured ? "text-white/45" : "text-black/45 dark:text-white/45"
+            className={`${press.className} text-[8px] leading-none uppercase mt-2.5 block ${
+              featured
+                ? "text-amber-300"
+                : "text-violet-600 dark:text-violet-300"
             }`}
           >
             {tag}
@@ -113,8 +117,8 @@ function CardHeader({
         </div>
       </div>
       <span
-        className={`font-mono-custom text-[11px] tracking-widest ${
-          featured ? "text-white/25" : "text-black/20 dark:text-white/25"
+        className={`${press.className} text-[9px] leading-none ${
+          featured ? "text-white/50" : "text-black/30 dark:text-white/30"
         }`}
       >
         {index}
@@ -134,31 +138,29 @@ function ItemRow({
 }) {
   return (
     <li
-      className={`flex items-center justify-between gap-3 py-2.5 border-b last:border-b-0 ${
-        featured
-          ? "border-white/[0.08]"
-          : "border-black/[0.06] dark:border-white/[0.08]"
+      className={`flex items-center justify-between gap-3 py-2.5 border-b border-dashed last:border-b-0 ${
+        featured ? "border-white/20" : "border-black/15 dark:border-white/15"
       }`}
     >
       <div className="flex items-center gap-3 min-w-0">
         {n !== undefined ? (
           <span
-            className={`font-mono-custom text-[10px] w-4 flex-shrink-0 ${
-              featured ? "text-white/30" : "text-black/25 dark:text-white/30"
+            className={`${press.className} text-[8px] leading-none w-5 flex-shrink-0 ${
+              featured ? "text-white/50" : "text-black/35 dark:text-white/35"
             }`}
           >
             {String(n).padStart(2, "0")}
           </span>
         ) : (
           <span
-            className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-              featured ? "bg-white/40" : "bg-black/35 dark:bg-white/40"
+            className={`w-1.5 h-1.5 flex-shrink-0 ${
+              featured ? "bg-amber-300" : "bg-violet-600 dark:bg-violet-400"
             }`}
           />
         )}
         <span
-          className={`text-[13.5px] font-medium truncate ${
-            featured ? "text-white/90" : "text-black/80 dark:text-white/85"
+          className={`text-[14px] font-medium truncate ${
+            featured ? "text-white" : "text-black/80 dark:text-white/85"
           }`}
         >
           {item.label}
@@ -166,8 +168,8 @@ function ItemRow({
       </div>
       {item.sub && (
         <span
-          className={`text-[10px] uppercase tracking-[0.12em] font-medium flex-shrink-0 ${
-            featured ? "text-white/40" : "text-black/40 dark:text-white/40"
+          className={`${pixel.className} text-[11px] uppercase tracking-wide flex-shrink-0 ${
+            featured ? "text-white/65" : "text-black/45 dark:text-white/45"
           }`}
         >
           {item.sub}
@@ -177,6 +179,8 @@ function ItemRow({
   );
 }
 
+/* motion wrapper handles the entrance; the inner div handles hover/lift so
+   framer's inline transform never fights the CSS :hover transform. */
 function Card({
   children,
   variants,
@@ -189,15 +193,16 @@ function Card({
   featured?: boolean;
 }) {
   return (
-    <motion.div
-      variants={variants}
-      className={`group rounded-2xl border p-7 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-0.5 ${
-        featured
-          ? "bg-black dark:bg-white/[0.08] border-black dark:border-white/[0.15] text-white hover:shadow-lg"
-          : "bg-white dark:bg-white/[0.04] border-black/[0.08] dark:border-white/[0.1] hover:border-black/25 dark:hover:border-white/25 hover:shadow-sm"
-      } ${className}`}
-    >
-      {children}
+    <motion.div variants={variants} className={`h-full ${className}`}>
+      <div
+        className={`group h-full mx-[2px] p-5 sm:p-7 flex flex-col gap-5 pix-frame pix-lift ${
+          featured
+            ? "pix-fill pix-dr-amber"
+            : "pix-soft pix-bv pix-hot bg-white dark:bg-black"
+        }`}
+      >
+        {children}
+      </div>
     </motion.div>
   );
 }
@@ -217,39 +222,75 @@ export default function Hobbies() {
   return (
     <section
       id="hobbies-content"
-      className="lg:ml-[240px] py-10 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08]"
+      className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
-        {/* Label */}
-        <motion.div variants={item} className="flex items-center gap-4 mb-16">
-          <span className="font-mono-custom text-[11px] text-black/30 dark:text-white/30 uppercase tracking-[0.25em]">
-            05 — Hobbies
+      {/* Chapter break */}
+      <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
+
+      {/* Subtle grid background */}
+      <div
+        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      />
+
+      {/* Large ghosted number */}
+      <span
+        className={`${pixel.className} absolute right-8 top-10 font-bold text-[200px] leading-none text-black/[0.025] dark:text-white/[0.04] select-none pointer-events-none hidden lg:block`}
+      >
+        05
+      </span>
+
+      <div className="relative max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
+        {/* Section label */}
+        <motion.div
+          variants={item}
+          className="flex items-center gap-4 mb-10 lg:mb-16"
+        >
+          <span
+            className={`${press.className} pix-frame pix-fill pix-dr-amber px-3 py-2 text-[10px] leading-none`}
+          >
+            STAGE 05
           </span>
-          <div className="flex-1 h-px bg-black/[0.07] dark:bg-white/[0.08]" />
+          <span
+            className={`${press.className} text-[10px] leading-none text-black/45 dark:text-white/45`}
+          >
+            HOBBIES
+          </span>
+          <div className="flex-1 pix-divider" />
         </motion.div>
 
         {/* Heading */}
         <motion.div variants={item} className="mb-12">
-          <h2 className="font-display font-semibold text-[clamp(1.9rem,3.5vw,2.8rem)] text-black dark:text-white leading-[1.15]">
-            When I&apos;m not coding
+          <h2
+            className={`${pixel.className} font-bold text-[clamp(1.8rem,3.4vw,2.7rem)] text-black dark:text-white leading-[1.15]`}
+          >
+            When I&apos;m{" "}
+            <span className="text-violet-600 dark:text-violet-300 [text-shadow:3px_3px_0_#fcd34d] dark:[text-shadow:3px_3px_0_#b45309]">
+              not
+            </span>{" "}
+            coding
           </h2>
-          <p className="text-black/55 dark:text-white/55 mt-3 text-base max-w-lg leading-relaxed">
+          <p className="text-black/50 dark:text-white/50 mt-3 text-base max-w-lg leading-relaxed">
             A developer is more than their stack. Stories, games, new places and
             big ideas — this is what keeps me curious outside the editor.
           </p>
         </motion.div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
           {/* Row 1 — Movies + Games */}
-          <div className="grid lg:grid-cols-[1.25fr_1fr] gap-4">
+          <div className="grid lg:grid-cols-[1.25fr_1fr] gap-6">
             <Card variants={item}>
               <CardHeader
-                icon={<Film size={18} strokeWidth={1.6} />}
+                icon={<Film size={18} strokeWidth={2} />}
                 title="Movies & Series"
                 tag="Cinephile"
                 index="01"
               />
-              <p className="text-[13px] text-black/50 dark:text-white/50 leading-relaxed">
+              <p className="text-[13px] text-black/55 dark:text-white/55 leading-relaxed">
                 I go for worlds with their own rules — fantasy first, then
                 gothic dread, mind-bending sci-fi and animation with real art
                 direction.
@@ -263,13 +304,13 @@ export default function Hobbies() {
 
             <Card variants={item} featured>
               <CardHeader
-                icon={<Gamepad2 size={18} strokeWidth={1.6} />}
+                icon={<Gamepad2 size={18} strokeWidth={2} />}
                 title="Video Games"
                 tag="Gamer"
                 index="02"
                 featured
               />
-              <p className="text-[13px] text-white/50 leading-relaxed">
+              <p className="text-[13px] text-white/75 leading-relaxed">
                 Fast decisions, team calls and clutch moments — competitive
                 games are my way to train focus under pressure.
               </p>
@@ -284,24 +325,26 @@ export default function Hobbies() {
           {/* Row 2 — Tours */}
           <Card variants={item}>
             <CardHeader
-              icon={<Compass size={18} strokeWidth={1.6} />}
+              icon={<Compass size={18} strokeWidth={2} />}
               title="Tours & Travel"
               tag="Explorer"
               index="03"
             />
-            <div className="grid md:grid-cols-[1fr_1fr] gap-x-10 gap-y-4 items-start">
-              <p className="text-[13px] text-black/50 dark:text-white/50 leading-relaxed">
+            <div className="grid md:grid-cols-2 gap-x-10 gap-y-5 items-start">
+              <p className="text-[13px] text-black/55 dark:text-white/55 leading-relaxed">
                 Nothing resets my head like a new place. Roads, rivers, hills
                 and street food — travelling gives me stories no screen can.
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-3">
                 {TOURS.map((t) => (
                   <span
                     key={t.label}
-                    className="inline-flex items-center gap-2 rounded-full border border-black/[0.1] dark:border-white/[0.15] px-3.5 py-1.5 text-[12px] font-medium text-black/75 dark:text-white/75 hover:border-black/30 dark:hover:border-white/30 hover:text-black dark:hover:text-white transition-colors duration-200"
+                    className="inline-flex items-center gap-2 mx-[1px] px-3 py-1.5 pix-frame pix-soft pix-hover-line [--pix-b:1px] bg-white dark:bg-black text-[12px] font-medium text-black/75 dark:text-white/75 hover:text-black dark:hover:text-white"
                   >
                     {t.label}
-                    <span className="text-[9px] uppercase tracking-[0.14em] text-black/35 dark:text-white/35">
+                    <span
+                      className={`${pixel.className} text-[10px] uppercase tracking-wide text-violet-600 dark:text-violet-300`}
+                    >
                       {t.sub}
                     </span>
                   </span>
@@ -313,14 +356,16 @@ export default function Hobbies() {
           {/* Row 3 — Books */}
           <Card variants={item}>
             <CardHeader
-              icon={<BookOpen size={18} strokeWidth={1.6} />}
+              icon={<BookOpen size={18} strokeWidth={2} />}
               title="Books & Reading"
               tag="Reader"
               index="04"
             />
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-6">
+            <div className="grid md:grid-cols-2 gap-x-12 gap-y-7">
               <div>
-                <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-black/35 dark:text-white/35 mb-1">
+                <p
+                  className={`${press.className} text-[8px] leading-none uppercase text-violet-600 dark:text-violet-300 mb-2`}
+                >
                   Psychology
                 </p>
                 <ul>
@@ -330,7 +375,9 @@ export default function Hobbies() {
                 </ul>
               </div>
               <div>
-                <p className="font-mono-custom text-[10px] uppercase tracking-[0.22em] text-black/35 dark:text-white/35 mb-1">
+                <p
+                  className={`${press.className} text-[8px] leading-none uppercase text-violet-600 dark:text-violet-300 mb-2`}
+                >
                   Universal &amp; Big Ideas
                 </p>
                 <ul>
@@ -343,17 +390,26 @@ export default function Hobbies() {
           </Card>
         </div>
 
-        {/* Bottom note */}
-        <motion.div
-          variants={item}
-          className="mt-10 border border-black/[0.07] dark:border-white/[0.1] rounded-2xl px-7 py-5"
-        >
-          <p className="text-[13px] text-black/60 dark:text-white/60 leading-relaxed">
-            Gaming sharpens my decisions under pressure, cinema feeds my
-            creative side, travel widens my view, and books on the mind and the
-            universe help me understand people and systems — all of it ends up
-            in the software I build.
-          </p>
+        {/* Bottom note — dialogue box */}
+        <motion.div variants={item} className="mt-12">
+          <div className="relative mx-[2px] pix-frame pix-bv bg-white dark:bg-black p-5 pt-7 pb-8">
+            <span
+              className={`${press.className} absolute -top-[9px] left-4 px-2 py-1 bg-amber-300 text-black text-[9px] leading-none`}
+            >
+              SAVE POINT
+            </span>
+            <p className="text-[14px] text-black/65 dark:text-white/65 leading-relaxed pr-8">
+              Gaming sharpens my decisions under pressure, cinema feeds my
+              creative side, travel widens my view, and books on the mind and
+              the universe help me understand people and systems — all of it
+              ends up in the software I build.
+            </p>
+            <PixelSprite
+              name="arrowDown"
+              size={3}
+              className="absolute bottom-2.5 right-4 text-violet-600 dark:text-violet-300 pix-blink"
+            />
+          </div>
         </motion.div>
       </div>
     </section>
