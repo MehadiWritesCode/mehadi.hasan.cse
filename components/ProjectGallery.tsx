@@ -46,14 +46,15 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
 
   return (
     <>
-      <div className="grid sm:grid-cols-2 gap-5">
+      {/* Masonry: every image keeps its own natural ratio */}
+      <div className="columns-1 sm:columns-2 gap-5">
         {shots.map((s) => {
           if (failed.has(s.src)) return null;
           const i = visible.findIndex((v) => v.src === s.src);
           return (
             <figure
               key={s.src}
-              className="pix-frame pix-soft bg-white dark:bg-black p-2"
+              className="pix-frame pix-soft bg-white dark:bg-black p-2 mb-5 break-inside-avoid"
             >
               <button
                 type="button"

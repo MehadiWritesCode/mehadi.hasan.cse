@@ -21,14 +21,13 @@ const MOVIES: Item[] = [
 ];
 
 const GAMES: Item[] = [
-  { label: "Free Fire", sub: "Battle Royale" },
   { label: "Call of Duty: Mobile", sub: "FPS" },
   { label: "MLBB", sub: "MOBA" },
-  { label: "League of Legends", sub: "MOBA" },
   { label: "Clash of Clans", sub: "Strategy" },
   { label: "Clash Royale", sub: "Card Battler" },
   { label: "FC Mobile", sub: "Football" },
   { label: "eFootball", sub: "Football" },
+  { label: "Free Fire", sub: "Battle Royale" },
 ];
 
 // Placeholder tour themes — replace with real places you've been.
@@ -36,7 +35,6 @@ const TOURS: Item[] = [
   { label: "Hills & Forests", sub: "Nature" },
   { label: "Rivers & Sea", sub: "Water" },
   { label: "Old Cities", sub: "History" },
-  { label: "Local Food", sub: "Culture" },
 ];
 
 const PSYCHOLOGY: Item[] = [

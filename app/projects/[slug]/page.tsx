@@ -12,8 +12,24 @@ import ProjectGallery from "@/components/ProjectGallery";
 import ReadingProgress from "@/components/ReadingProgress";
 import TocNav from "@/components/TocNav";
 import Reveal from "@/components/Reveal";
+import fs from "node:fs";
+import path from "node:path";
 
 type Params = { slug: string };
+
+// Finds public/projects/<slug>/1..4.(png|webp|jpg|jpeg) at build time
+function getShots(folder: string, max = 4): string[] {
+  const out: string[] = [];
+  for (let i = 1; i <= max; i++) {
+    const ext = ["png", "webp", "jpg", "jpeg"].find((e) =>
+      fs.existsSync(
+        path.join(process.cwd(), "public", "projects", folder, `${i}.${e}`),
+      ),
+    );
+    if (ext) out.push(`/projects/${folder}/${i}.${ext}`);
+  }
+  return out;
+}
 
 const cased = projects.filter((p) => p.slug && projectDetails[p.slug]);
 
@@ -94,12 +110,20 @@ export default async function ProjectPage({
   const d = projectDetails[slug];
   if (!project || !d) notFound();
 
+  // Screenshots found on disk: public/projects/<slug>/1..4.(png|webp|jpg)
+  // Captions come from project.details.ts when given, else "Screenshot N".
+  const shots = getShots(slug).map((src, i) => ({
+    src,
+    alt: `${project.title} screenshot ${i + 1}`,
+    caption: d.screenshots?.[i]?.caption ?? `Screenshot ${i + 1}`,
+  }));
+
   const prev = cased[(idx - 1 + cased.length) % cased.length];
   const next = cased[(idx + 1) % cased.length];
 
   // Table of contents is built from the sections that actually exist
   const toc = [
-    d.screenshots?.length ? { id: "screens", label: "Screenshots" } : null,
+    shots.length ? { id: "screens", label: "Screenshots" } : null,
     { id: "problem", label: "The problem" },
     { id: "features", label: "What it does" },
     d.howItWorks ? { id: "how", label: "How it works" } : null,
@@ -265,13 +289,13 @@ export default async function ProjectPage({
         {/* Main column */}
         <article className="lg:order-1 min-w-0">
           {/* Screenshots */}
-          {d.screenshots && d.screenshots.length > 0 && (
+          {shots.length > 0 && (
             <Reveal className="mb-16">
               <section>
                 <Heading id="screens" n={n("screens")}>
                   Screenshots
                 </Heading>
-                <ProjectGallery shots={d.screenshots} />
+                <ProjectGallery shots={shots} />
               </section>
             </Reveal>
           )}
