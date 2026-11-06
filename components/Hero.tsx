@@ -15,8 +15,8 @@ const roles = [
 ];
 
 const stats = [
-  { n: "1+", label: "Years exp." },
-  { n: "15+", label: "Projects" },
+  { n: "2+", label: "Years exp." },
+  { n: "21+", label: "Projects" },
   { n: "8", label: "Simulations" },
 ];
 

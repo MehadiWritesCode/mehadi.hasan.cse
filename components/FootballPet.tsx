@@ -17,30 +17,36 @@ import { press } from "./pixel-fonts";
 // false = ball respects the OS setting (just sits inside the goal)
 const IGNORE_REDUCED_MOTION = true;
 
-// ── Football sprite (22x22). K black · C cream · S shade · H highlight
+// ── Football sprite (28x28). D navy patches/outline · C white panel · S light-blue shade · T blue shade
 const BALL = [
-  "........KKKKKK........",
-  "......KKKCCKCKKK......",
-  "....KKKCCCCKCCCKKK....",
-  "...KKKCCCCCKCCCCKKK...",
-  "..KKCHHHCCCKCCCCCCKK..",
-  "..KCCHHHCCCKCCCCCCCK..",
-  ".KCCCHHHCCCKCCCCCCCCK.",
-  ".KCCCCCCCCCCCCCCCCCCK.",
-  "KKKKKCCCCKKKKCCCCKKKKK",
-  "KCCCCKKKKKKKKKKKKCSSSK",
-  "KCCCCCCCKKKKKKCCCSSSSK",
-  "KCCCCCCCKKKKKKCCSSSSSK",
-  "KKCCCCCCKKKKKKCSSSSSKK",
-  "KKKCCCCCCKKKKCSSSSSKKK",
-  ".KKCCCCCKCCCCKSSSSSKK.",
-  ".KCCCCCKCCCCSSKSSSSSK.",
-  "..KCCCKKCCCSSSKKSSSK..",
-  "..KKCCKCCCSSSSSKSSKK..",
-  "...KKKCCCSSSSSSSKKK...",
-  "....KKCCSSSSSSSSKK....",
-  "......KKKKKKKKKK......",
-  "........KKKKKK........",
+  "..........DDDDDDDD..........",
+  "........DDCCCCCCCCDD........",
+  "......DDCCCCCCCCCCCCDD......",
+  ".....DCCCCCCCCCCCDCCCCD.....",
+  "....DCCDCCCCCCCCCDCCCCCD....",
+  "...DCCDDCCCCCCCCCCDCCCCCD...",
+  "..DCCDDDCCCCCCCCDDDDCCCCCD..",
+  "..DSDDDDDDDDDCCDDDDDDCCCCD..",
+  ".DSSDDDCCCCCCCDDDDDDDDDDCCD.",
+  ".DSDDDCCCCCCCCDDDDDDDDCCCCD.",
+  "DSSDDCCCCCCCCCCDDDDDDDCCCCCD",
+  "DSSSDCCCCCCCCCCDDDDDDDCCCCCD",
+  "DSSSCCCCCCCCCCCDDDDDDCCCCCCD",
+  "DSSSSDCCCCCCCCCDCCDDDCCCCCCD",
+  "DSSSSDCCCCCCCCDCCCCCCDCCCCCD",
+  "DSSSSSCCCCCCCDCCCCCCCDCCCCCD",
+  "DTSSSSDCCCCCDCCCCCCCCDCCCCCD",
+  "DSSSSSDDDDCDDCCCCCCCCCDCCCCD",
+  ".DTSSSDDDDDDCCCCCCCCCCDCCCD.",
+  ".DTTSSDDDDDDCCCCCCCCCCDDCCD.",
+  "..DSDDDDDDDDDCCCCCCCCDDDCD..",
+  "..DSTDDDDDDDDSCCCCCCCDDCCD..",
+  "...DTTTDDDDDDDDSSSSSDDCCD...",
+  "....DTTTDDDDSSSSSSSDDCCD....",
+  ".....DTTTDSSSSSSSSSSSCD.....",
+  "......DDTSTTTSSSSSSSDD......",
+  "........DDSTTTTTTSDD........",
+  "..........DDDDDDDD..........",
 ];
 
 // ── Goal sprite (side view, opening on the left). Built in code so the rows always line up.
@@ -59,22 +65,36 @@ const GOAL = Array.from({ length: GR }, (_, y) =>
 );
 
 const COLORS: Record<string, string> = {
+  // football
+  D: "#12103a", // navy (patches + outline)
+  C: "#f7faff", // white panel
+  S: "#c5d6f0", // light-blue shade
+  T: "#8eaedb", // deeper blue shade
+  // goal
   K: "#111827",
-  C: "#fcf5c7",
-  S: "#e6d795",
-  H: "#fffdf0",
   R: "#ef4444",
   W: "#ffffff",
   N: "#38bdf8",
   M: "#0284c7",
 };
 
-const BP = 2; // screen px per ball pixel
-const GP = 3; // screen px per goal pixel
-const BW = BALL[0].length * BP; // ball size (44px)
-const GW = GC * GP; // goal width (78px)
-const GH = GR * GP; // goal height (72px)
-const POST_W = 3 * GP; // thickness of the back post
+const MOBILE_MAX = 640; // px — below this width the ball + goal shrink
+
+// Sizes in screen px. Mobile is more compact; the ball (BW) must stay a bit
+// smaller than the gap under the crossbar (GH - BAR_H) so it can roll in.
+function getDims(mobile: boolean) {
+  const BP = mobile ? 1.5 : 2; // screen px per ball pixel
+  const GP = mobile ? 2.25 : 3; // screen px per goal pixel
+  return {
+    BP,
+    GP,
+    BW: BALL[0].length * BP, // ball size (desktop 56px / mobile 42px)
+    GW: GC * GP, // goal width (78px / 58px)
+    GH: GR * GP, // goal height (72px / 54px)
+    POST_W: 3 * GP, // thickness of the back post
+    BAR_H: 3 * GP, // crossbar thickness
+  };
+}
 
 const LINES = [
   "kick it!",
@@ -87,15 +107,36 @@ const LINES = [
   "ask me about Next.js",
 ];
 
-function Pixels({ rows, px }: { rows: string[]; px: number }) {
-  const rects = useMemo(() => {
-    const out: { x: number; y: number; c: string }[] = [];
-    rows.forEach((row, y) =>
-      [...row].forEach((ch, x) => {
-        if (COLORS[ch]) out.push({ x, y, c: COLORS[ch] });
-      }),
-    );
-    return out;
+function Pixels({
+  rows,
+  px,
+  underlay,
+}: {
+  rows: string[];
+  px: number;
+  /** colour painted under every filled pixel so rotation never shows pin-holes */
+  underlay?: string;
+}) {
+  const { paths, base } = useMemo(() => {
+    const byColor: Record<string, string> = {};
+    let all = "";
+    rows.forEach((row, y) => {
+      let x = 0;
+      while (x < row.length) {
+        const ch = row[x];
+        if (!COLORS[ch]) {
+          x++;
+          continue;
+        }
+        let x2 = x;
+        while (x2 < row.length && row[x2] === ch) x2++;
+        const seg = `M${x} ${y}h${x2 - x}v1h-${x2 - x}z`;
+        byColor[ch] = (byColor[ch] ?? "") + seg;
+        all += seg;
+        x = x2;
+      }
+    });
+    return { paths: Object.entries(byColor), base: all };
   }, [rows]);
 
   return (
@@ -104,17 +145,12 @@ function Pixels({ rows, px }: { rows: string[]; px: number }) {
       height={rows.length * px}
       viewBox={`0 0 ${rows[0].length} ${rows.length}`}
       shapeRendering="crispEdges"
+      style={{ display: "block" }}
       aria-hidden="true"
     >
-      {rects.map((r) => (
-        <rect
-          key={`${r.x}-${r.y}`}
-          x={r.x}
-          y={r.y}
-          width="1.02"
-          height="1.02"
-          fill={r.c}
-        />
+      {underlay && <path d={base} fill={underlay} />}
+      {paths.map(([ch, d]) => (
+        <path key={ch} d={d} fill={COLORS[ch]} />
       ))}
     </svg>
   );
@@ -124,7 +160,6 @@ const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 const GRAV = 1800; // px/s² for a tossed ball
-const BAR_H = 3 * GP; // crossbar thickness
 const MAX_V = 2200; // max swipe speed (px/s)
 
 // Layout of the portfolio: the fixed sidebar (lg+) and the fixed top bar (mobile)
@@ -152,6 +187,11 @@ export default function FootballPet() {
   const reduce = IGNORE_REDUCED_MOTION ? false : !!systemReduce;
 
   const [enabled, setEnabled] = useState<boolean | null>(null);
+  const [mobile, setMobile] = useState(false);
+  const { BP, GP, BW, GW, GH, POST_W, BAR_H } = useMemo(
+    () => getDims(mobile),
+    [mobile],
+  );
   const [bubble, setBubble] = useState<string | null>(null);
 
   const moverRef = useRef<HTMLDivElement>(null);
@@ -178,8 +218,17 @@ export default function FootballPet() {
     try {
       on = localStorage.getItem("football") !== "off";
     } catch {}
-    const id = setTimeout(() => setEnabled(on), 0);
-    return () => clearTimeout(id);
+    const mq = window.matchMedia(`(max-width: ${MOBILE_MAX - 1}px)`);
+    const sync = () => setMobile(mq.matches);
+    const id = setTimeout(() => {
+      setEnabled(on);
+      sync();
+    }, 0);
+    mq.addEventListener("change", sync);
+    return () => {
+      clearTimeout(id);
+      mq.removeEventListener("change", sync);
+    };
   }, []);
 
   const toggle = () => {
@@ -545,7 +594,7 @@ export default function FootballPet() {
       cancelAnimationFrame(raf);
       show();
     };
-  }, [enabled, reduce]);
+  }, [enabled, reduce, BW, GW, GH, POST_W, BAR_H]);
 
   useEffect(
     () => () => {
@@ -600,7 +649,7 @@ export default function FootballPet() {
                 className="block pointer-events-none"
                 style={{ width: BW, height: BW }}
               >
-                <Pixels rows={BALL} px={BP} />
+                <Pixels rows={BALL} px={BP} underlay={COLORS.D} />
               </span>
             </button>
           </div>
@@ -611,8 +660,9 @@ export default function FootballPet() {
         type="button"
         onClick={toggle}
         aria-pressed={enabled}
+        style={{ right: GW + 16 }}
         title={enabled ? "Hide the football" : "Bring back the football"}
-        className={`${press.className} fixed bottom-3 right-[94px] z-50 pix-frame pix-soft pix-bv pix-hot pix-amber pix-press bg-white dark:bg-black text-black dark:text-white text-[8px] leading-none px-2.5 py-2 outline-none focus-visible:ring-2 focus-visible:ring-violet-500`}
+        className={`${press.className} fixed bottom-3 z-50 pix-frame pix-soft pix-bv pix-hot pix-amber pix-press bg-white dark:bg-black text-black dark:text-white text-[8px] leading-none px-2.5 py-2 outline-none focus-visible:ring-2 focus-visible:ring-violet-500`}
       >
         BALL {enabled ? "ON" : "OFF"}
       </button>

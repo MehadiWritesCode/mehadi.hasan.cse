@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { press } from "./pixel-fonts";
 
-type Shot = { src: string; alt: string; caption: string };
+type Shot = { src: string; alt: string };
 
 /** Screenshot grid with a click-to-enlarge viewer. Missing images are hidden. */
 export default function ProjectGallery({ shots }: { shots: Shot[] }) {
@@ -62,7 +62,7 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
                   lastFocus.current = e.currentTarget;
                   setOpen(i);
                 }}
-                aria-label={`Enlarge: ${s.caption}`}
+                aria-label={`Enlarge screenshot ${i + 1}`}
                 className="block w-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -74,9 +74,6 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
                   className="w-full h-auto block"
                 />
               </button>
-              <figcaption className="text-[12px] text-black/55 dark:text-white/55 pt-2 px-1">
-                {s.caption}
-              </figcaption>
             </figure>
           );
         })}
@@ -86,7 +83,7 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={current.caption}
+          aria-label={`Screenshot ${(open ?? 0) + 1} of ${visible.length}`}
           className="fixed inset-0 z-[100] bg-black/90 flex flex-col items-center justify-center p-4 sm:p-8"
           onClick={() => setOpen(null)}
         >
@@ -136,14 +133,9 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
           />
           <p
             onClick={(e) => e.stopPropagation()}
-            className="mt-4 text-center text-[13px] text-white/80"
+            className={`${press.className} mt-4 text-center text-[9px] text-white/50`}
           >
-            {current.caption}
-            <span
-              className={`${press.className} ml-3 text-[9px] text-white/50`}
-            >
-              {(open ?? 0) + 1}/{visible.length}
-            </span>
+            {(open ?? 0) + 1}/{visible.length}
           </p>
         </div>
       )}
