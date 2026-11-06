@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { pixel, press } from "./pixel-fonts";
 import PixelSprite from "./PixelSprite";
+import { projects } from "@/data/project.data";
 
 const sections = [
   "Frontend",
@@ -21,42 +22,83 @@ const sections = [
 ] as const;
 type Section = (typeof sections)[number];
 
-const categories: Record<Section, { name: string; level: number }[]> = {
+type Level = "learning" | "comfortable" | "strong";
+
+type Skill = {
+  name: string;
+  level: Level;
+  /** project tags that count as evidence (matched ignoring case/punctuation) */
+  keys?: string[];
+  /** project titles to add by hand when the tags don't say it */
+  extra?: string[];
+};
+
+const categories: Record<Section, Skill[]> = {
   Frontend: [
-    { name: "Next.js", level: 90 },
-    { name: "React", level: 88 },
-    { name: "TypeScript", level: 82 },
-    { name: "Tailwind CSS", level: 95 },
-    { name: "HTML/CSS", level: 93 },
+    { name: "Next.js", level: "strong", keys: ["nextjs"] },
+    { name: "React", level: "strong", keys: ["react", "nextjs"] },
+    { name: "TypeScript", level: "comfortable", keys: ["typescript"] },
+    { name: "Tailwind CSS", level: "strong", keys: ["tailwindcss"] },
+    { name: "HTML/CSS", level: "strong", keys: ["html", "css"] },
+    { name: "Three.js", level: "learning", keys: ["threejs"] },
+    { name: "Framer Motion", level: "comfortable", keys: ["framermotion"] },
+    { name: "Leaflet", level: "comfortable", keys: ["leaflet", "leafletjs"] },
   ],
   Backend: [
-    { name: "Node.js", level: 80 },
-    { name: "Express", level: 80 },
-    { name: "REST API", level: 80 },
-    { name: "FastAPI", level: 50 },
+    { name: "Node.js", level: "comfortable", keys: ["express"] },
+    { name: "Express", level: "comfortable", keys: ["express"] },
+    { name: "REST API", level: "comfortable", keys: ["restapi"] },
+    { name: "FastAPI", level: "learning", keys: ["fastapi"] },
   ],
   Database: [
-    { name: "PostgreSQL", level: 70 },
-    { name: "MySQL", level: 70 },
+    { name: "Supabase", level: "strong", keys: ["supabase"] },
+    { name: "PostgreSQL", level: "comfortable", keys: ["postgresql"] },
+    { name: "MongoDB", level: "learning", keys: ["mongodb"] },
+    { name: "MySQL", level: "comfortable" },
   ],
   Tools: [
-    { name: "Git", level: 70 },
-    { name: "VS Code", level: 95 },
-    { name: "Vercel", level: 80 },
-    { name: "Linux", level: 65 },
+    { name: "Git", level: "comfortable" },
+    { name: "VS Code", level: "strong" },
+    { name: "Vercel", level: "comfortable", keys: ["vercel"] },
+    { name: "Linux", level: "comfortable", keys: ["linux"] },
   ],
   "AI & ML": [
-    { name: "Machine Learning", level: 60 },
-    { name: "NLP", level: 50 },
-    { name: "Computer Vision", level: 55 },
-    { name: "PyTorch", level: 50 },
-    { name: "Hugging Face", level: 50 },
-    { name: "scikit-learn", level: 50 },
-    { name: "Google Colab", level: 70 },
-    { name: "Kaggle", level: 70 },
+    {
+      name: "Machine Learning",
+      level: "learning",
+      keys: ["scikitlearn", "pytorch"],
+    },
+    { name: "NLP", level: "learning", extra: ["FeedGuard"] },
+    {
+      name: "Computer Vision",
+      level: "learning",
+      keys: ["computervision"],
+      extra: ["Snapzen"],
+    },
+    { name: "PyTorch", level: "learning", keys: ["pytorch"] },
+    { name: "Hugging Face", level: "learning", keys: ["huggingface"] },
+    { name: "scikit-learn", level: "learning", keys: ["scikitlearn"] },
+    { name: "Google Colab", level: "comfortable" },
+    { name: "Kaggle", level: "comfortable" },
   ],
   Languages: [],
 };
+
+/* ─── Evidence: which projects actually use each skill ───────────────────── */
+
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
+const shortTitle = (t: string) => t.split(":")[0].trim();
+
+function usedIn(skill: Skill): string[] {
+  const keys = new Set((skill.keys ?? []).map(norm));
+  const extra = new Set(skill.extra ?? []);
+  return projects
+    .filter(
+      (p) =>
+        extra.has(shortTitle(p.title)) || p.tags.some((t) => keys.has(norm(t))),
+    )
+    .map((p) => shortTitle(p.title));
+}
 
 const badges = [
   "Next.js",
@@ -233,15 +275,40 @@ const languages = [
   { name: "Assembly", tag: "Low-level" },
 ];
 
-/* ─── Pixel skill bar (20 blocks, 5% each) ───────────────────────────────── */
+/* ─── Pixel skill bar (3 chunky blocks = Learning / Comfortable / Strong) ─── */
 
-const SEGMENTS = 20;
+const LEVELS: Record<
+  Level,
+  { label: string; filled: number; bar: string; text: string }
+> = {
+  learning: {
+    label: "Learning",
+    filled: 1,
+    bar: "bg-violet-600 dark:bg-violet-400",
+    text: "text-violet-600 dark:text-violet-300",
+  },
+  comfortable: {
+    label: "Comfortable",
+    filled: 2,
+    bar: "bg-violet-600 dark:bg-violet-400",
+    text: "text-violet-600 dark:text-violet-300",
+  },
+  strong: {
+    label: "Strong",
+    filled: 3,
+    bar: "bg-amber-400",
+    text: "text-amber-600 dark:text-amber-300",
+  },
+};
 
-function SkillBar({ name, level }: { name: string; level: number }) {
+const SEGMENTS = 3;
+
+function SkillBar({ skill }: { skill: Skill }) {
+  const { name, level } = skill;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
-  const filled = Math.round((level / 100) * SEGMENTS);
-  const top = level >= 90; // strongest skills get the amber accent
+  const cfg = LEVELS[level];
+  const used = usedIn(skill);
 
   return (
     <motion.div ref={ref} variants={itemVariants} className="group">
@@ -250,37 +317,43 @@ function SkillBar({ name, level }: { name: string; level: number }) {
           {name}
         </span>
         <span
-          className={`${press.className} text-[9px] leading-none ${top ? "text-amber-600 dark:text-amber-300" : "text-violet-600 dark:text-violet-300"}`}
-          style={{ fontVariantNumeric: "tabular-nums" }}
+          className={`${press.className} text-[9px] leading-none uppercase ${cfg.text}`}
         >
-          LV {Math.round(level / 10)}
+          {cfg.label}
         </span>
       </div>
 
       <div
-        className="pix-frame pix-soft bg-white dark:bg-black p-[3px] flex gap-[2px]"
-        role="progressbar"
-        aria-valuenow={level}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label={name}
+        className="pix-frame pix-soft bg-white dark:bg-black p-[3px] flex gap-[3px]"
+        role="img"
+        aria-label={`${name}: ${cfg.label}`}
       >
         {Array.from({ length: SEGMENTS }).map((_, i) => (
           <span
             key={i}
             className="relative h-3 flex-1 bg-black/[0.08] dark:bg-white/[0.1]"
           >
-            {i < filled && (
+            {i < cfg.filled && (
               <motion.span
-                className={`absolute inset-0 ${top ? "bg-amber-400" : "bg-violet-600 dark:bg-violet-400"}`}
+                className={`absolute inset-0 ${cfg.bar}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: inView ? 1 : 0 }}
-                transition={{ duration: 0.12, delay: 0.1 + i * 0.025 }}
+                transition={{ duration: 0.12, delay: 0.1 + i * 0.12 }}
               />
             )}
           </span>
         ))}
       </div>
+
+      {used.length > 0 && (
+        <p
+          className="mt-2 text-[12px] leading-snug text-black/65 dark:text-white/65"
+          title={used.join(", ")}
+        >
+          Used in {used.slice(0, 3).join(", ")}
+          {used.length > 3 ? ` +${used.length - 3} more` : ""}
+        </p>
+      )}
     </motion.div>
   );
 }
@@ -352,8 +425,8 @@ export default function Skills() {
               My tech stack
             </h2>
             <p className="text-black/50 dark:text-white/50 mt-3 text-base">
-              Tools I reach for when building products. Amber marks my strongest
-              (90%+).
+              Tools I reach for when building products. Amber marks the ones I
+              know best; violet ones I&apos;m still growing into.
             </p>
           </div>
 
@@ -407,11 +480,7 @@ export default function Skills() {
                   className="grid sm:grid-cols-2 gap-x-12 gap-y-6 mb-14"
                 >
                   {skillList.map((skill) => (
-                    <SkillBar
-                      key={skill.name}
-                      name={skill.name}
-                      level={skill.level}
-                    />
+                    <SkillBar key={skill.name} skill={skill} />
                   ))}
                 </motion.div>
               ) : (

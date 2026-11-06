@@ -4,7 +4,7 @@
 
 **My personal developer portfolio — built with Next.js 15 and Tailwind CSS.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-mehadi-hasan-cse.netlify.app-black?style=for-the-badge&logo=netlify)](https://mehadihassan.netlify.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-mehadi-hasan-cse.netlify.app-black?style=for-the-badge&logo=netlify)](https://mehadi-hassan-cse.netlify.app)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)](https://typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com)
