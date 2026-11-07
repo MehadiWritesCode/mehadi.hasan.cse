@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { pixel, press } from "./pixel-fonts";
-import PixelSprite from "./PixelSprite";
+import { pixel, press } from "../shared/pixel-fonts";
+import PixelSprite from "../shared/PixelSprite";
 
 const roles = [
   "Full Stack Developer",

@@ -1,4 +1,4 @@
-import PixelSprite from "@/components/PixelSprite";
+import PixelSprite from "@/components/shared/PixelSprite";
 
 /** 5-slot pixel star rating (filled = amber, empty = faint) */
 export function StarRating({ count }: { count: number }) {

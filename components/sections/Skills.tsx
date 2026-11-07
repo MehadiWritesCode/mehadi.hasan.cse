@@ -8,8 +8,8 @@ import {
   useInView,
   type Variants,
 } from "framer-motion";
-import { pixel, press } from "./pixel-fonts";
-import PixelSprite from "./PixelSprite";
+import { pixel, press } from "../shared/pixel-fonts";
+import PixelSprite from "../shared/PixelSprite";
 import { projects } from "@/data/project.data";
 
 const sections = [

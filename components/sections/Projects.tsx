@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-import { type Tab, TABS, projects } from "../data/project.data";
-import { StarRating, GithubIcon } from "../utils/project.utils";
-import { pixel, press, clear } from "./pixel-fonts";
-import PixelSprite from "./PixelSprite";
+import { type Tab, TABS, projects } from "../../data/project.data";
+import { StarRating, GithubIcon } from "../../utils/project.utils";
+import { pixel, press, clear } from "../shared/pixel-fonts";
+import PixelSprite from "../shared/PixelSprite";
+import RepoLink from "../project/RepoLink";
 
 // Small square icon button (GitHub / live link): amber fill on hover
 const iconBtn =
@@ -166,15 +167,15 @@ export default function Projects() {
                         Featured
                       </span>
                     )}
-                    <Link
+                    <RepoLink
                       href={p.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${p.title} on GitHub`}
+                      isPrivate={p.private}
+                      projectTitle={p.title}
+                      ariaLabel={`${p.title} on GitHub`}
                       className={iconBtn}
                     >
                       <GithubIcon size={14} />
-                    </Link>
+                    </RepoLink>
                     {p.live && (
                       <Link
                         href={p.live}

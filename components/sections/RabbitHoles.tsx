@@ -5,9 +5,9 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { PROJECTS } from "../data/project.data.viz";
-import { pixel, press } from "./pixel-fonts";
-import PixelSprite from "./PixelSprite";
+import { PROJECTS } from "../../data/project.data.viz";
+import { pixel, press } from "../shared/pixel-fonts";
+import PixelSprite from "../shared/PixelSprite";
 
 const SITE = "https://space-viz.netlify.app";
 

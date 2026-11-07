@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { press } from "./pixel-fonts";
+import { press } from "../shared/pixel-fonts";
 
 type Item = { id: string; label: string };
 

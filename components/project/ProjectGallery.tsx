@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { press } from "./pixel-fonts";
+import { press } from "../shared/pixel-fonts";
 
 type Shot = { src: string; alt: string };
 

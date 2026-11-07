@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Home } from "lucide-react";
-import { pixel, press } from "@/components/pixel-fonts";
-import PixelSprite from "@/components/PixelSprite";
-import ThemeToggle from "@/components/ThemeToggle";
+import { pixel, press } from "@/components/shared/pixel-fonts";
+import PixelSprite from "@/components/shared/PixelSprite";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "404 — Game Over",

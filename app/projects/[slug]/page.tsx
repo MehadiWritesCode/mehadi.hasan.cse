@@ -6,12 +6,13 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/project.data";
 import { projectDetails } from "@/data/project.details";
 import { GithubIcon } from "@/utils/project.utils";
-import { pixel, press, clear } from "@/components/pixel-fonts";
-import ThemeToggle from "@/components/ThemeToggle";
-import ProjectGallery from "@/components/ProjectGallery";
-import ReadingProgress from "@/components/ReadingProgress";
-import TocNav from "@/components/TocNav";
-import Reveal from "@/components/Reveal";
+import { pixel, press, clear } from "@/components/shared/pixel-fonts";
+import ThemeToggle from "@/components/layout/ThemeToggle";
+import ProjectGallery from "@/components/project/ProjectGallery";
+import ReadingProgress from "@/components/project/ReadingProgress";
+import TocNav from "@/components/project/TocNav";
+import Reveal from "@/components/shared/Reveal";
+import RepoLink from "@/components/project/RepoLink";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -220,15 +221,15 @@ export default async function ProjectPage({
                 <ArrowUpRight size={15} strokeWidth={2.5} />
               </Link>
             )}
-            <Link
+            <RepoLink
               href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
+              isPrivate={project.private}
+              projectTitle={project.title}
               className={`${pixel.className} ${btnGhost}`}
             >
               <GithubIcon size={15} />
               Source
-            </Link>
+            </RepoLink>
           </div>
 
           <div className="flex flex-wrap gap-2.5 max-w-3xl">

@@ -24,8 +24,8 @@ import {
   type Variants,
 } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
-import PixelSprite from "./PixelSprite";
-import { pixel } from "./pixel-fonts";
+import PixelSprite from "../shared/PixelSprite";
+import { pixel } from "../shared/pixel-fonts";
 
 const links = [
   { label: "Home", href: "#home", icon: Home },

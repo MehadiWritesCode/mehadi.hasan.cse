@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, ArrowUp } from "lucide-react";
-import { pixel, press } from "./pixel-fonts";
-import PixelSprite from "./PixelSprite";
+import { pixel, press } from "../shared/pixel-fonts";
+import PixelSprite from "../shared/PixelSprite";
 
 function GithubIcon({ size = 15 }: { size?: number }) {
   return (

@@ -8,8 +8,8 @@ import {
   Music,
   BookOpen,
 } from "lucide-react";
-import { pixel, press } from "./pixel-fonts";
-import PixelSprite from "./PixelSprite";
+import { pixel, press } from "../shared/pixel-fonts";
+import PixelSprite from "../shared/PixelSprite";
 
 const hobbies = [
   { icon: Code2, label: "Open Source" },

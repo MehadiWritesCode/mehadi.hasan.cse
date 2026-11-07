@@ -6,6 +6,8 @@ export type Project = {
   description: string;
   tags: string[];
   github: string;
+  /** true → the GitHub icon opens a "this repo is private, contact me" modal instead of linking to GitHub */
+  private?: boolean;
   live: string;
   featured: boolean;
   inProgress: boolean;
@@ -54,6 +56,7 @@ export const projects: Project[] = [
     ],
     github:
       "https://github.com/MehadiWritesCode/Citizen-Govt-Connection-Platform",
+    private: true,
     live: "https://cgcp-bd.vercel.app",
     featured: true,
     slug: "cgcp",
@@ -76,6 +79,7 @@ export const projects: Project[] = [
       "networking",
     ],
     github: "https://github.com/MehadiWritesCode/NetSpy",
+    private: true,
     live: "",
     featured: true,
     slug: "netspy",
@@ -89,6 +93,7 @@ export const projects: Project[] = [
       "Multi-floor A* pathfinding visualizer with elevators & stairs — built with Python & Pygame.",
     tags: ["Python", "Pygame", "A*-algorithm", "heuristic", "bfs"],
     github: "https://github.com/MehadiWritesCode/RobotPathFinder",
+    private: true,
     live: "",
     featured: true,
     inProgress: false,
@@ -130,6 +135,7 @@ export const projects: Project[] = [
       "Easy documentation and interactive 3D models of space objects like black holes, nebulae, solar systems, cosmic web structures, and more.",
     tags: ["Next.js", "Three.js", "WebGL shader", "TypeScript"],
     github: "https://github.com/MehadiWritesCode/space-viz",
+    private: true,
     live: "https://space-viz.netlify.app",
     featured: true,
     inProgress: false,
@@ -156,6 +162,7 @@ export const projects: Project[] = [
       "GCC",
     ],
     github: "https://github.com/MehadiWritesCode/shiftC",
+    private: true,
     live: "",
     featured: true,
     slug: "shiftc",
@@ -231,6 +238,7 @@ export const projects: Project[] = [
       "RLS",
     ],
     github: "https://github.com/MehadiWritesCode/smart-password-manager",
+    private: true,
     live: "https://smart-password-manager.netlify.app/auth/login",
     featured: false,
     inProgress: false,
@@ -256,6 +264,7 @@ export const projects: Project[] = [
       "recharts",
     ],
     github: "https://github.com/MehadiWritesCode/feed-guard",
+    private: true,
     live: "",
     featured: true,
     slug: "feedguard",
@@ -280,6 +289,7 @@ export const projects: Project[] = [
       "Vercel",
     ],
     github: "https://github.com/MehadiWritesCode/nixbird",
+    private: true,
     live: "https://nixbird.com",
     featured: true,
     slug: "nixbird",
@@ -307,6 +317,7 @@ export const projects: Project[] = [
       "Open-Source",
     ],
     github: "https://github.com/MehadiWritesCode/repo-explainer",
+    private: true,
     live: "https://repo-explainer.netlify.app",
     featured: true,
     slug: "repo-explainer",
@@ -331,6 +342,7 @@ export const projects: Project[] = [
       "Responsive-Design",
     ],
     github: "https://github.com/MehadiWritesCode/filmly",
+    private: true,
     live: "https://filmlyz.netlify.app",
     featured: true,
     inProgress: false,
@@ -354,6 +366,7 @@ export const projects: Project[] = [
       "Full-Stack",
     ],
     github: "https://github.com/MehadiWritesCode/keyra",
+    private: true,
     live: "https://keyra-vault.vercel.app",
     featured: true,
     slug: "keyra",
@@ -379,10 +392,11 @@ export const projects: Project[] = [
       "Full-Stack",
     ],
     github: "https://github.com/MehadiWritesCode/doto",
+    private: true,
     live: "https://smart-doto.vercel.app",
     featured: true,
     inProgress: false,
-    cats: ["favs", "ai"],
+    cats: ["saas"],
   },
 
   {
@@ -403,6 +417,7 @@ export const projects: Project[] = [
       "Full-Stack",
     ],
     github: "https://github.com/MehadiWritesCode/snapzen",
+    private: true,
     live: "https://snapzen.vercel.app",
     featured: false,
     inProgress: false,
@@ -455,11 +470,12 @@ export const projects: Project[] = [
       "Vercel",
     ],
     github: "https://github.com/MehadiWritesCode/website-uptime-monitor",
+    private: true,
     live: "https://mehadi-uptime-monitor.vercel.app",
     featured: true,
     slug: "uptime-monitor",
     inProgress: false,
-    cats: ["favs"],
+    cats: ["saas"],
   },
   {
     num: "21",
@@ -483,6 +499,7 @@ export const projects: Project[] = [
       "Vercel",
     ],
     github: "https://github.com/MehadiWritesCode/fair-fare",
+    private: true,
     live: "https://rickshaw-bhara.vercel.app",
     featured: true,
     slug: "fair-fare",

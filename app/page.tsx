@@ -1,15 +1,15 @@
 // app/page.tsx
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import Sidebar from "@/components/Sidebar";
-import Hobbies from "@/components/Hobbies";
+import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
+import Skills from "@/components/sections/Skills";
+import Projects from "@/components/sections/Projects";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/layout/Footer";
+import Sidebar from "@/components/layout/Sidebar";
+import Hobbies from "@/components/sections/Hobbies";
 import SectionWrapper from "@/ui/SectionWrapper";
-import RabbitHoles from "@/components/RabbitHoles";
-import FootballPet from "@/components/FootballPet";
+import RabbitHoles from "@/components/sections/RabbitHoles";
+import FootballPet from "@/components/shared/FootballPet";
 
 export default function Home() {
   const jsonLd = {

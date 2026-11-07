@@ -3,8 +3,8 @@
 import { Mail, Send, MapPin } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
-import { pixel, press } from "./pixel-fonts";
-import PixelSprite from "./PixelSprite";
+import { pixel, press } from "../shared/pixel-fonts";
+import PixelSprite from "../shared/PixelSprite";
 
 function GithubIcon({ size = 16 }: { size?: number }) {
   return (
@@ -64,10 +64,19 @@ export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  // Honeypot: real users never see or fill this; bots usually do
+  const [trap, setTrap] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
+
+    // Bot filled the hidden field: pretend success, send nothing
+    if (trap) {
+      setStatus("done");
+      return;
+    }
+
     setStatus("sending");
 
     try {
@@ -77,7 +86,7 @@ export default function Contact() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, _gotcha: trap }),
       });
 
       if (res.ok) {
@@ -227,6 +236,23 @@ export default function Contact() {
             </p>
 
             <div className="space-y-6">
+              {/* Honeypot (hidden from users and screen readers) */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+              >
+                <label htmlFor="contact-website">Leave this field empty</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={trap}
+                  onChange={(e) => setTrap(e.target.value)}
+                />
+              </div>
+
               <div>
                 <label htmlFor="contact-name" className={labelClass}>
                   Name
@@ -236,6 +262,7 @@ export default function Contact() {
                     id="contact-name"
                     type="text"
                     required
+                    maxLength={80}
                     autoComplete="name"
                     placeholder="Enter your name"
                     value={name}
@@ -254,6 +281,7 @@ export default function Contact() {
                     id="contact-email"
                     type="email"
                     required
+                    maxLength={120}
                     autoComplete="email"
                     placeholder="Enter your email"
                     value={email}
@@ -272,6 +300,7 @@ export default function Contact() {
                     id="contact-message"
                     rows={5}
                     required
+                    maxLength={2000}
                     placeholder="Tell me about your project..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}

@@ -6,8 +6,8 @@ import { useSyncExternalStore, type ReactNode } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { Film, Gamepad2, Compass, BookOpen } from "lucide-react";
 import { itemVariants } from "@/ui/animation";
-import { pixel, press } from "./pixel-fonts";
-import PixelSprite from "./PixelSprite";
+import { pixel, press } from "../shared/pixel-fonts";
+import PixelSprite from "../shared/PixelSprite";
 
 /* ── Data (edit freely) ─────────────────────────────────────────────────── */
 type Item = { label: string; sub?: string };
