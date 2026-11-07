@@ -382,7 +382,7 @@ export const projects: Project[] = [
     live: "https://smart-doto.vercel.app",
     featured: true,
     inProgress: false,
-    cats: ["saas"],
+    cats: ["favs", "ai"],
   },
 
   {
@@ -459,7 +459,7 @@ export const projects: Project[] = [
     featured: true,
     slug: "uptime-monitor",
     inProgress: false,
-    cats: ["saas"],
+    cats: ["favs"],
   },
   {
     num: "21",
