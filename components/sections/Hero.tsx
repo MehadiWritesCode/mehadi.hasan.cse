@@ -126,7 +126,7 @@ export default function Hero() {
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-6 mb-14 opacity-0 animate-fadeUp delay-5">
+            <div className="flex flex-wrap gap-4 sm:gap-6 mb-12 sm:mb-14 opacity-0 animate-fadeUp delay-5">
               <Link
                 href="#projects"
                 className={`${pixel.className} inline-flex items-center gap-2 mx-[2px] px-6 py-3 text-base font-semibold uppercase tracking-wide pix-frame pix-fill pix-dr-amber pix-lift pix-press bg-violet-600 text-white`}
@@ -145,7 +145,7 @@ export default function Hero() {
             </div>
 
             {/* Stats HUD */}
-            <div className="relative inline-flex mx-[2px] mt-2 pix-frame pix-soft pix-bv bg-white dark:bg-black opacity-0 animate-fadeUp delay-6">
+            <div className="relative flex w-[calc(100%-4px)] sm:w-auto sm:inline-flex mx-[2px] mt-2 pix-frame pix-soft pix-bv bg-white dark:bg-black opacity-0 animate-fadeUp delay-6">
               <span
                 className={`${press.className} absolute -top-[7px] left-3 px-2 bg-white dark:bg-black text-[8px] leading-none text-violet-600 dark:text-violet-300`}
               >
@@ -154,17 +154,17 @@ export default function Hero() {
               {stats.map((s, i) => (
                 <div
                   key={s.label}
-                  className={`px-6 py-4 ${
+                  className={`flex-1 min-w-0 sm:flex-none px-2.5 sm:px-6 py-4 ${
                     i > 0 ? "border-l border-black/10 dark:border-white/10" : ""
                   }`}
                 >
                   <p
-                    className={`${pixel.className} font-bold text-[1.7rem] leading-none text-black dark:text-white`}
+                    className={`${pixel.className} font-bold text-[1.4rem] sm:text-[1.7rem] leading-none text-black dark:text-white`}
                   >
                     {s.n}
                   </p>
                   <p
-                    className={`${press.className} mt-2.5 text-[8px] leading-none uppercase text-black/45 dark:text-white/45`}
+                    className={`${press.className} mt-2.5 text-[7px] sm:text-[8px] leading-[1.5] uppercase break-words text-black/45 dark:text-white/45`}
                   >
                     {s.label}
                   </p>
@@ -247,7 +247,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-12 flex flex-col items-center gap-2 opacity-50">
+      <div className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-12 flex-col items-center gap-2 opacity-50">
         <span
           className={`${press.className} text-[8px] leading-none text-black dark:text-white`}
         >
