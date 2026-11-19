@@ -70,7 +70,11 @@ const pixelSocialBtn =
 const linkClass =
   "group inline-flex items-center gap-2 text-[14px] text-black/60 dark:text-white/60 hover:text-violet-600 dark:hover:text-violet-300 outline-none focus-visible:ring-2 focus-visible:ring-violet-500";
 
+const SOURCE_URL = "https://github.com/MehadiWritesCode/mehadi.hasan.cse";
+
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="lg:ml-[240px] relative bg-white dark:bg-black">
       {/* Chapter break */}
@@ -167,7 +171,15 @@ export default function Footer() {
           <p
             className={`${pixel.className} text-[12px] text-black/45 dark:text-white/45 text-center sm:text-left`}
           >
-            © 2026 Md. Mehadi Hasan. Built with Next.js &amp; Tailwind CSS.
+            © {year} Md. Mehadi Hasan. Built with Next.js &amp; Tailwind CSS.{" "}
+            <Link
+              href={SOURCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-violet-600 dark:hover:text-violet-300"
+            >
+              Source (AGPL-3.0)
+            </Link>
           </p>
           <Link
             href="#home"
