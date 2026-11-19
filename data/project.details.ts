@@ -47,7 +47,8 @@ export type ProjectDetail = {
 
 export const projectDetails: Record<string, ProjectDetail> = {
   keyra: {
-    tagline: "A zero-knowledge password manager — the server only ever sees encrypted data.",
+    tagline:
+      "A zero-knowledge password manager — the server only ever sees encrypted data.",
     kind: "Full-stack web app · PWA",
     status: "Live",
     problem:
@@ -62,13 +63,25 @@ export const projectDetails: Record<string, ProjectDetail> = {
       "Installable PWA with offline app-shell caching",
     ],
     stack: [
-      { layer: "Frontend", tech: "Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS 4" },
+      {
+        layer: "Frontend",
+        tech: "Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS 4",
+      },
       { layer: "Auth", tech: "Supabase Auth (Google OAuth)" },
-      { layer: "Database", tech: "Supabase PostgreSQL with Row Level Security" },
+      {
+        layer: "Database",
+        tech: "Supabase PostgreSQL with Row Level Security",
+      },
       { layer: "Encryption", tech: "Web Crypto API (AES-256-GCM)" },
       { layer: "Key derivation", tech: "Argon2id via hash-wasm (WASM)" },
-      { layer: "Offline / PWA", tech: "IndexedDB (idb), Serwist service worker" },
-      { layer: "State", tech: "Zustand (in-memory only — the vault key is never persisted)" },
+      {
+        layer: "Offline / PWA",
+        tech: "IndexedDB (idb), Serwist service worker",
+      },
+      {
+        layer: "State",
+        tech: "Zustand (in-memory only — the vault key is never persisted)",
+      },
     ],
     howItWorks: [
       "Sign in with Google — this only proves who you are and creates a Supabase session.",
@@ -89,7 +102,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
 
   cgcp: {
-    tagline: "A platform that connects citizens with government services in Bangladesh.",
+    tagline:
+      "A platform that connects citizens with government services in Bangladesh.",
     kind: "Full-stack web app · AI",
     status: "Live",
     problem:
@@ -107,8 +121,14 @@ export const projectDetails: Record<string, ProjectDetail> = {
     stack: [
       { layer: "Frontend", tech: "Next.js (App Router), TypeScript" },
       { layer: "Styling", tech: "Tailwind CSS, shadcn/ui" },
-      { layer: "Auth + DB", tech: "Supabase (Email + Google OAuth, PostgreSQL, pgvector)" },
-      { layer: "AI", tech: "Google Gemini (image verification), Groq Llama 3 (chatbot)" },
+      {
+        layer: "Auth + DB",
+        tech: "Supabase (Email + Google OAuth, PostgreSQL, pgvector)",
+      },
+      {
+        layer: "AI",
+        tech: "Google Gemini (image verification), Groq Llama 3 (chatbot)",
+      },
       { layer: "Maps", tech: "Leaflet.js + React-Leaflet, OpenStreetMap" },
       { layer: "Rate limiting", tech: "Upstash Redis (sliding window)" },
       { layer: "Forms", tech: "React Hook Form + Zod" },
@@ -137,7 +157,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
   },
 
   nixbird: {
-    tagline: "A full-stack fashion e-commerce platform built for the Bangladesh market.",
+    tagline:
+      "A full-stack fashion e-commerce platform built for the Bangladesh market.",
     kind: "Full-stack e-commerce",
     status: "Live",
     problem:
@@ -153,7 +174,10 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
     stack: [
       { layer: "Framework", tech: "Next.js 16 (App Router), TypeScript 5" },
-      { layer: "Database + Auth", tech: "Supabase (PostgreSQL, magic link + Google OAuth)" },
+      {
+        layer: "Database + Auth",
+        tech: "Supabase (PostgreSQL, magic link + Google OAuth)",
+      },
       { layer: "Styling + motion", tech: "Tailwind CSS 4, Framer Motion" },
       { layer: "State", tech: "Zustand, TanStack Query, SWR" },
       { layer: "Media + email", tech: "Cloudinary, Resend" },
@@ -193,15 +217,32 @@ export const projectDetails: Record<string, ProjectDetail> = {
       items: ["Basic desktop alert system"],
     },
     screenshots: [
-      { src: "/projects/netspy/main_dashboard.png", alt: "NetSpy main dashboard", caption: "Main dashboard" },
-      { src: "/projects/netspy/packet_details.png", alt: "NetSpy packet inspection", caption: "Packet inspection" },
-      { src: "/projects/netspy/security_analyzer.png", alt: "NetSpy security analyzer", caption: "Security analyzer" },
-      { src: "/projects/netspy/advance_monitor.png", alt: "NetSpy advanced monitor mode", caption: "Advanced monitor mode" },
+      {
+        src: "/projects/netspy/main_dashboard.png",
+        alt: "NetSpy main dashboard",
+        caption: "Main dashboard",
+      },
+      {
+        src: "/projects/netspy/packet_details.png",
+        alt: "NetSpy packet inspection",
+        caption: "Packet inspection",
+      },
+      {
+        src: "/projects/netspy/security_analyzer.png",
+        alt: "NetSpy security analyzer",
+        caption: "Security analyzer",
+      },
+      {
+        src: "/projects/netspy/advance_monitor.png",
+        alt: "NetSpy advanced monitor mode",
+        caption: "Advanced monitor mode",
+      },
     ],
   },
 
   feedguard: {
-    tagline: "An AI Chrome extension that warns you about harmful posts on your Facebook feed.",
+    tagline:
+      "An AI Chrome extension that warns you about harmful posts on your Facebook feed.",
     kind: "Chrome extension · ML",
     status: "Working · scam detection in progress",
     problem:
@@ -218,7 +259,10 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { layer: "Backend", tech: "Python + FastAPI" },
       { layer: "ML", tech: "HuggingFace Transformers, scikit-learn" },
       { layer: "Database + Auth", tech: "Supabase (Postgres + Google OAuth)" },
-      { layer: "Dashboard", tech: "Next.js 16, TypeScript, Tailwind, Recharts" },
+      {
+        layer: "Dashboard",
+        tech: "Next.js 16, TypeScript, Tailwind, Recharts",
+      },
     ],
     howItWorks: [
       "The content script collects posts as you scroll and sends them to the FastAPI backend.",
@@ -238,15 +282,32 @@ export const projectDetails: Record<string, ProjectDetail> = {
       ],
     },
     screenshots: [
-      { src: "/projects/feedguard/dashboard.png", alt: "FeedGuard dashboard", caption: "Dashboard" },
-      { src: "/projects/feedguard/after-analyze.png", alt: "FeedGuard recent sessions", caption: "Recent sessions after browsing" },
-      { src: "/projects/feedguard/console-analyze.png", alt: "FeedGuard analysing a post", caption: "A post analysed live" },
-      { src: "/projects/feedguard/terminal-analyze.png", alt: "FeedGuard backend logging analysed posts", caption: "Backend analysing posts" },
+      {
+        src: "/projects/feedguard/dashboard.png",
+        alt: "FeedGuard dashboard",
+        caption: "Dashboard",
+      },
+      {
+        src: "/projects/feedguard/after-analyze.png",
+        alt: "FeedGuard recent sessions",
+        caption: "Recent sessions after browsing",
+      },
+      {
+        src: "/projects/feedguard/console-analyze.png",
+        alt: "FeedGuard analysing a post",
+        caption: "A post analysed live",
+      },
+      {
+        src: "/projects/feedguard/terminal-analyze.png",
+        alt: "FeedGuard backend logging analysed posts",
+        caption: "Backend analysing posts",
+      },
     ],
   },
 
   "fair-fare": {
-    tagline: "Check whether a CNG or bus driver is overcharging you, using official fare rates.",
+    tagline:
+      "Check whether a CNG or bus driver is overcharging you, using official fare rates.",
     kind: "Full-stack web app · civic tech",
     status: "Live",
     problem:
@@ -261,9 +322,15 @@ export const projectDetails: Record<string, ProjectDetail> = {
       "Accessible: keyboard-navigable search, visible focus states, reduced-motion support",
     ],
     stack: [
-      { layer: "Framework", tech: "Next.js (App Router, Cache Components), React, TypeScript" },
+      {
+        layer: "Framework",
+        tech: "Next.js (App Router, Cache Components), React, TypeScript",
+      },
       { layer: "Styling", tech: "Tailwind CSS, custom CSS design tokens" },
-      { layer: "Database + Auth", tech: "Supabase (Postgres, Row Level Security, Google OAuth)" },
+      {
+        layer: "Database + Auth",
+        tech: "Supabase (Postgres, Row Level Security, Google OAuth)",
+      },
       { layer: "Maps", tech: "Leaflet, react-leaflet, OpenStreetMap" },
       { layer: "Geo services", tech: "Photon (geocoding), OSRM (routing)" },
       { layer: "Testing", tech: "Vitest" },
@@ -294,7 +361,8 @@ Admin area (is_admin() checked in the DB and every server action)`,
   },
 
   "uptime-monitor": {
-    tagline: "A website and API uptime monitor with Telegram and Discord alerts.",
+    tagline:
+      "A website and API uptime monitor with Telegram and Discord alerts.",
     kind: "Full-stack web app · monitoring",
     status: "Live",
     problem:
@@ -371,13 +439,22 @@ if (x > y) {
     print (x)
 }`,
     screenshots: [
-      { src: "/projects/shiftc/input.png", alt: "ShiftLang input", caption: "Input (.sc)" },
-      { src: "/projects/shiftc/output.png", alt: "ShiftC output", caption: "Parsing → AST → semantic check → generated C → run" },
+      {
+        src: "/projects/shiftc/input.png",
+        alt: "ShiftLang input",
+        caption: "Input (.sc)",
+      },
+      {
+        src: "/projects/shiftc/output.png",
+        alt: "ShiftC output",
+        caption: "Parsing → AST → semantic check → generated C → run",
+      },
     ],
   },
 
   "repo-explainer": {
-    tagline: "Paste any public GitHub repo and get an architecture overview and onboarding guide.",
+    tagline:
+      "Paste any public GitHub repo and get an architecture overview and onboarding guide.",
     kind: "AI web app · developer tool",
     status: "Live",
     problem:
@@ -412,6 +489,63 @@ if (x > y) {
     next: {
       title: "Limits",
       items: ["Only public repositories are supported."],
+    },
+  },
+  "kacher-dokan": {
+    tagline:
+      "A hyperlocal marketplace where shops set their own delivery radius and customers see only the shops that can reach them.",
+    kind: "Marketplace web app · hyperlocal commerce",
+    status: "Live",
+    problem:
+      "Neighborhood shops are where people buy daily essentials, but most have no online presence, and big delivery platforms don't cover every area and charge high commissions. Kacher-Dokan lets a shopkeeper open a shop, list products and decide how far they will deliver, while customers pick a location and instantly see only the shops that can deliver to them.",
+    features: [
+      "Map discovery: GPS, map pin or place search, showing only shops whose delivery radius covers you",
+      "Shopkeeper tools: shop registration with map location and photo, custom delivery radius, opening hours and an open / closed toggle",
+      "Product management with images, categories, units, stock count and in / out of stock",
+      "Single-shop cart and Cash on Delivery checkout with saved delivery addresses",
+      "Order workflow: Accept / Reject → Out for Delivery → Delivered, with live status tracking and cancel while pending",
+      "Realtime new-order badge and sound alert for shopkeepers",
+      "Direct messaging between customers and shops, with unread counters and per-side chat clearing",
+      "AI shopping assistant that finds products and nearby shops in Bangla and English",
+      "Admin panel to approve or reject new shops with a review note",
+      "Bangla / English switch, light / dark theme, installable PWA",
+    ],
+    stack: [
+      { layer: "Framework", tech: "Next.js (App Router), React, TypeScript" },
+      { layer: "Styling", tech: "Tailwind CSS" },
+      { layer: "Database", tech: "Supabase PostgreSQL + PostGIS" },
+      {
+        layer: "Auth & security",
+        tech: "Supabase Auth (email + Google), Row-Level-Security, Cloudflare Turnstile",
+      },
+      { layer: "Realtime", tech: "Supabase Realtime (orders and messages)" },
+      { layer: "Maps", tech: "Leaflet, OpenStreetMap, Photon geocoder" },
+      { layer: "AI", tech: "Groq (Llama 3.3 70B) with tool calling" },
+      { layer: "Storage", tech: "Supabase Storage (shop and product images)" },
+      { layer: "Hosting", tech: "Vercel" },
+    ],
+    howItWorks: [
+      "A shopkeeper registers a shop with a map location and delivery radius; an admin reviews and approves it.",
+      "A customer shares a location through GPS, a map pin or place search.",
+      "A PostGIS query (nearby_shops) returns only approved shops whose delivery radius contains that point, nearest first.",
+      "The customer fills a single-shop cart and places the order through a server-side place_order function.",
+      "The shop gets a realtime alert, then moves the order through Accept → Out for Delivery → Delivered while the customer watches live.",
+      "The AI assistant uses tool calls (search products, list nearby shops, list a shop's products) to answer from real data.",
+    ],
+    decisions: [
+      "Delivery coverage is checked in the database with PostGIS ST_DWithin, both for discovery and again when the order is placed.",
+      "Orders go through a security-definer Postgres function that re-checks stock, availability, quantity limits and prices, so the client can never set its own price.",
+      "Each order item stores the price at order time, so later price edits don't change past orders.",
+      "Row-Level-Security on every table, and a signup hook that blocks disposable email domains.",
+      "The AI assistant only answers from tool results and the Groq key stays server-side, with input length limits and rate-limit handling.",
+    ],
+    next: {
+      title: "Next",
+      items: [
+        "Reviews and ratings",
+        "Sales analytics dashboard for shopkeepers",
+        "Offline support and push notifications",
+      ],
     },
   },
 };
