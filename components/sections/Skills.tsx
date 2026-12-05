@@ -23,6 +23,7 @@ import {
 import { pixel, press } from "../shared/pixel-fonts";
 import PixelSprite from "../shared/PixelSprite";
 import { projects } from "@/data/project.data";
+import { MedievalScene } from "../shared/MedievalScene";
 
 const sections = [
   "Frontend",
@@ -393,6 +394,7 @@ export default function Skills() {
   return (
     <MotionConfig reducedMotion="user">
       <section className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black">
+        <MedievalScene />
         {/* Chapter break */}
         <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
 

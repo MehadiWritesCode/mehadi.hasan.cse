@@ -13,6 +13,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import CursorSparkle from "@/components/shared/CursorSparkle";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mehadi-hasan-cse.netlify.app"),
@@ -102,6 +103,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <CursorSparkle />
         </ThemeProvider>
       </body>
     </html>

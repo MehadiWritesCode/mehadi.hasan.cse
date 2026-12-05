@@ -13,6 +13,8 @@
  */
 
 // components/Sidebar.tsx
+// Theme-aware: white in light mode, deep night in dark mode, with the same grid
+// texture, pixel frames and violet/fuchsia accents the right-hand sections use.
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -39,7 +41,8 @@ import {
 } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import PixelSprite from "../shared/PixelSprite";
-import { pixel } from "../shared/pixel-fonts";
+import { pixel, press } from "../shared/pixel-fonts";
+import { CyberGridRail } from "../shared/CyberGrid";
 
 const links = [
   { label: "Home", href: "#home", icon: Home },
@@ -128,14 +131,64 @@ const socialVariants: Variants = {
   }),
 };
 
-// ─── Shared pixel classes (thin 1px border + soft lavender shadow) ────
+// ─── Shared pixel classes (theme-aware) ───────────────────────────────
 const pixelSocialBtn =
   "pix-frame pix-soft pix-bv pix-hot pix-amber pix-press flex items-center justify-center bg-white dark:bg-black text-black dark:text-white";
+
+// Neon grid world shared with Hero + About (no buildings)
+function SidebarBackdrop() {
+  return <CyberGridRail />;
+}
+
+function Brand({
+  onClick,
+  compact,
+}: {
+  onClick?: () => void;
+  compact?: boolean;
+}) {
+  return (
+    <Link
+      href="#home"
+      onClick={onClick}
+      className="flex items-center gap-3 min-w-0"
+    >
+      <div className="flex-shrink-0 [filter:drop-shadow(0_0_6px_rgba(217,70,239,0.45))]">
+        <div className="w-9 h-9 overflow-hidden pix-frame">
+          <Image
+            src="/my_image.jpg"
+            alt="Mehadi Hasan"
+            width={36}
+            height={36}
+            className="object-cover object-top w-full h-full"
+          />
+        </div>
+      </div>
+      <div className="min-w-0">
+        <p
+          className={`${pixel.className} ${
+            compact ? "text-[15px]" : "text-[14px] leading-none"
+          } font-bold text-black dark:text-white truncate dark:[text-shadow:0_0_10px_rgba(217,70,239,0.6)]`}
+        >
+          Mehadi Hasan
+        </p>
+        {!compact && (
+          <p
+            className={`${pixel.className} text-[11px] text-violet-600 dark:text-fuchsia-300 mt-1 tracking-widest uppercase`}
+          >
+            Portfolio
+          </p>
+        )}
+      </div>
+    </Link>
+  );
+}
 
 // ─── Component ────────────────────────────────────────────────────────
 export default function Sidebar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("Home");
+  const [progress, setProgress] = useState(0);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -148,12 +201,12 @@ export default function Sidebar() {
         if (el && el.getBoundingClientRect().top <= line) current = l.label;
       }
 
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 4;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const atBottom = window.scrollY >= max - 4;
       if (atBottom) current = links[links.length - 1].label;
 
       setActive(current);
+      setProgress(max > 0 ? Math.round((window.scrollY / max) * 200) / 200 : 0);
     };
 
     update();
@@ -179,69 +232,83 @@ export default function Sidebar() {
   return (
     <>
       {/* ─── DESKTOP SIDEBAR ──────────────────────────────────────────── */}
-      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-[240px] flex-col bg-white dark:bg-black border-r border-black/15 dark:border-white/15 z-50">
+      {/* `dark` keeps the rail neon in light mode too, like the Hero and About */}
+      <aside className="dark hidden lg:flex fixed left-0 top-0 h-[100dvh] w-[240px] flex-col z-50 overflow-hidden bg-white dark:bg-[#05010f] text-black dark:text-white">
+        <SidebarBackdrop />
+
+        {/* right edge: dim rail + a neon fill that shows scroll progress */}
+        <div
+          aria-hidden
+          className="absolute right-0 top-0 bottom-0 w-px bg-black/10 dark:bg-violet-500/25 pointer-events-none"
+        />
+        <div
+          aria-hidden
+          className="absolute right-0 top-0 w-[2px] pointer-events-none"
+          style={{
+            height: `${progress * 100}%`,
+            background:
+              "linear-gradient(to bottom, #d946ef, #8b5cf6 60%, #22d3ee)",
+            boxShadow:
+              "0 0 10px 1px rgba(217,70,239,0.75), 0 0 26px 4px rgba(139,92,246,0.4)",
+            transition: "height 120ms linear",
+          }}
+        />
+
         {/* Logo */}
-        <div className="px-5 pt-8 pb-6 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
-          <Link href="#home" className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 overflow-hidden flex-shrink-0 pix-frame">
-              <Image
-                src="/my_image.jpg"
-                alt="Mehadi Hasan"
-                width={36}
-                height={36}
-                className="object-cover object-top w-full h-full"
-              />
-            </div>
-            <div className="min-w-0">
-              <p
-                className={`${pixel.className} text-[14px] font-bold text-black dark:text-white leading-none truncate`}
-              >
-                Mehadi Hasan
-              </p>
-              <p
-                className={`${pixel.className} text-[11px] text-violet-600 dark:text-violet-300 mt-1 tracking-widest uppercase`}
-              >
-                Portfolio
-              </p>
-            </div>
-          </Link>
+        <div className="relative z-10 shrink-0 px-5 pt-7 pb-5 border-b border-black/10 dark:border-fuchsia-500/25 bg-white/70 dark:bg-black/30 backdrop-blur-sm flex items-center justify-between gap-2">
+          <Brand />
           <ThemeToggle />
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 px-3 py-5 space-y-2 overflow-y-auto">
+        <nav className="relative z-10 flex-1 min-h-0 px-3 py-3 space-y-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <LayoutGroup id="desktop-nav">
-            {links.map(({ label, href, icon: Icon }) => (
+            {links.map(({ label, href, icon: Icon }, i) => (
               <Link
                 key={label}
                 href={href}
                 onClick={() => setActive(label)}
-                className={`${pixel.className} relative isolate flex items-center gap-3 px-4 py-2.5 text-[13px] font-semibold uppercase tracking-wide border border-transparent transition-colors duration-75 ${
+                className={`${pixel.className} relative isolate flex items-center gap-3 px-3.5 py-2 text-[13px] font-semibold uppercase tracking-wide border border-transparent transition-colors duration-75 ${
                   active === label
                     ? "text-white"
-                    : "text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white hover:bg-violet-50 dark:hover:bg-violet-950/60 hover:border-black/15 dark:hover:border-white/15"
+                    : "text-black/60 dark:text-white/65 hover:text-black dark:hover:text-white hover:bg-violet-500/10 hover:border-violet-500/40 dark:hover:border-fuchsia-400/40"
                 }`}
               >
                 {active === label && (
-                  <motion.span
-                    layoutId="desktop-active-pill"
-                    className="absolute -inset-px pix-frame pix-fill bg-violet-600"
-                    style={{ zIndex: -1 }}
-                    transition={springTransition}
-                  />
+                  <>
+                    <motion.span
+                      layoutId="desktop-active-glow"
+                      className="absolute -inset-1 bg-fuchsia-500/30 dark:bg-fuchsia-500/40 blur-md"
+                      style={{ zIndex: -2 }}
+                      transition={springTransition}
+                    />
+                    <motion.span
+                      layoutId="desktop-active-pill"
+                      className="absolute -inset-px pix-frame pix-fill bg-gradient-to-r from-violet-600 to-fuchsia-600"
+                      style={{ zIndex: -1 }}
+                      transition={springTransition}
+                    />
+                  </>
                 )}
                 <Icon
                   size={16}
                   strokeWidth={2}
                   className="flex-shrink-0 relative z-10"
                 />
-                <span className="relative z-10">{label}</span>
-                {active === label && (
+                <span className="relative z-10 truncate">{label}</span>
+                {active === label ? (
                   <PixelSprite
                     name="arrow"
                     size={2}
-                    className="relative z-10 ml-auto pix-blink"
+                    className="relative z-10 ml-auto flex-shrink-0 pix-blink"
                   />
+                ) : (
+                  // stage number, same numbering as the section labels
+                  <span
+                    className={`${press.className} relative z-10 ml-auto flex-shrink-0 text-[8px] leading-none text-black/30 dark:text-white/25`}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 )}
               </Link>
             ))}
@@ -249,11 +316,11 @@ export default function Sidebar() {
         </nav>
 
         {/* Bottom */}
-        <div className="px-5 py-6 border-t border-black/10 dark:border-white/10 space-y-5">
+        <div className="relative z-10 shrink-0 px-5 py-4 border-t border-black/10 dark:border-fuchsia-500/25 bg-white/70 dark:bg-black/30 backdrop-blur-sm space-y-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 bg-emerald-500 animate-pulse" />
+            <span className="w-2 h-2 bg-emerald-500 dark:bg-emerald-400 animate-pulse shadow-[0_0_8px_2px_rgba(52,211,153,0.6)]" />
             <span
-              className={`${pixel.className} text-[12px] text-black/70 dark:text-white/70 tracking-widest uppercase font-semibold`}
+              className={`${pixel.className} text-[12px] text-black/60 dark:text-white/75 tracking-widest uppercase font-semibold`}
             >
               Available
             </span>
@@ -283,29 +350,14 @@ export default function Sidebar() {
       </aside>
 
       {/* ─── MOBILE TOP BAR ───────────────────────────────────────────── */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white dark:bg-black border-b border-black/15 dark:border-white/15">
+      <div className="dark lg:hidden fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-[#05010f]/90 backdrop-blur-md text-black dark:text-white">
         <div className="flex items-center justify-between px-5 py-3">
-          <Link href="#home" className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 overflow-hidden flex-shrink-0 pix-frame">
-              <Image
-                src="/my_image.jpg"
-                alt="Mehadi Hasan"
-                width={36}
-                height={36}
-                className="object-cover object-top w-full h-full"
-              />
-            </div>
-            <span
-              className={`${pixel.className} text-[15px] font-bold text-black dark:text-white truncate`}
-            >
-              Mehadi Hasan
-            </span>
-          </Link>
+          <Brand compact />
           <div className="flex items-center gap-3 flex-shrink-0 ml-3">
             <ThemeToggle />
             <motion.button
               onClick={() => setOpen(!open)}
-              aria-label="Open menu"
+              aria-label={open ? "Close menu" : "Open menu"}
               whileTap={shouldReduceMotion ? {} : { scale: 0.92 }}
               className={`w-9 h-9 flex-shrink-0 ${pixelSocialBtn}`}
             >
@@ -327,40 +379,39 @@ export default function Sidebar() {
             </motion.button>
           </div>
         </div>
+        {/* neon bottom line = scroll progress */}
+        <div
+          aria-hidden
+          className="absolute bottom-0 inset-x-0 h-px bg-black/10 dark:bg-violet-500/25 pointer-events-none"
+        />
+        <div
+          aria-hidden
+          className="absolute bottom-0 left-0 h-[2px] pointer-events-none"
+          style={{
+            width: `${progress * 100}%`,
+            background: "linear-gradient(90deg, #22d3ee, #d946ef 55%, #8b5cf6)",
+            boxShadow:
+              "0 0 10px 1px rgba(217,70,239,0.75), 0 0 24px 3px rgba(139,92,246,0.4)",
+            transition: "width 120ms linear",
+          }}
+        />
       </div>
 
       {/* ─── MOBILE FULLSCREEN MENU ───────────────────────────────────── */}
       <AnimatePresence>
         {open && (
           <motion.div
-            className="lg:hidden fixed inset-0 z-[60] bg-white dark:bg-black flex flex-col"
+            className="dark lg:hidden fixed inset-0 z-[60] flex flex-col overflow-hidden bg-white dark:bg-[#05010f] text-black dark:text-white"
             variants={mobileMenuVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
           >
+            <SidebarBackdrop />
+
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-3 border-b border-black/15 dark:border-white/15">
-              <Link
-                href="#home"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3"
-              >
-                <div className="w-9 h-9 overflow-hidden flex-shrink-0 pix-frame">
-                  <Image
-                    src="/my_image.jpg"
-                    alt="Mehadi Hasan"
-                    width={36}
-                    height={36}
-                    className="object-cover object-top w-full h-full"
-                  />
-                </div>
-                <span
-                  className={`${pixel.className} text-[15px] font-bold text-black dark:text-white`}
-                >
-                  Mehadi Hasan
-                </span>
-              </Link>
+            <div className="relative z-10 shrink-0 flex items-center justify-between px-5 py-3 border-b border-black/10 dark:border-fuchsia-500/25 bg-white/70 dark:bg-black/30 backdrop-blur-sm">
+              <Brand compact onClick={() => setOpen(false)} />
               <div className="flex items-center gap-3">
                 <ThemeToggle />
                 <button
@@ -374,7 +425,7 @@ export default function Sidebar() {
             </div>
 
             {/* Links */}
-            <nav className="flex-1 px-5 pt-6 space-y-3 overflow-y-auto">
+            <nav className="relative z-10 flex-1 min-h-0 px-5 pt-5 pb-4 space-y-2.5 overflow-y-auto">
               <LayoutGroup id="mobile-nav">
                 {links.map(({ label, href, icon: Icon }, i) => (
                   <motion.div
@@ -391,19 +442,27 @@ export default function Sidebar() {
                         setActive(label);
                         setOpen(false);
                       }}
-                      className={`${pixel.className} relative isolate flex items-center gap-4 px-5 py-3.5 text-lg font-semibold uppercase tracking-wide pix-frame pix-soft pix-bv pix-press ${
+                      className={`${pixel.className} relative isolate flex items-center gap-4 px-5 py-3 text-lg font-semibold uppercase tracking-wide pix-frame pix-soft pix-bv pix-press bg-white dark:bg-black/50 ${
                         active === label
                           ? "text-white"
-                          : "text-black dark:text-white"
+                          : "text-black/75 dark:text-white/80"
                       }`}
                     >
                       {active === label && (
-                        <motion.span
-                          layoutId="mobile-active-pill"
-                          className="absolute inset-0 pix-fill bg-violet-600"
-                          style={{ zIndex: -1 }}
-                          transition={springTransition}
-                        />
+                        <>
+                          <motion.span
+                            layoutId="mobile-active-glow"
+                            className="absolute -inset-1 bg-fuchsia-500/30 dark:bg-fuchsia-500/40 blur-md"
+                            style={{ zIndex: -2 }}
+                            transition={springTransition}
+                          />
+                          <motion.span
+                            layoutId="mobile-active-pill"
+                            className="absolute inset-0 pix-fill bg-gradient-to-r from-violet-600 to-fuchsia-600"
+                            style={{ zIndex: -1 }}
+                            transition={springTransition}
+                          />
+                        </>
                       )}
                       <Icon
                         size={18}
@@ -411,6 +470,11 @@ export default function Sidebar() {
                         className="relative z-10 flex-shrink-0"
                       />
                       <span className="relative z-10">{label}</span>
+                      <span
+                        className={`${press.className} relative z-10 ml-auto text-[9px] leading-none text-black/30 dark:text-white/30`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                     </Link>
                   </motion.div>
                 ))}
@@ -418,9 +482,9 @@ export default function Sidebar() {
             </nav>
 
             {/* Socials */}
-            <div className="px-5 py-7 border-t border-black/15 dark:border-white/15">
+            <div className="relative z-10 shrink-0 px-5 py-5 border-t border-black/10 dark:border-fuchsia-500/25 bg-white/70 dark:bg-black/30 backdrop-blur-sm">
               <p
-                className={`${pixel.className} text-[12px] text-violet-600 dark:text-violet-300 uppercase tracking-widest mb-4`}
+                className={`${pixel.className} text-[12px] text-violet-600 dark:text-fuchsia-300 uppercase tracking-widest mb-3`}
               >
                 Find me on
               </p>
