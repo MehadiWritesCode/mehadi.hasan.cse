@@ -23,7 +23,7 @@ export type EducationItem = {
   period?: string; // e.g. "2022 — 2024" (hidden when omitted)
   status: string; // e.g. "Currently studying"
   gradeLabel?: "CGPA" | "GPA";
-  grade?: string; // e.g. "3.59 / 4.00"
+  grade?: string; // 
   coursework?: string[];
 };
 
@@ -39,7 +39,7 @@ export const education: EducationItem[] = [
   {
     institution: UNIVERSITY,
     degree: "B.Sc. in Computer Science & Engineering",
-    // period: "2024 — Present", // TODO: add your real years if you want
+    // period: "2024 — Present", 
     status: "Currently studying",
     gradeLabel: "CGPA",
     grade: ".... / 4.00",
@@ -48,7 +48,7 @@ export const education: EducationItem[] = [
   {
     institution: "Cantonment College, Jessore",
     degree: "Higher Secondary Certificate (HSC)",
-    // period: "2020 — 2022", // TODO: add your real years if you want
+    // period: "2020 — 2022", 
     status: "Completed",
     gradeLabel: "GPA",
     grade: "4.92 / 5.00",
@@ -56,7 +56,7 @@ export const education: EducationItem[] = [
   {
     institution: "Chandipur Secondary School",
     degree: "Secondary School Certificate (SSC)",
-    // period: "2018 — 2020", // TODO: add your real years if you want
+    // period: "2018 — 2020", 
     status: "Completed",
     gradeLabel: "GPA",
     grade: "5.00 / 5.00",
