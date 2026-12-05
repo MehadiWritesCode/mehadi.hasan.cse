@@ -13,11 +13,11 @@
  */
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { type Tab, TABS, projects } from "../../data/project.data";
-import { StarRating, GithubIcon } from "../../utils/project.utils";
+import { GithubIcon } from "../../utils/project.utils";
 import { pixel, press, clear } from "../shared/pixel-fonts";
 import PixelSprite from "../shared/PixelSprite";
 import RepoLink from "../project/RepoLink";
@@ -27,13 +27,36 @@ const iconBtn =
   "w-8 h-8 flex items-center justify-center pix-frame pix-soft pix-hover-line pix-amber pix-press bg-white dark:bg-black text-black/60 dark:text-white/60 outline-none focus-visible:ring-2 focus-visible:ring-violet-500";
 
 export default function Projects() {
-  const [activeTab, setActiveTab] = useState<Tab>("favs");
+  const [activeTab, setActiveTab] = useState<Tab>("all");
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  const selectTab = (key: Tab) => {
+    setActiveTab(key);
+    // Wait one frame so the layout is settled, then center the clicked tab
+    requestAnimationFrame(() => {
+      tabRefs.current[key]?.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    });
+  };
+
+  const countFor = (tab: Tab) =>
+    tab === "all"
+      ? projects.length
+      : projects.filter((p) => p.cats.includes(tab)).length;
+
+  // Lower priority number first (1, 2, 3...). No priority -> very bottom.
+  const rank = (p: (typeof projects)[number]) =>
+    p.priority ?? Number.MAX_SAFE_INTEGER;
 
   const filtered = projects
-    .filter((p) => p.cats.includes(activeTab))
+    .filter((p) => activeTab === "all" || p.cats.includes(activeTab))
     .sort((a, b) => {
-      if (activeTab === "others") return (b.stars ?? 0) - (a.stars ?? 0);
-      return 0;
+      if (rank(a) !== rank(b)) return rank(a) < rank(b) ? -1 : 1;
+      // Same priority (or both none): featured first, then original order
+      return Number(b.featured) - Number(a.featured);
     });
 
   return (
@@ -55,7 +78,7 @@ export default function Projects() {
       <span
         className={`${pixel.className} absolute right-8 top-10 font-bold text-[200px] leading-none text-black/[0.025] dark:text-white/[0.04] select-none pointer-events-none hidden lg:block`}
       >
-        04
+        05
       </span>
 
       <div className="relative max-w-5xl mx-auto px-5 sm:px-8 lg:px-16">
@@ -64,7 +87,7 @@ export default function Projects() {
           <span
             className={`${press.className} pix-frame pix-fill pix-dr-amber px-3 py-2 text-[10px] leading-none`}
           >
-            STAGE 04
+            STAGE 05
           </span>
           <span
             className={`${press.className} text-[10px] leading-none text-black/45 dark:text-white/45`}
@@ -102,16 +125,19 @@ export default function Projects() {
         <div
           role="tablist"
           aria-label="Project categories"
-          className="flex gap-3 mb-10 overflow-x-auto max-w-full py-2 px-1"
+          className="flex gap-2 sm:gap-3 mb-8 sm:mb-10 overflow-x-auto max-w-full py-2 px-1 scroll-px-6 snap-x"
           style={{ scrollbarWidth: "none" }}
         >
           {TABS.map((tab) => (
             <button
               key={tab.key}
+              ref={(el) => {
+                tabRefs.current[tab.key] = el;
+              }}
               role="tab"
               aria-selected={activeTab === tab.key}
-              onClick={() => setActiveTab(tab.key)}
-              className={`${press.className} flex-shrink-0 mx-[2px] px-3.5 py-3 text-[10px] leading-none uppercase whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black ${
+              onClick={() => selectTab(tab.key)}
+              className={`${press.className} snap-center flex-shrink-0 mx-[2px] px-2.5 py-2.5 sm:px-3.5 sm:py-3 text-[8px] sm:text-[10px] leading-none uppercase whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black ${
                 activeTab === tab.key
                   ? "pix-frame pix-fill"
                   : "pix-frame pix-hover-line [--pix-c:transparent] text-black/55 dark:text-white/55 hover:text-black dark:hover:text-white hover:bg-violet-50 dark:hover:bg-violet-950/60"
@@ -121,12 +147,17 @@ export default function Projects() {
                 <PixelSprite
                   name="arrow"
                   size={2}
-                  className="inline-block mr-2 -mt-[2px] pix-blink"
+                  className="inline-block mr-1.5 sm:mr-2 -mt-[2px] pix-blink"
                 />
               )}
               {tab.label}
+              <span className="ml-1.5 sm:ml-2 opacity-60">
+                ({countFor(tab.key)})
+              </span>
             </button>
           ))}
+          {/* Spacer so the last tab never gets clipped at the right edge */}
+          <div className="flex-shrink-0 w-4" aria-hidden="true" />
         </div>
 
         {/* Grid */}
@@ -135,7 +166,7 @@ export default function Projects() {
             <p
               className={`${press.className} text-[10px] leading-none text-black/50 dark:text-white/50`}
             >
-              NO QUEST FOUND
+              NO PROJECTS FOUND
             </p>
             <p
               className={`${press.className} mt-5 text-[8px] leading-none text-violet-600 dark:text-violet-300 pix-blink`}
@@ -158,9 +189,6 @@ export default function Projects() {
                     >
                       {p.num}
                     </span>
-                    {activeTab === "others" && p.stars !== undefined && (
-                      <StarRating count={p.stars} />
-                    )}
                   </div>
 
                   <div className="flex items-center gap-2.5 flex-shrink-0">
@@ -169,7 +197,7 @@ export default function Projects() {
                         In Progress
                       </span>
                     )}
-                    {p.featured && !p.inProgress && activeTab !== "others" && (
+                    {p.featured && !p.inProgress && (
                       <span className="pix-frame [--pix-b:1px] inline-flex items-center gap-1.5 text-[11px] font-medium text-white bg-violet-600 px-2 py-0.5">
                         <PixelSprite
                           name="star"

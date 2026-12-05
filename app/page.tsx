@@ -22,6 +22,8 @@ import Hobbies from "@/components/sections/Hobbies";
 import SectionWrapper from "@/ui/SectionWrapper";
 import RabbitHoles from "@/components/sections/RabbitHoles";
 import FootballPet from "@/components/shared/FootballPet";
+import Education from "@/components/sections/Education";
+import Achievements from "@/components/sections/Achievements";
 
 export default function Home() {
   const jsonLd = {
@@ -42,6 +44,14 @@ export default function Home() {
       "PostgreSQL",
       "Supabase",
     ],
+    alumniOf: [
+      {
+        "@type": "CollegeOrUniversity",
+        name: "Green University of Bangladesh",
+      },
+    ],
+    award: ["Vice Chancellor's Award", "Dean's Award"],
+
     sameAs: [
       "https://github.com/MehadiWritesCode",
       "https://linkedin.com/in/MehadiWritesCode",
@@ -62,6 +72,9 @@ export default function Home() {
       <SectionWrapper id="about">
         <About />
       </SectionWrapper>
+      <SectionWrapper id="education">
+        <Education />
+      </SectionWrapper>
 
       <SectionWrapper id="skills">
         <Skills />
@@ -69,6 +82,10 @@ export default function Home() {
 
       <SectionWrapper id="projects">
         <Projects />
+      </SectionWrapper>
+
+      <SectionWrapper id="achievements">
+        <Achievements />
       </SectionWrapper>
 
       <SectionWrapper id="hobbies">

@@ -26,6 +26,8 @@ import {
   Mail,
   Palette,
   Telescope,
+  GraduationCap,
+  Award,
 } from "lucide-react";
 import Image from "next/image";
 import {
@@ -42,8 +44,10 @@ import { pixel } from "../shared/pixel-fonts";
 const links = [
   { label: "Home", href: "#home", icon: Home },
   { label: "About", href: "#about", icon: User },
+  { label: "Education", href: "#education", icon: GraduationCap },
   { label: "Skills", href: "#skills", icon: Cpu },
   { label: "Projects", href: "#projects", icon: Briefcase },
+  { label: "Achievements", href: "#achievements", icon: Award },
   { label: "Hobbies", href: "#hobbies", icon: Palette },
   { label: "My Rabbit Holes", href: "#rabbit-holes", icon: Telescope },
   { label: "Contact", href: "#contact", icon: Mail },

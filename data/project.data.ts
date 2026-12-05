@@ -10,7 +10,11 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-export type Tab = "favs" | "saas" | "ai" | "others";
+/** A real project category (a project can belong to more than one). */
+export type Cat = "web" | "ai" | "security" | "graphics";
+
+/** Filter tabs shown above the grid: every category plus "all". */
+export type Tab = "all" | Cat;
 
 export type Project = {
   num: string;
@@ -23,17 +27,24 @@ export type Project = {
   live: string;
   featured: boolean;
   inProgress: boolean;
-  cats: Tab[];
+  cats: Cat[];
   stars?: number;
   /** If set, the card links to /projects/[slug] (needs an entry in project.details.ts) */
   slug?: string;
+  /**
+   * Display order. Lower number shows first (1 = very top, then 2, 3...).
+   * Projects without a priority go to the very bottom.
+   * Works inside every tab, so it also controls the order within each category.
+   */
+  priority?: number;
 };
 
 export const TABS: { key: Tab; label: string }[] = [
-  { key: "favs", label: "⭐ Top Picks" },
-  { key: "saas", label: "Solid Builds" },
+  { key: "all", label: "All" },
+  { key: "web", label: "Web" },
   { key: "ai", label: "AI & ML" },
-  { key: "others", label: "The Rest" },
+  { key: "security", label: "Security & Systems" },
+  { key: "graphics", label: "Graphics & Algorithms" },
 ];
 
 export const ACCENT_COLORS = [
@@ -73,7 +84,8 @@ export const projects: Project[] = [
     featured: true,
     slug: "cgcp",
     inProgress: false,
-    cats: ["favs"],
+    cats: ["web", "ai"],
+    priority: 1,
   },
 
   {
@@ -96,7 +108,8 @@ export const projects: Project[] = [
     featured: true,
     slug: "netspy",
     inProgress: false,
-    cats: ["favs"],
+    cats: ["security"],
+    priority: 1,
   },
   {
     num: "03",
@@ -109,7 +122,8 @@ export const projects: Project[] = [
     live: "",
     featured: true,
     inProgress: false,
-    cats: ["saas"],
+    cats: ["graphics"],
+    priority: 2,
   },
   {
     num: "04",
@@ -138,7 +152,7 @@ export const projects: Project[] = [
     live: "https://xonexa-client.vercel.app",
     featured: true,
     inProgress: false,
-    cats: ["saas"],
+    cats: ["web"],
   },
   {
     num: "05",
@@ -151,7 +165,7 @@ export const projects: Project[] = [
     live: "https://space-viz.netlify.app",
     featured: true,
     inProgress: false,
-    cats: ["favs"],
+    cats: ["graphics"],
   },
   {
     num: "06",
@@ -179,7 +193,8 @@ export const projects: Project[] = [
     featured: true,
     slug: "shiftc",
     inProgress: false,
-    cats: ["favs"],
+    cats: ["security"],
+    priority: 1,
   },
 
   {
@@ -191,7 +206,7 @@ export const projects: Project[] = [
     live: "https://world-explore6838.netlify.app",
     featured: false,
     inProgress: false,
-    cats: ["others"],
+    cats: ["web"],
     stars: 3,
   },
   {
@@ -204,7 +219,7 @@ export const projects: Project[] = [
     live: "",
     featured: false,
     inProgress: false,
-    cats: ["others"],
+    cats: ["web"],
     stars: 4,
   },
   {
@@ -217,7 +232,7 @@ export const projects: Project[] = [
     live: "https://nibir-hasan.netlify.app",
     featured: false,
     inProgress: false,
-    cats: ["others"],
+    cats: ["web"],
     stars: 3,
   },
   {
@@ -230,7 +245,7 @@ export const projects: Project[] = [
     live: "",
     featured: false,
     inProgress: false,
-    cats: ["others"],
+    cats: ["graphics"],
     stars: 4,
   },
   {
@@ -254,7 +269,7 @@ export const projects: Project[] = [
     live: "https://smart-password-manager.netlify.app/auth/login",
     featured: false,
     inProgress: false,
-    cats: ["others"],
+    cats: ["security"],
   },
   {
     num: "12",
@@ -281,7 +296,8 @@ export const projects: Project[] = [
     featured: true,
     slug: "feedguard",
     inProgress: false,
-    cats: ["favs", "ai"],
+    cats: ["ai"],
+    priority: 1,
   },
 
   {
@@ -306,7 +322,8 @@ export const projects: Project[] = [
     featured: true,
     slug: "nixbird",
     inProgress: false,
-    cats: ["favs"],
+    cats: ["web"],
+    priority: 1,
   },
 
   {
@@ -334,7 +351,8 @@ export const projects: Project[] = [
     featured: true,
     slug: "repo-explainer",
     inProgress: false,
-    cats: ["saas"],
+    cats: ["ai"],
+    priority: 2,
   },
   {
     num: "15",
@@ -358,7 +376,8 @@ export const projects: Project[] = [
     live: "https://filmlyz.netlify.app",
     featured: true,
     inProgress: false,
-    cats: ["saas"],
+    cats: ["web"],
+    priority: 3,
   },
   {
     num: "16",
@@ -383,7 +402,8 @@ export const projects: Project[] = [
     featured: true,
     slug: "keyra",
     inProgress: false,
-    cats: ["saas"],
+    cats: ["security"],
+    priority: 1,
   },
 
   {
@@ -408,7 +428,8 @@ export const projects: Project[] = [
     live: "https://smart-doto.vercel.app",
     featured: true,
     inProgress: false,
-    cats: ["saas"],
+    cats: ["web", "ai"],
+    priority: 2,
   },
 
   {
@@ -433,7 +454,8 @@ export const projects: Project[] = [
     live: "https://snapzen.vercel.app",
     featured: false,
     inProgress: false,
-    cats: ["saas"],
+    cats: ["ai"],
+    priority: 2,
   },
 
   {
@@ -459,6 +481,7 @@ export const projects: Project[] = [
     featured: true,
     inProgress: false,
     cats: ["ai"],
+    priority: 2,
   },
   {
     num: "20",
@@ -487,7 +510,8 @@ export const projects: Project[] = [
     featured: true,
     slug: "uptime-monitor",
     inProgress: false,
-    cats: ["saas"],
+    cats: ["web", "security"],
+    priority: 2,
   },
   {
     num: "21",
@@ -516,7 +540,7 @@ export const projects: Project[] = [
     featured: true,
     slug: "fair-fare",
     inProgress: false,
-    cats: ["favs", "saas"],
+    cats: ["web"],
   },
   {
     num: "22",
@@ -548,6 +572,7 @@ export const projects: Project[] = [
     featured: true,
     slug: "kacher-dokan",
     inProgress: false,
-    cats: ["favs", "ai"],
+    cats: ["web", "ai"],
+    priority: 1,
   },
 ];
