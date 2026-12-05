@@ -13,8 +13,10 @@
  */
 
 // components/Sidebar.tsx
-// Theme-aware: white in light mode, deep night in dark mode, with the same grid
-// texture, pixel frames and violet/fuchsia accents the right-hand sections use.
+// Always night: the rail is a window onto the "orbital descent" scene
+// (SidebarScene). It does NOT depend on the `dark:` variant, so it stays dark
+// in light mode too (an element's own `dark` class never matched its own
+// `dark:` utilities, which is what made the old rail turn white).
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -42,7 +44,7 @@ import {
 import ThemeToggle from "./ThemeToggle";
 import PixelSprite from "../shared/PixelSprite";
 import { pixel, press } from "../shared/pixel-fonts";
-import { CyberGridRail } from "../shared/CyberGrid";
+import { SidebarScene } from "../shared/SidebarScene";
 
 const links = [
   { label: "Home", href: "#home", icon: Home },
@@ -131,14 +133,13 @@ const socialVariants: Variants = {
   }),
 };
 
-// ─── Shared pixel classes (theme-aware) ───────────────────────────────
+// ─── Shared pixel classes (always night) ──────────────────────────────
 const pixelSocialBtn =
-  "pix-frame pix-soft pix-bv pix-hot pix-amber pix-press flex items-center justify-center bg-white dark:bg-black text-black dark:text-white";
+  "pix-frame pix-soft pix-bv pix-hot pix-amber pix-press flex items-center justify-center bg-black text-white";
 
-// Neon grid world shared with Hero + About (no buildings)
-function SidebarBackdrop() {
-  return <CyberGridRail />;
-}
+// Glass panels (logo / bottom) so the scene reads through them
+const PANEL =
+  "bg-[#05010f]/45 backdrop-blur-md border-fuchsia-500/25 shadow-[0_0_30px_rgba(217,70,239,0.08)]";
 
 function Brand({
   onClick,
@@ -168,13 +169,13 @@ function Brand({
         <p
           className={`${pixel.className} ${
             compact ? "text-[15px]" : "text-[14px] leading-none"
-          } font-bold text-black dark:text-white truncate dark:[text-shadow:0_0_10px_rgba(217,70,239,0.6)]`}
+          } font-bold text-white truncate [text-shadow:0_0_10px_rgba(217,70,239,0.6)]`}
         >
           Mehadi Hasan
         </p>
         {!compact && (
           <p
-            className={`${pixel.className} text-[11px] text-violet-600 dark:text-fuchsia-300 mt-1 tracking-widest uppercase`}
+            className={`${pixel.className} text-[11px] text-fuchsia-300 mt-1 tracking-widest uppercase`}
           >
             Portfolio
           </p>
@@ -232,30 +233,20 @@ export default function Sidebar() {
   return (
     <>
       {/* ─── DESKTOP SIDEBAR ──────────────────────────────────────────── */}
-      {/* `dark` keeps the rail neon in light mode too, like the Hero and About */}
-      <aside className="dark hidden lg:flex fixed left-0 top-0 h-[100dvh] w-[240px] flex-col z-50 overflow-hidden bg-white dark:bg-[#05010f] text-black dark:text-white">
-        <SidebarBackdrop />
+      <aside className="dark hidden lg:flex fixed left-0 top-0 h-[100dvh] w-[240px] flex-col z-50 overflow-hidden bg-[#05010f] text-white">
+        {/* orbital descent scene; its right edge also draws the scroll trail */}
+        <SidebarScene progress={progress} />
 
-        {/* right edge: dim rail + a neon fill that shows scroll progress */}
+        {/* right edge hairline (the neon trail + capsule come from the scene) */}
         <div
           aria-hidden
-          className="absolute right-0 top-0 bottom-0 w-px bg-black/10 dark:bg-violet-500/25 pointer-events-none"
-        />
-        <div
-          aria-hidden
-          className="absolute right-0 top-0 w-[2px] pointer-events-none"
-          style={{
-            height: `${progress * 100}%`,
-            background:
-              "linear-gradient(to bottom, #d946ef, #8b5cf6 60%, #22d3ee)",
-            boxShadow:
-              "0 0 10px 1px rgba(217,70,239,0.75), 0 0 26px 4px rgba(139,92,246,0.4)",
-            transition: "height 120ms linear",
-          }}
+          className="absolute right-0 top-0 bottom-0 w-px bg-violet-500/25 pointer-events-none z-10"
         />
 
         {/* Logo */}
-        <div className="relative z-10 shrink-0 px-5 pt-7 pb-5 border-b border-black/10 dark:border-fuchsia-500/25 bg-white/70 dark:bg-black/30 backdrop-blur-sm flex items-center justify-between gap-2">
+        <div
+          className={`relative z-10 shrink-0 px-5 pt-7 pb-5 border-b ${PANEL} flex items-center justify-between gap-2`}
+        >
           <Brand />
           <ThemeToggle />
         </div>
@@ -268,17 +259,17 @@ export default function Sidebar() {
                 key={label}
                 href={href}
                 onClick={() => setActive(label)}
-                className={`${pixel.className} relative isolate flex items-center gap-3 px-3.5 py-2 text-[13px] font-semibold uppercase tracking-wide border border-transparent transition-colors duration-75 ${
+                className={`${pixel.className} relative isolate flex items-center gap-3 px-3.5 py-2 text-[13px] font-semibold uppercase tracking-wide border border-transparent transition-colors duration-75 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)] ${
                   active === label
                     ? "text-white"
-                    : "text-black/60 dark:text-white/65 hover:text-black dark:hover:text-white hover:bg-violet-500/10 hover:border-violet-500/40 dark:hover:border-fuchsia-400/40"
+                    : "text-white/70 hover:text-white hover:bg-violet-500/15 hover:border-fuchsia-400/40"
                 }`}
               >
                 {active === label && (
                   <>
                     <motion.span
                       layoutId="desktop-active-glow"
-                      className="absolute -inset-1 bg-fuchsia-500/30 dark:bg-fuchsia-500/40 blur-md"
+                      className="absolute -inset-1 bg-fuchsia-500/40 blur-md"
                       style={{ zIndex: -2 }}
                       transition={springTransition}
                     />
@@ -305,7 +296,7 @@ export default function Sidebar() {
                 ) : (
                   // stage number, same numbering as the section labels
                   <span
-                    className={`${press.className} relative z-10 ml-auto flex-shrink-0 text-[8px] leading-none text-black/30 dark:text-white/25`}
+                    className={`${press.className} relative z-10 ml-auto flex-shrink-0 text-[8px] leading-none text-white/35`}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -316,11 +307,13 @@ export default function Sidebar() {
         </nav>
 
         {/* Bottom */}
-        <div className="relative z-10 shrink-0 px-5 py-4 border-t border-black/10 dark:border-fuchsia-500/25 bg-white/70 dark:bg-black/30 backdrop-blur-sm space-y-3.5">
+        <div
+          className={`relative z-10 shrink-0 px-5 py-4 border-t ${PANEL} space-y-3.5`}
+        >
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 bg-emerald-500 dark:bg-emerald-400 animate-pulse shadow-[0_0_8px_2px_rgba(52,211,153,0.6)]" />
+            <span className="w-2 h-2 bg-emerald-400 animate-pulse shadow-[0_0_8px_2px_rgba(52,211,153,0.6)]" />
             <span
-              className={`${pixel.className} text-[12px] text-black/60 dark:text-white/75 tracking-widest uppercase font-semibold`}
+              className={`${pixel.className} text-[12px] text-white/75 tracking-widest uppercase font-semibold`}
             >
               Available
             </span>
@@ -350,7 +343,7 @@ export default function Sidebar() {
       </aside>
 
       {/* ─── MOBILE TOP BAR ───────────────────────────────────────────── */}
-      <div className="dark lg:hidden fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-[#05010f]/90 backdrop-blur-md text-black dark:text-white">
+      <div className="dark lg:hidden fixed top-0 left-0 right-0 z-50 bg-[#05010f]/90 backdrop-blur-md text-white">
         <div className="flex items-center justify-between px-5 py-3">
           <Brand compact />
           <div className="flex items-center gap-3 flex-shrink-0 ml-3">
@@ -382,7 +375,7 @@ export default function Sidebar() {
         {/* neon bottom line = scroll progress */}
         <div
           aria-hidden
-          className="absolute bottom-0 inset-x-0 h-px bg-black/10 dark:bg-violet-500/25 pointer-events-none"
+          className="absolute bottom-0 inset-x-0 h-px bg-violet-500/25 pointer-events-none"
         />
         <div
           aria-hidden
@@ -401,16 +394,18 @@ export default function Sidebar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="dark lg:hidden fixed inset-0 z-[60] flex flex-col overflow-hidden bg-white dark:bg-[#05010f] text-black dark:text-white"
+            className="dark lg:hidden fixed inset-0 z-[60] flex flex-col overflow-hidden bg-[#05010f] text-white"
             variants={mobileMenuVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
           >
-            <SidebarBackdrop />
+            <SidebarScene progress={progress} wide />
 
             {/* Header */}
-            <div className="relative z-10 shrink-0 flex items-center justify-between px-5 py-3 border-b border-black/10 dark:border-fuchsia-500/25 bg-white/70 dark:bg-black/30 backdrop-blur-sm">
+            <div
+              className={`relative z-10 shrink-0 flex items-center justify-between px-5 py-3 border-b ${PANEL}`}
+            >
               <Brand compact onClick={() => setOpen(false)} />
               <div className="flex items-center gap-3">
                 <ThemeToggle />
@@ -442,17 +437,15 @@ export default function Sidebar() {
                         setActive(label);
                         setOpen(false);
                       }}
-                      className={`${pixel.className} relative isolate flex items-center gap-4 px-5 py-3 text-lg font-semibold uppercase tracking-wide pix-frame pix-soft pix-bv pix-press bg-white dark:bg-black/50 ${
-                        active === label
-                          ? "text-white"
-                          : "text-black/75 dark:text-white/80"
+                      className={`${pixel.className} relative isolate flex items-center gap-4 px-5 py-3 text-lg font-semibold uppercase tracking-wide pix-frame pix-soft pix-bv pix-press bg-black/55 backdrop-blur-sm ${
+                        active === label ? "text-white" : "text-white/80"
                       }`}
                     >
                       {active === label && (
                         <>
                           <motion.span
                             layoutId="mobile-active-glow"
-                            className="absolute -inset-1 bg-fuchsia-500/30 dark:bg-fuchsia-500/40 blur-md"
+                            className="absolute -inset-1 bg-fuchsia-500/40 blur-md"
                             style={{ zIndex: -2 }}
                             transition={springTransition}
                           />
@@ -471,7 +464,7 @@ export default function Sidebar() {
                       />
                       <span className="relative z-10">{label}</span>
                       <span
-                        className={`${press.className} relative z-10 ml-auto text-[9px] leading-none text-black/30 dark:text-white/30`}
+                        className={`${press.className} relative z-10 ml-auto text-[9px] leading-none text-white/35`}
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
@@ -482,9 +475,11 @@ export default function Sidebar() {
             </nav>
 
             {/* Socials */}
-            <div className="relative z-10 shrink-0 px-5 py-5 border-t border-black/10 dark:border-fuchsia-500/25 bg-white/70 dark:bg-black/30 backdrop-blur-sm">
+            <div
+              className={`relative z-10 shrink-0 px-5 py-5 border-t ${PANEL}`}
+            >
               <p
-                className={`${pixel.className} text-[12px] text-violet-600 dark:text-fuchsia-300 uppercase tracking-widest mb-3`}
+                className={`${pixel.className} text-[12px] text-fuchsia-300 uppercase tracking-widest mb-3`}
               >
                 Find me on
               </p>

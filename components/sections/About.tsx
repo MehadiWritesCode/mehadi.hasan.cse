@@ -22,7 +22,8 @@ import {
 } from "lucide-react";
 import { pixel, press } from "../shared/pixel-fonts";
 import PixelSprite from "../shared/PixelSprite";
-import { AboutScene, ACCENT, type AboutTheme } from "../shared/AboutScenes";
+import { ACCENT, type AboutTheme } from "../shared/AboutScenes";
+import { DesertHighwayScene } from "../shared/DesertHighwayScene";
 
 const hobbies = [
   { icon: Code2, label: "Open Source" },
@@ -35,22 +36,27 @@ const hobbies = [
 
 const HP = [1, 1, 1, 1, 0];
 
-// Pick the backdrop: "castle" | "medical" | "blackhole"
+// `theme` now only picks the accent colour (the backdrop is the highway scene).
+// To go back to the old backdrops, swap <DesertHighwayScene /> for
+// <AboutScene theme={theme} /> (import it from "../shared/AboutScenes").
 export default function About({ theme = "blackhole" }: { theme?: AboutTheme }) {
   const a = ACCENT[theme];
   return (
     // `dark` forces every dark: style, so it matches the Hero even in light mode.
     <section
       id="about"
-      className="dark lg:ml-[240px] pt-20 pb-20 relative overflow-hidden bg-[#02000a]"
+      className="dark lg:ml-[240px] pt-20 pb-0 relative overflow-clip min-h-[100dvh] bg-[#02000a]"
     >
-      <AboutScene theme={theme} />
+      {/* The scene's stage is sticky and one viewport tall, so this section
+          needs `overflow-clip` (not `hidden`, which would break sticky) and
+          `min-h-[100dvh]` (so the stage never overflows a short section). */}
+      <DesertHighwayScene />
 
       <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none z-10" />
 
       <span
         aria-hidden
-        className={`${pixel.className} absolute right-8 bottom-6 font-bold text-[200px] leading-none text-white/[0.05] select-none pointer-events-none hidden lg:block z-10`}
+        className={`${pixel.className} absolute right-8 top-10 font-bold text-[200px] leading-none text-white/[0.05] select-none pointer-events-none hidden lg:block z-10`}
       >
         02
       </span>
@@ -213,6 +219,11 @@ export default function About({ theme = "blackhole" }: { theme?: AboutTheme }) {
           </div>
         </div>
       </div>
+
+      {/* Road window: when you reach the end of About, the content has scrolled
+          clear of the bottom of the screen, so the highway and the sheriff truck
+          are fully visible. Roughly 40% of the viewport height is needed. */}
+      <div aria-hidden className="relative z-10 h-[42dvh] min-h-[320px]" />
     </section>
   );
 }

@@ -23,7 +23,7 @@ import {
 import { pixel, press } from "../shared/pixel-fonts";
 import PixelSprite from "../shared/PixelSprite";
 import { projects } from "@/data/project.data";
-import { MedievalScene } from "../shared/MedievalScene";
+import { AboutScene } from "../shared/AboutScenes";
 
 const sections = [
   "Frontend",
@@ -326,7 +326,7 @@ function SkillBar({ skill }: { skill: Skill }) {
   return (
     <motion.div ref={ref} variants={itemVariants} className="group">
       <div className="flex justify-between items-baseline mb-2">
-        <span className="text-[14px] font-medium text-black/70 dark:text-white/70 group-hover:text-black dark:group-hover:text-white transition-colors duration-100">
+        <span className="text-[14px] font-medium text-white/80 group-hover:text-white transition-colors duration-100 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">
           {name}
         </span>
         <span
@@ -337,15 +337,12 @@ function SkillBar({ skill }: { skill: Skill }) {
       </div>
 
       <div
-        className="pix-frame pix-soft bg-white dark:bg-black p-[3px] flex gap-[3px]"
+        className="pix-frame pix-soft bg-black p-[3px] flex gap-[3px]"
         role="img"
         aria-label={`${name}: ${cfg.label}`}
       >
         {Array.from({ length: SEGMENTS }).map((_, i) => (
-          <span
-            key={i}
-            className="relative h-3 flex-1 bg-black/[0.08] dark:bg-white/[0.1]"
-          >
+          <span key={i} className="relative h-3 flex-1 bg-white/[0.1]">
             {i < cfg.filled && (
               <motion.span
                 className={`absolute inset-0 ${cfg.bar}`}
@@ -360,7 +357,7 @@ function SkillBar({ skill }: { skill: Skill }) {
 
       {used.length > 0 && (
         <p
-          className="mt-2 text-[12px] leading-snug text-black/65 dark:text-white/65"
+          className="mt-2 text-[12px] leading-snug text-white/70 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]"
           title={used.join(", ")}
         >
           Used in {used.slice(0, 3).join(", ")}
@@ -393,24 +390,30 @@ export default function Skills() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black">
-        <MedievalScene />
+      {/* The `dark` class forces every `dark:` style in this section to apply,
+          so the night-castle scene stays readable even when the site is in
+          light mode (same trick the Hero uses). */}
+      <section
+        id="skills"
+        className="dark lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-[#02000a]"
+      >
+        <AboutScene theme="blackhole" veil={0.55} />
         {/* Chapter break */}
         <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
 
         {/* Subtle grid background */}
         <div
-          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+          className="absolute inset-0 opacity-[0.05] pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
+              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
             backgroundSize: "48px 48px",
           }}
         />
 
         {/* Large ghosted number */}
         <span
-          className={`${pixel.className} absolute right-8 top-10 font-bold text-[200px] leading-none text-black/[0.025] dark:text-white/[0.04] select-none pointer-events-none hidden lg:block`}
+          className={`${pixel.className} absolute right-8 top-10 font-bold text-[200px] leading-none text-white/[0.04] select-none pointer-events-none hidden lg:block`}
         >
           03
         </span>
@@ -424,7 +427,7 @@ export default function Skills() {
               STAGE 03
             </span>
             <span
-              className={`${press.className} text-[10px] leading-none text-black/45 dark:text-white/45`}
+              className={`${press.className} text-[10px] leading-none text-white/60`}
             >
               SKILLS
             </span>
@@ -434,11 +437,11 @@ export default function Skills() {
           {/* Heading */}
           <div className="mb-10">
             <h2
-              className={`${pixel.className} font-bold text-[clamp(1.8rem,3.4vw,2.7rem)] text-black dark:text-white leading-[1.15]`}
+              className={`${pixel.className} font-bold text-[clamp(1.8rem,3.4vw,2.7rem)] text-white leading-[1.15] [text-shadow:3px_3px_0_#b45309,0_0_24px_rgba(217,70,239,0.45)]`}
             >
               My tech stack
             </h2>
-            <p className="text-black/50 dark:text-white/50 mt-3 text-base">
+            <p className="text-white/75 mt-3 text-base [text-shadow:0_1px_10px_rgba(0,0,0,0.9)]">
               Tools I reach for when building products. Amber marks the ones I
               know best; violet ones I&apos;m still growing into.
             </p>
@@ -446,7 +449,7 @@ export default function Skills() {
 
           {/* Sticky tab bar (sits below the fixed mobile top bar) */}
           <div
-            className="sticky top-[61px] lg:top-0 z-20 bg-white/90 dark:bg-black/90 backdrop-blur-sm border-b border-black/10 dark:border-white/10 mb-10 -mx-5 sm:-mx-8 lg:-mx-16 px-5 sm:px-8 lg:px-16"
+            className="sticky top-[61px] lg:top-0 z-20 bg-[#05010f]/55 backdrop-blur-md border-b border-violet-500/30 mb-10 -mx-5 sm:-mx-8 lg:-mx-16 px-5 sm:px-8 lg:px-16"
             style={{ transform: "translateZ(0)" }}
           >
             <nav
@@ -462,10 +465,10 @@ export default function Skills() {
                   aria-selected={active === sec}
                   data-tab={sec}
                   onClick={() => handleNav(sec)}
-                  className={`${press.className} flex-shrink-0 mx-[2px] px-3.5 py-3 text-[10px] leading-none uppercase outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black ${
+                  className={`${press.className} flex-shrink-0 mx-[2px] px-3.5 py-3 text-[10px] leading-none uppercase outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
                     active === sec
                       ? "pix-frame pix-fill"
-                      : "pix-frame pix-hover-line [--pix-c:transparent] text-black/55 dark:text-white/55 hover:text-black dark:hover:text-white hover:bg-violet-50 dark:hover:bg-violet-950/60"
+                      : "pix-frame pix-hover-line [--pix-c:transparent] text-white/65 hover:text-white hover:bg-violet-950/60"
                   }`}
                 >
                   {active === sec && (
@@ -512,15 +515,15 @@ export default function Skills() {
                       variants={cardVariants}
                       whileHover={{ x: -2, y: -2 }}
                       whileTap={{ scale: 0.97 }}
-                      className="pix-frame pix-soft pix-bv pix-hot bg-white dark:bg-black p-3 sm:p-4 flex flex-col items-center gap-2.5 cursor-default"
+                      className="pix-frame pix-soft pix-bv pix-hot bg-black/80 p-3 sm:p-4 flex flex-col items-center gap-2.5 cursor-default"
                     >
                       <LangIcon lang={lang.name} />
                       <span
-                        className={`${pixel.className} text-[13px] font-semibold text-black dark:text-white text-center leading-tight`}
+                        className={`${pixel.className} text-[13px] font-semibold text-white text-center leading-tight`}
                       >
                         {lang.name}
                       </span>
-                      <span className="text-[11px] text-black/45 dark:text-white/45 tracking-wide">
+                      <span className="text-[11px] text-white/55 tracking-wide">
                         {lang.tag}
                       </span>
                     </motion.div>
@@ -531,12 +534,12 @@ export default function Skills() {
           </div>
 
           {/* Marquee badge strip */}
-          <div className="overflow-hidden border-y border-black/10 dark:border-white/10 py-4">
+          <div className="overflow-hidden border-y border-violet-500/25 py-4 bg-black/40 backdrop-blur-sm">
             <div className="flex animate-marquee gap-3 w-max">
               {[...badges, ...badges].map((b, i) => (
                 <span
                   key={i}
-                  className={`${pixel.className} flex-shrink-0 mx-[2px] text-[12px] uppercase tracking-wide px-3.5 py-1.5 pix-frame pix-soft pix-hover-line bg-white dark:bg-black text-black/70 dark:text-white/70 hover:bg-violet-600 hover:text-white cursor-default`}
+                  className={`${pixel.className} flex-shrink-0 mx-[2px] text-[12px] uppercase tracking-wide px-3.5 py-1.5 pix-frame pix-soft pix-hover-line bg-black text-white/75 hover:bg-violet-600 hover:text-white cursor-default`}
                 >
                   {b}
                 </span>

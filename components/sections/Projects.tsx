@@ -21,10 +21,18 @@ import { GithubIcon } from "../../utils/project.utils";
 import { pixel, press, clear } from "../shared/pixel-fonts";
 import PixelSprite from "../shared/PixelSprite";
 import RepoLink from "../project/RepoLink";
+import { CityScene } from "../shared/CityScene";
 
 // Small square icon button (GitHub / live link): amber fill on hover
 const iconBtn =
   "w-8 h-8 flex items-center justify-center pix-frame pix-soft pix-hover-line pix-amber pix-press bg-white dark:bg-black text-black/60 dark:text-white/60 outline-none focus-visible:ring-2 focus-visible:ring-violet-500";
+
+// Glass card: the city reads through, a light blur keeps the text calm.
+// Tint is dark purple (not pure black) so the neon glow stays colourful.
+const CARD =
+  "group relative pix-frame pix-soft pix-bv pix-hot pix-lift bg-[#0a0218]/65 backdrop-blur-[6px] backdrop-saturate-150 p-5 sm:p-7";
+// Text sits on a see-through surface, so give it a soft dark halo
+const SHADOW = "[text-shadow:0_1px_8px_rgba(0,0,0,0.85)]";
 
 export default function Projects() {
   const [activeTab, setActiveTab] = useState<Tab>("all");
@@ -63,27 +71,33 @@ export default function Projects() {
     });
 
   return (
-    // FIX: id for anchor links + min-h so the section never collapses on mobile
+    // The `dark` class forces every `dark:` style in this section to apply, so
+    // the night city stays readable even when the site is in light mode
+    // (same trick as the Hero and Skills).
+    // `overflow-clip` (not `hidden`) so the scene's sticky stage can pin itself
+    // to the viewport while the section scrolls.
     <section
       id="projects"
-      className="lg:ml-[240px] pt-20 pb-16 relative overflow-hidden bg-white dark:bg-black min-h-[320px]"
+      className="dark lg:ml-[240px] pt-20 pb-16 relative overflow-clip bg-[#02000a] min-h-[320px]"
     >
+      <CityScene />
+
       {/* Chapter break */}
       <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
 
       {/* Subtle grid background */}
       <div
-        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
+            "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
 
       {/* Large ghosted number */}
       <span
-        className={`${pixel.className} absolute right-8 top-10 font-bold text-[200px] leading-none text-black/[0.025] dark:text-white/[0.04] select-none pointer-events-none hidden lg:block`}
+        className={`${pixel.className} absolute right-8 top-10 font-bold text-[200px] leading-none text-white/[0.04] select-none pointer-events-none hidden lg:block`}
       >
         05
       </span>
@@ -97,7 +111,7 @@ export default function Projects() {
             STAGE 05
           </span>
           <span
-            className={`${press.className} text-[10px] leading-none text-black/45 dark:text-white/45`}
+            className={`${press.className} text-[10px] leading-none text-white/60`}
           >
             PROJECTS
           </span>
@@ -108,11 +122,11 @@ export default function Projects() {
         <div className="flex items-end justify-between gap-6 mb-10">
           <div>
             <h2
-              className={`${pixel.className} font-bold text-[clamp(1.8rem,3.4vw,2.7rem)] text-black dark:text-white leading-[1.15]`}
+              className={`${pixel.className} font-bold text-[clamp(1.8rem,3.4vw,2.7rem)] text-white leading-[1.15] [text-shadow:3px_3px_0_#b45309,0_0_24px_rgba(217,70,239,0.45)]`}
             >
               Small but mine.
             </h2>
-            <p className="text-black/50 dark:text-white/50 mt-3 text-[14px] leading-relaxed max-w-sm">
+            <p className="text-white/75 mt-3 text-[14px] leading-relaxed max-w-sm [text-shadow:0_1px_10px_rgba(0,0,0,0.9)]">
               Not a lot — but every line is something I actually cared about
               building.
             </p>
@@ -121,7 +135,7 @@ export default function Projects() {
             href="https://github.com/MehadiWritesCode"
             target="_blank"
             rel="noopener noreferrer"
-            className={`${pixel.className} hidden md:inline-flex items-center gap-2 px-3.5 py-2 mr-1 text-[13px] font-semibold uppercase tracking-wide pix-frame pix-bv pix-dr pix-amber pix-press bg-white dark:bg-black text-black dark:text-white flex-shrink-0`}
+            className={`${pixel.className} hidden md:inline-flex items-center gap-2 px-3.5 py-2 mr-1 text-[13px] font-semibold uppercase tracking-wide pix-frame pix-bv pix-dr pix-amber pix-press bg-black text-white flex-shrink-0`}
           >
             <GithubIcon size={14} />
             All on GitHub
@@ -132,7 +146,7 @@ export default function Projects() {
         <div
           role="tablist"
           aria-label="Project categories"
-          className="flex gap-2 sm:gap-3 mb-8 sm:mb-10 overflow-x-auto max-w-full py-2 px-1"
+          className="flex gap-2 sm:gap-3 mb-8 sm:mb-10 overflow-x-auto max-w-full py-2 px-3 bg-[#05010f]/55 backdrop-blur-md border-y border-violet-500/25"
           style={{ scrollbarWidth: "none" }}
         >
           {TABS.map((tab) => (
@@ -144,10 +158,10 @@ export default function Projects() {
               role="tab"
               aria-selected={activeTab === tab.key}
               onClick={() => selectTab(tab.key)}
-              className={`${press.className} flex-shrink-0 mx-[2px] px-2.5 py-2.5 sm:px-3.5 sm:py-3 text-[8px] sm:text-[10px] leading-none uppercase whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black ${
+              className={`${press.className} flex-shrink-0 mx-[2px] px-2.5 py-2.5 sm:px-3.5 sm:py-3 text-[8px] sm:text-[10px] leading-none uppercase whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
                 activeTab === tab.key
                   ? "pix-frame pix-fill"
-                  : "pix-frame pix-hover-line [--pix-c:transparent] text-black/55 dark:text-white/55 hover:text-black dark:hover:text-white hover:bg-violet-50 dark:hover:bg-violet-950/60"
+                  : "pix-frame pix-hover-line [--pix-c:transparent] text-white/65 hover:text-white hover:bg-violet-950/60"
               }`}
             >
               {activeTab === tab.key && (
@@ -169,14 +183,14 @@ export default function Projects() {
 
         {/* Grid */}
         {filtered.length === 0 ? (
-          <div className="pix-frame pix-soft py-14 text-center mx-[2px]">
+          <div className="pix-frame pix-soft py-14 text-center mx-[2px] bg-[#0a0218]/50 backdrop-blur-[4px]">
             <p
-              className={`${press.className} text-[10px] leading-none text-black/50 dark:text-white/50`}
+              className={`${press.className} text-[10px] leading-none text-white/60`}
             >
               NO PROJECTS FOUND
             </p>
             <p
-              className={`${press.className} mt-5 text-[8px] leading-none text-violet-600 dark:text-violet-300 pix-blink`}
+              className={`${press.className} mt-5 text-[8px] leading-none text-violet-300 pix-blink`}
             >
               TRY ANOTHER TAB
             </p>
@@ -184,15 +198,12 @@ export default function Projects() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {filtered.map((p) => (
-              <div
-                key={p.num}
-                className="group relative pix-frame pix-soft pix-bv pix-hot pix-lift bg-white dark:bg-black p-5 sm:p-7"
-              >
+              <div key={p.num} className={CARD}>
                 {/* Top row */}
                 <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className={`${press.className} text-[10px] leading-none text-violet-600 dark:text-violet-300`}
+                      className={`${press.className} text-[10px] leading-none text-violet-300`}
                     >
                       {p.num}
                     </span>
@@ -200,7 +211,7 @@ export default function Projects() {
 
                   <div className="flex items-center gap-2.5 flex-shrink-0">
                     {p.inProgress && (
-                      <span className="pix-frame pix-c-amber [--pix-b:1px] text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-400/10 px-2 py-0.5">
+                      <span className="pix-frame pix-c-amber [--pix-b:1px] text-[11px] font-medium text-amber-300 bg-amber-400/10 px-2 py-0.5">
                         In Progress
                       </span>
                     )}
@@ -238,18 +249,20 @@ export default function Projects() {
                 </div>
 
                 <h3
-                  className={`${clear.className} font-bold text-lg sm:text-xl tracking-tight text-black dark:text-white mb-2.5 leading-tight`}
+                  className={`${clear.className} font-bold text-lg sm:text-xl tracking-tight text-white mb-2.5 leading-tight [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]`}
                 >
                   {p.title}
                 </h3>
-                <p className="text-black/55 dark:text-white/55 text-[14px] leading-relaxed mb-5 sm:mb-6">
+                <p
+                  className={`text-white/80 text-[14px] leading-relaxed mb-5 sm:mb-6 ${SHADOW}`}
+                >
                   {p.description}
                 </p>
 
                 {p.slug && (
                   <Link
                     href={`/projects/${p.slug}`}
-                    className={`${press.className} inline-flex items-center gap-2 mb-5 sm:mb-6 text-[9px] leading-none uppercase text-violet-600 dark:text-violet-300 hover:underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-violet-500`}
+                    className={`${press.className} inline-flex items-center gap-2 mb-5 sm:mb-6 text-[9px] leading-none uppercase text-violet-300 hover:underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${SHADOW}`}
                   >
                     Case study <ArrowUpRight size={12} strokeWidth={2} />
                   </Link>
@@ -259,7 +272,7 @@ export default function Projects() {
                   {p.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="pix-frame pix-soft [--pix-b:1px] text-[11px] uppercase tracking-wider px-2.5 py-1 text-black/65 dark:text-white/65"
+                      className="pix-frame pix-soft [--pix-b:1px] text-[11px] uppercase tracking-wider px-2.5 py-1 text-white/80 bg-black/30"
                     >
                       {tag}
                     </span>

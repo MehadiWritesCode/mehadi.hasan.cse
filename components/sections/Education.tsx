@@ -15,7 +15,7 @@
 import { useEffect, useRef } from "react";
 import { BookOpen, Check, GraduationCap, School } from "lucide-react";
 import { pixel, press, clear } from "../shared/pixel-fonts";
-import { CyberRingScene } from "../shared/CyberRing";
+import { MedievalScene } from "../shared/MedievalScene";
 import { education } from "@/data/profile.data";
 
 const isCurrent = (status?: string) =>
@@ -46,12 +46,12 @@ function iconFor(degree: string) {
 
 const BAR_BLOCKS = 10;
 
-// Card surface: glass, so the city reads through at the edges while text stays
-// on a calm, dark-purple base. Current level gets a warmer fuchsia tint.
+// Card surface: glass, so the castle and moon read through at the edges while
+// text stays on a calm, dark-purple base. Current level gets a warmer tint.
 const CARD_BASE =
-  "relative pix-frame pix-bv pix-dr p-5 pt-8 sm:p-6 sm:pt-8 backdrop-blur-[3px] backdrop-saturate-150";
-const CARD_DONE = "bg-[#0a0218]/55";
-const CARD_NOW = "bg-fuchsia-950/50 shadow-[0_0_40px_rgba(255,61,154,0.28)]";
+  "relative pix-frame pix-bv pix-dr p-5 pt-8 sm:p-6 sm:pt-8 backdrop-blur-[4px] backdrop-saturate-150";
+const CARD_DONE = "bg-[#0a0218]/40";
+const CARD_NOW = "bg-fuchsia-950/35 shadow-[0_0_40px_rgba(255,61,154,0.28)]";
 
 export default function Education() {
   const levels = education.length;
@@ -91,12 +91,14 @@ export default function Education() {
   }, []);
 
   return (
+    // `dark` forces every dark: style, so the night castle looks right even in
+    // light mode (same trick as the Hero, About and Skills).
     <section
       id="education"
       aria-labelledby="education-title"
-      className="dark lg:ml-[240px] pt-20 pb-28 relative overflow-hidden bg-[#06010f]"
+      className="dark lg:ml-[240px] pt-20 pb-28 relative overflow-hidden bg-[#02000a]"
     >
-      <CyberRingScene />
+      <MedievalScene />
 
       <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none z-10" />
 
@@ -131,7 +133,7 @@ export default function Education() {
             levelling up
           </span>
         </h2>
-        <p className="text-white/70 mb-8 text-base max-w-md">
+        <p className="text-white/75 mb-8 text-base max-w-md [text-shadow:0_1px_10px_rgba(0,0,0,0.9)]">
           My academic background and what I&apos;m studying.
         </p>
 
