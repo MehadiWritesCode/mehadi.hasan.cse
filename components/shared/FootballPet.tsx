@@ -13,20 +13,23 @@
  */
 
 // components/FootballPet.tsx
-// A pixel football that dribbles along the bottom of the page. Every few seconds it
-// gets kicked into the goal on the right side, hits the net, drops, bounces and settles
-// ("GOAL!"), then a new ball appears and starts again.
+// A pixel football that dribbles along the bottom of the page.
 // - tap / click the ball: it pops up, drops and bounces
 // - drag + swipe (mouse or touch): the ball follows your finger and flies the way you swipe
-// - toggle button (bottom-right, left of the goal) hides it; choice is remembered
+// - toggle button (bottom-right) hides it; choice is remembered
+// - set SHOW_GOAL = true to bring the goal (and the "kick into the goal" routine) back
 // - set IGNORE_REDUCED_MOTION = false to respect the OS "reduce motion" setting
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { press } from "./pixel-fonts";
 
+// false = no goal on screen, the ball just dribbles around (less distracting)
+// true  = goal in the bottom-right corner, the ball gets kicked in every few seconds
+const SHOW_GOAL = false;
+
 // true  = ball always moves (ignores the OS "reduce motion" setting)
-// false = ball respects the OS setting (just sits inside the goal)
+// false = ball respects the OS setting (just sits still)
 const IGNORE_REDUCED_MOTION = true;
 
 // ── Football sprite (28x28). D navy patches/outline · C white panel · S light-blue shade · T blue shade
@@ -90,10 +93,11 @@ const COLORS: Record<string, string> = {
   M: "#0284c7",
 };
 
-const MOBILE_MAX = 640; // px — below this width the ball + goal shrink
+const MOBILE_MAX = 640; // px — below this width the ball (+ goal) shrink
 
 // Sizes in screen px. Mobile is more compact; the ball (BW) must stay a bit
 // smaller than the gap under the crossbar (GH - BAR_H) so it can roll in.
+// With SHOW_GOAL = false every goal dimension is 0.
 function getDims(mobile: boolean) {
   const BP = mobile ? 1.5 : 2; // screen px per ball pixel
   const GP = mobile ? 2.25 : 3; // screen px per goal pixel
@@ -101,10 +105,10 @@ function getDims(mobile: boolean) {
     BP,
     GP,
     BW: BALL[0].length * BP, // ball size (desktop 56px / mobile 42px)
-    GW: GC * GP, // goal width (78px / 58px)
-    GH: GR * GP, // goal height (72px / 54px)
-    POST_W: 3 * GP, // thickness of the back post
-    BAR_H: 3 * GP, // crossbar thickness
+    GW: SHOW_GOAL ? GC * GP : 0, // goal width (78px / 58px)
+    GH: SHOW_GOAL ? GR * GP : 0, // goal height (72px / 54px)
+    POST_W: SHOW_GOAL ? 3 * GP : 0, // thickness of the back post
+    BAR_H: SHOW_GOAL ? 3 * GP : 0, // crossbar thickness
   };
 }
 
@@ -345,9 +349,12 @@ export default function FootballPet() {
     if (!el || !spin) return;
 
     const goalLeft = () => window.innerWidth - GW;
-    const backStop = () => window.innerWidth - POST_W - BW; // ball's x when touching the back net
+    const backStop = () => window.innerWidth - POST_W - BW; // ball's x when touching the back net / screen edge
     const minX = () => (window.innerWidth >= 1024 ? SIDEBAR_W + 16 : 8);
-    const roamMax = () => Math.max(minX() + 40, goalLeft() - BW - 240);
+    const roamMax = () =>
+      SHOW_GOAL
+        ? Math.max(minX() + 40, goalLeft() - BW - 240)
+        : Math.max(minX() + 40, window.innerWidth - BW - 16);
 
     let x = rand(minX(), roamMax());
     let y = 0; // height above the ground
@@ -457,7 +464,7 @@ export default function FootballPet() {
           x += dir * SPEED * dt;
           y = Math.abs(Math.sin(t / 140)) * 4; // little dribble bounce
           rot += ((dir * SPEED * dt) / (BW / 2)) * (180 / Math.PI);
-          if (t >= until && x <= roamMax()) {
+          if (SHOW_GOAL && t >= until && x <= roamMax()) {
             y = 0;
             kick();
           }
@@ -494,7 +501,7 @@ export default function FootballPet() {
             say("GOAL! ⚽", 1800);
           }
         } else if (phase === "free") {
-          // tossed / swiped ball: gravity, walls, crossbar, bounces
+          // tossed / swiped ball: gravity, walls, (crossbar), bounces
           const prevY = y;
           const iw = window.innerWidth;
           const ih = window.innerHeight;
@@ -513,9 +520,9 @@ export default function FootballPet() {
             vx = Math.abs(vx) * 0.6;
           }
 
-          // crossbar (top of the goal)
+          // crossbar (top of the goal) — only when the goal is shown
           let onBar = false;
-          if (x + BW > gl && y < barTop && y + BW > barBot) {
+          if (SHOW_GOAL && x + BW > gl && y < barTop && y + BW > barBot) {
             if (prevY >= barTop - 1) {
               y = barTop; // lands on top
               if (vy < 0) vy = -vy * 0.45;
@@ -531,7 +538,7 @@ export default function FootballPet() {
           }
 
           // right limit: back net inside the goal, screen edge above it
-          if (y < barTop - 0.5 && x > backStop()) {
+          if (SHOW_GOAL && y < barTop - 0.5 && x > backStop()) {
             x = backStop();
             vx = -Math.abs(vx) * 0.35;
           } else if (x > iw - BW) {
@@ -568,7 +575,7 @@ export default function FootballPet() {
 
           // came to rest
           if (y === 0 && vy === 0 && Math.abs(vx) < 8) {
-            if (x >= gl) {
+            if (SHOW_GOAL && x >= gl) {
               phase = "wait";
               until = t + 1900;
               say("GOAL! ⚽", 1800);
@@ -622,13 +629,15 @@ export default function FootballPet() {
       {enabled && (
         <>
           {/* goal */}
-          <div
-            className="fixed bottom-0 right-0 z-30 pointer-events-none"
-            style={{ width: GW, height: GH }}
-            aria-hidden="true"
-          >
-            <Pixels rows={GOAL} px={GP} />
-          </div>
+          {SHOW_GOAL && (
+            <div
+              className="fixed bottom-0 right-0 z-30 pointer-events-none"
+              style={{ width: GW, height: GH }}
+              aria-hidden="true"
+            >
+              <Pixels rows={GOAL} px={GP} />
+            </div>
+          )}
 
           {/* ball */}
           <div

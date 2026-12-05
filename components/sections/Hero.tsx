@@ -12,7 +12,11 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-import { useEffect, useRef } from "react";
+import {
+  useEffect,
+  useRef,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,14 +36,31 @@ const stats = [
   { n: "8", label: "Simulations" },
 ];
 
-// retro "stepped" bob for the floating chips
-const bob = (delay: string) => ({
-  animationDelay: delay,
-  animationTimingFunction: "steps(4, end)",
-});
+const stack = ["Next.js", "TypeScript", "Supabase"];
 
 export default function Hero() {
   const roleRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  // Collectible-card tilt + foil shine. Writes CSS vars directly (no re-render),
+  // mouse only, and skipped when the user prefers reduced motion.
+  const onCardMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    if (!el || e.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    el.style.setProperty("--rx", `${((0.5 - py) * 8).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${((px - 0.5) * 10).toFixed(2)}deg`);
+    el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+  };
+  const onCardLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    ["--rx", "--ry", "--mx", "--my"].forEach((v) => el.style.removeProperty(v));
+  };
 
   useEffect(() => {
     let i = 0;
@@ -185,74 +206,167 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ── Character card ── */}
-          <div className="relative hidden lg:flex justify-center items-center opacity-0 animate-fadeUp delay-3">
-            {/* Rotating dashed diamond (ticks in steps, like a retro sprite) */}
-            <div
-              className="absolute w-[300px] h-[300px] rotate-45 border border-dashed border-black/15 dark:border-white/15 pointer-events-none"
-              aria-hidden
-            >
+          {/* ── Collectible player card ── */}
+          <div
+            className="relative hidden lg:flex justify-center opacity-0 animate-fadeUp delay-3"
+            style={{ perspective: "900px" }}
+            onPointerMove={onCardMove}
+            onPointerLeave={onCardLeave}
+          >
+            <style>{`
+              @keyframes hero-sheen {
+                0%   { transform: translateX(0) skewX(-18deg); opacity: 0; }
+                8%   { opacity: 1; }
+                62%  { opacity: 1; }
+                75%  { transform: translateX(300%) skewX(-18deg); opacity: 0; }
+                100% { transform: translateX(300%) skewX(-18deg); opacity: 0; }
+              }
+              .hero-sheen {
+                background: linear-gradient(
+                  90deg,
+                  transparent 0%,
+                  rgba(139, 92, 246, 0.10) 30%,
+                  rgba(255, 255, 255, 0.45) 48%,
+                  rgba(252, 211, 77, 0.28) 56%,
+                  rgba(139, 92, 246, 0.10) 70%,
+                  transparent 100%
+                );
+                animation: hero-sheen 4.5s ease-in-out 0.8s infinite;
+                will-change: transform, opacity;
+              }
+              @media (prefers-reduced-motion: reduce) {
+                .hero-sheen { animation: none; opacity: 0; }
+              }
+            `}</style>
+            <div className="relative w-[300px]">
+              {/* Ghost cards behind = a "deck" */}
               <div
-                className="w-full h-full border border-dashed border-violet-500/30 animate-spin-slow"
-                style={{ animationTimingFunction: "steps(48, end)" }}
+                aria-hidden
+                className="absolute inset-0 -translate-x-2 translate-y-2 -rotate-[3deg] border border-dashed border-amber-500/50 bg-amber-300/10 pointer-events-none"
               />
-            </div>
-
-            {/* Photo frame */}
-            <div className="relative w-[280px] h-[340px] pix-frame pix-bv pix-dr bg-white dark:bg-black overflow-hidden">
-              <Image
-                src="/my_image.jpg"
-                alt="Mehadi Hasan"
-                fill
-                sizes="280px"
-                className="object-cover object-top"
-                priority
+              <div
+                aria-hidden
+                className="absolute inset-0 translate-x-3.5 translate-y-3 rotate-[4deg] border border-dashed border-violet-500/40 bg-violet-500/[0.06] pointer-events-none"
               />
 
-              {/* Player tag */}
-              <span
-                className={`${press.className} absolute top-0 left-0 px-2.5 py-1.5 bg-amber-300 text-black text-[8px] leading-none`}
+              {/* The card */}
+              <div
+                ref={cardRef}
+                className="group relative pix-frame pix-bv pix-dr bg-white dark:bg-black p-3"
+                style={{
+                  transform:
+                    "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
+                  transition: "transform 140ms ease-out",
+                  willChange: "transform",
+                }}
               >
-                PLAYER 1
-              </span>
+                {/* Header */}
+                <div className="flex items-center justify-between mb-3">
+                  <span
+                    className={`${press.className} px-2 py-1.5 bg-amber-300 text-black text-[8px] leading-none`}
+                  >
+                    PLAYER 1
+                  </span>
+                  <span
+                    className={`${press.className} inline-flex items-center gap-1.5 text-[8px] leading-none text-black/60 dark:text-white/60`}
+                  >
+                    <span className="w-1.5 h-1.5 bg-emerald-500 animate-pulse" />
+                    ONLINE
+                  </span>
+                </div>
 
-              {/* Bottom name strip */}
-              <div className="absolute bottom-0 left-0 right-0 bg-white/90 dark:bg-black/85 backdrop-blur-sm border-t border-black/20 dark:border-white/20 px-5 py-3">
-                <p
-                  className={`${pixel.className} text-[15px] font-bold text-black dark:text-white leading-tight`}
+                {/* Photo window */}
+                <div className="relative h-[280px] overflow-hidden border border-black/20 dark:border-white/20">
+                  <Image
+                    src="/my_image.jpg"
+                    alt="Mehadi Hasan"
+                    fill
+                    sizes="276px"
+                    className="object-cover object-top"
+                    priority
+                  />
+
+                  {/* CRT scanlines */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      backgroundImage:
+                        "repeating-linear-gradient(0deg, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 3px)",
+                    }}
+                  />
+
+                  {/* Foil shine follows the cursor */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.28), transparent 50%), linear-gradient(115deg, transparent 35%, rgba(139,92,246,0.16) 48%, rgba(252,211,77,0.2) 56%, transparent 68%)",
+                    }}
+                  />
+
+                  {/* Viewfinder corners */}
+                  <span
+                    aria-hidden
+                    className="absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 border-amber-300"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute top-1.5 right-1.5 w-3 h-3 border-t-2 border-r-2 border-amber-300"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute bottom-1.5 left-1.5 w-3 h-3 border-b-2 border-l-2 border-amber-300"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 border-amber-300"
+                  />
+                </div>
+
+                {/* Name plate */}
+                <div className="mt-4">
+                  <p
+                    className={`${pixel.className} text-[22px] font-bold leading-none text-black dark:text-white [text-shadow:3px_3px_0_#fcd34d] dark:[text-shadow:3px_3px_0_#b45309]`}
+                  >
+                    Mehadi Hasan
+                  </p>
+                  <div className="mt-3 flex items-center gap-3">
+                    <span
+                      className={`${press.className} text-[8px] leading-none text-violet-600 dark:text-violet-300`}
+                    >
+                      FULL-STACK DEV
+                    </span>
+                    <div className="flex-1 pix-divider" />
+                    <span
+                      className={`${press.className} text-[8px] leading-none text-black/50 dark:text-white/50`}
+                    >
+                      DHAKA, BD
+                    </span>
+                  </div>
+                </div>
+
+                {/* Stack chips (same style as the project tags) */}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {stack.map((t) => (
+                    <span
+                      key={t}
+                      className="pix-frame pix-soft [--pix-b:1px] text-[10px] uppercase tracking-wider px-2 py-1 text-black/65 dark:text-white/65"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Always-on light sweep: slow, left -> right, then rests */}
+                <div
+                  aria-hidden
+                  className="absolute inset-0 overflow-hidden pointer-events-none"
                 >
-                  Mehadi Hasan
-                </p>
-                <p className="text-[11px] text-black/50 dark:text-white/50 mt-0.5">
-                  Full-stack Developer · Dhaka 🇧🇩
-                </p>
+                  <div className="hero-sheen absolute top-0 bottom-0 -left-1/2 w-1/2" />
+                </div>
               </div>
-            </div>
-
-            {/* Floating tech chips */}
-            <div
-              className={`${pixel.className} absolute -top-2 right-2 px-3.5 py-2 pix-frame pix-soft bg-white dark:bg-black text-[12px] font-semibold text-black dark:text-white animate-float`}
-              style={bob("0s")}
-            >
-              Next.js 16
-            </div>
-            <div
-              className={`${pixel.className} absolute bottom-14 -left-8 px-3.5 py-2 pix-frame pix-soft bg-white dark:bg-black text-[12px] font-semibold text-black dark:text-white animate-float`}
-              style={bob("1.5s")}
-            >
-              Supabase
-            </div>
-            <div
-              className={`${pixel.className} absolute top-1/2 -right-6 -translate-y-1/2 px-3.5 py-2 pix-frame pix-fill bg-violet-600 text-white text-[12px] font-semibold animate-float`}
-              style={bob("0.8s")}
-            >
-              TypeScript
-            </div>
-            <div
-              className={`${pixel.className} absolute -bottom-3 right-8 px-3.5 py-2 pix-frame bg-amber-300 text-black text-[12px] font-semibold animate-float`}
-              style={bob("2.2s")}
-            >
-              📍 Dhaka, BD
             </div>
           </div>
         </div>
