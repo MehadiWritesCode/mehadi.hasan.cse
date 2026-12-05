@@ -42,7 +42,7 @@ export const education: EducationItem[] = [
     // period: "2024 — Present", // TODO: add your real years if you want
     status: "Currently studying",
     gradeLabel: "CGPA",
-    grade: "3.59 / 4.00",
+    grade: ".... / 4.00",
     // coursework: ["Data Structures", "Algorithms", "Database Systems"],
   },
   {
