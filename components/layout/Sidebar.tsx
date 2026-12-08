@@ -41,7 +41,6 @@ import {
   LayoutGroup,
   type Variants,
 } from "framer-motion";
-import ThemeToggle from "./ThemeToggle";
 import PixelSprite from "../shared/PixelSprite";
 import { pixel, press } from "../shared/pixel-fonts";
 import { SidebarScene } from "../shared/SidebarScene";
@@ -139,7 +138,7 @@ const pixelSocialBtn =
 
 // Glass panels (logo / bottom) so the scene reads through them
 const PANEL =
-  "bg-[#05010f]/45 backdrop-blur-md border-fuchsia-500/25 shadow-[0_0_30px_rgba(217,70,239,0.08)]";
+  "bg-[#05010f]/85 border-fuchsia-500/25 shadow-[0_0_30px_rgba(217,70,239,0.08)]";
 
 function Brand({
   onClick,
@@ -248,7 +247,6 @@ export default function Sidebar() {
           className={`relative z-10 shrink-0 px-5 pt-7 pb-5 border-b ${PANEL} flex items-center justify-between gap-2`}
         >
           <Brand />
-          <ThemeToggle />
         </div>
 
         {/* Nav */}
@@ -343,11 +341,10 @@ export default function Sidebar() {
       </aside>
 
       {/* ─── MOBILE TOP BAR ───────────────────────────────────────────── */}
-      <div className="dark lg:hidden fixed top-0 left-0 right-0 z-50 bg-[#05010f]/90 backdrop-blur-md text-white">
+      <div className="dark lg:hidden fixed top-0 left-0 right-0 z-50 bg-[#05010f]/90 text-white">
         <div className="flex items-center justify-between px-5 py-3">
           <Brand compact />
           <div className="flex items-center gap-3 flex-shrink-0 ml-3">
-            <ThemeToggle />
             <motion.button
               onClick={() => setOpen(!open)}
               aria-label={open ? "Close menu" : "Open menu"}
@@ -408,7 +405,6 @@ export default function Sidebar() {
             >
               <Brand compact onClick={() => setOpen(false)} />
               <div className="flex items-center gap-3">
-                <ThemeToggle />
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
@@ -437,7 +433,7 @@ export default function Sidebar() {
                         setActive(label);
                         setOpen(false);
                       }}
-                      className={`${pixel.className} relative isolate flex items-center gap-4 px-5 py-3 text-lg font-semibold uppercase tracking-wide pix-frame pix-soft pix-bv pix-press bg-black/55 backdrop-blur-sm ${
+                      className={`${pixel.className} relative isolate flex items-center gap-4 px-5 py-3 text-lg font-semibold uppercase tracking-wide pix-frame pix-soft pix-bv pix-press bg-black/80 ${
                         active === label ? "text-white" : "text-white/80"
                       }`}
                     >

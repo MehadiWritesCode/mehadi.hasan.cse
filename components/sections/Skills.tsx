@@ -449,7 +449,7 @@ export default function Skills() {
 
           {/* Sticky tab bar (sits below the fixed mobile top bar) */}
           <div
-            className="sticky top-[61px] lg:top-0 z-20 bg-[#05010f]/55 backdrop-blur-md border-b border-violet-500/30 mb-10 -mx-5 sm:-mx-8 lg:-mx-16 px-5 sm:px-8 lg:px-16"
+            className="sticky top-[61px] lg:top-0 z-20 bg-[#05010f]/85 border-b border-violet-500/30 mb-10 -mx-5 sm:-mx-8 lg:-mx-16 px-5 sm:px-8 lg:px-16"
             style={{ transform: "translateZ(0)" }}
           >
             <nav
@@ -534,7 +534,7 @@ export default function Skills() {
           </div>
 
           {/* Marquee badge strip */}
-          <div className="overflow-hidden border-y border-violet-500/25 py-4 bg-black/40 backdrop-blur-sm">
+          <div className="overflow-hidden border-y border-violet-500/25 py-4 bg-black/40">
             <div className="flex animate-marquee gap-3 w-max">
               {[...badges, ...badges].map((b, i) => (
                 <span

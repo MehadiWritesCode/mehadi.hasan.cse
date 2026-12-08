@@ -12,7 +12,6 @@
 
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import CursorSparkle from "@/components/shared/CursorSparkle";
 
 export const metadata: Metadata = {
@@ -62,7 +61,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://mehadi-hasan-cse.netlify.app" },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
     title: "Mehadi Hasan",
   },
   icons: {
@@ -77,10 +76,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  themeColor: "#000000",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -91,20 +88,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className="antialiased bg-white dark:bg-black"
-        suppressHydrationWarning
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-          <CursorSparkle />
-        </ThemeProvider>
+    <html lang="en" className="dark">
+      <body className="antialiased bg-black text-white">
+        {children}
+        <CursorSparkle />
       </body>
     </html>
   );

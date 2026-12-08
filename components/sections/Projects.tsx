@@ -30,7 +30,7 @@ const iconBtn =
 // Glass card: the city reads through, a light blur keeps the text calm.
 // Tint is deep blue so the sky-city colours stay bright behind it.
 const CARD =
-  "group relative pix-frame pix-soft pix-bv pix-hot pix-lift bg-[#0b1252]/40 backdrop-blur-[6px] backdrop-saturate-150 p-5 sm:p-7";
+  "group relative pix-frame pix-soft pix-bv pix-hot pix-lift bg-[#0b1252]/75 p-5 sm:p-7";
 // Text sits on a see-through surface, so give it a soft dark halo
 const SHADOW = "[text-shadow:0_1px_8px_rgba(0,0,0,0.85)]";
 
@@ -146,7 +146,7 @@ export default function Projects() {
         <div
           role="tablist"
           aria-label="Project categories"
-          className="flex gap-2 sm:gap-3 mb-8 sm:mb-10 overflow-x-auto max-w-full py-2 px-3 bg-[#05010f]/55 backdrop-blur-md border-y border-violet-500/25"
+          className="flex gap-2 sm:gap-3 mb-8 sm:mb-10 overflow-x-auto max-w-full py-2 px-3 bg-[#05010f]/85 border-y border-violet-500/25"
           style={{ scrollbarWidth: "none" }}
         >
           {TABS.map((tab) => (
@@ -183,7 +183,7 @@ export default function Projects() {
 
         {/* Grid */}
         {filtered.length === 0 ? (
-          <div className="pix-frame pix-soft py-14 text-center mx-[2px] bg-[#0b1252]/40 backdrop-blur-[4px]">
+          <div className="pix-frame pix-soft py-14 text-center mx-[2px] bg-[#0b1252]/75">
             <p
               className={`${press.className} text-[10px] leading-none text-white/60`}
             >

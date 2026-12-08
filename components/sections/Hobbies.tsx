@@ -401,7 +401,7 @@ function Card({
         className={`group h-full mx-[2px] p-5 sm:p-7 flex flex-col gap-5 pix-frame pix-lift ${
           featured
             ? "pix-fill pix-dr-amber"
-            : "pix-soft pix-bv pix-hot bg-[#0b1252]/35 backdrop-blur-md"
+            : "pix-soft pix-bv pix-hot bg-[#0b1252]/75"
         }`}
       >
         {children}
@@ -536,7 +536,7 @@ export default function Hobbies() {
                 {TOURS.map((t) => (
                   <span
                     key={t.label}
-                    className="inline-flex items-center gap-2 mx-[1px] px-3 py-1.5 pix-frame pix-soft pix-hover-line [--pix-b:1px] bg-[#0b1252]/45 backdrop-blur-sm text-[12px] font-medium text-white/75 hover:text-white"
+                    className="inline-flex items-center gap-2 mx-[1px] px-3 py-1.5 pix-frame pix-soft pix-hover-line [--pix-b:1px] bg-[#0b1252]/75 text-[12px] font-medium text-white/75 hover:text-white"
                   >
                     {t.label}
                     <span
@@ -589,7 +589,7 @@ export default function Hobbies() {
 
         {/* Bottom note — dialogue box */}
         <motion.div variants={item} className="mt-12">
-          <div className="relative mx-[2px] pix-frame pix-bv bg-[#0b1252]/35 backdrop-blur-md p-5 pt-7 pb-8">
+          <div className="relative mx-[2px] pix-frame pix-bv bg-[#0b1252]/75 p-5 pt-7 pb-8">
             <span
               className={`${press.className} absolute -top-[9px] left-4 px-2 py-1 bg-amber-300 text-black text-[9px] leading-none`}
             >

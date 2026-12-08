@@ -170,7 +170,7 @@ export default async function ProjectPage({
       />
 
       {/* Top bar */}
-      <header className="relative z-10 border-b border-black/10 dark:border-white/10 bg-white/80 dark:bg-black/80 backdrop-blur">
+      <header className="relative z-10 border-b border-black/10 dark:border-white/10 bg-white/80 dark:bg-black/80">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <Link
             href="/#projects"

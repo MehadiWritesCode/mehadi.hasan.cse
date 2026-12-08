@@ -278,7 +278,7 @@ export default function Achievements() {
           </div>
 
           {/* HUD */}
-          <div className="relative pix-frame pix-soft pix-bv bg-[#12041f]/55 backdrop-blur-md px-5 py-4 pt-5 min-w-[220px]">
+          <div className="relative pix-frame pix-soft pix-bv bg-[#12041f]/80 px-5 py-4 pt-5 min-w-[220px]">
             <span
               className={`${press.className} absolute -top-[7px] left-3 px-2 bg-[#12041f] text-[8px] leading-none text-pink-400`}
             >
@@ -328,7 +328,7 @@ export default function Achievements() {
               <li
                 key={a.title}
                 style={{ "--glow": tier.rgb } as CSSProperties}
-                className={`group relative overflow-hidden pix-frame pix-bv pix-hot pix-lift bg-[#12041f]/50 backdrop-blur-md p-5 pt-8 transition-shadow duration-300 hover:[box-shadow:0_0_30px_rgba(var(--glow),0.4)] ${
+                className={`group relative overflow-hidden pix-frame pix-bv pix-hot pix-lift bg-[#12041f]/80 p-5 pt-8 transition-shadow duration-300 hover:[box-shadow:0_0_30px_rgba(var(--glow),0.4)] ${
                   featured ? "sm:col-span-2 sm:p-7 sm:pt-9" : ""
                 }`}
               >

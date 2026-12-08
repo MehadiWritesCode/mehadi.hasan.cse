@@ -15,7 +15,6 @@ import Link from "next/link";
 import { ArrowLeft, Home } from "lucide-react";
 import { pixel, press } from "@/components/shared/pixel-fonts";
 import PixelSprite from "@/components/shared/PixelSprite";
-import ThemeToggle from "@/components/layout/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "404 — Game Over",
@@ -36,9 +35,7 @@ export default function NotFound() {
         }}
       />
 
-      <div className="fixed top-4 right-4 z-10">
-        <ThemeToggle />
-      </div>
+      <div className="fixed top-4 right-4 z-10"></div>
 
       <div className="relative w-full max-w-xl text-center">
         {/* lives: all empty */}

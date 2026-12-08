@@ -49,7 +49,7 @@ const BAR_BLOCKS = 10;
 // Card surface: glass, so the castle and moon read through at the edges while
 // text stays on a calm, dark-purple base. Current level gets a warmer tint.
 const CARD_BASE =
-  "relative pix-frame pix-bv pix-dr p-5 pt-8 sm:p-6 sm:pt-8 backdrop-blur-[4px] backdrop-saturate-150";
+  "relative pix-frame pix-bv pix-dr p-5 pt-8 sm:p-6 sm:pt-8";
 const CARD_DONE = "bg-[#0a0218]/40";
 const CARD_NOW = "bg-fuchsia-950/35 shadow-[0_0_40px_rgba(255,61,154,0.28)]";
 
@@ -139,7 +139,7 @@ export default function Education() {
 
         {/* Quest log HUD */}
         <div
-          className="relative inline-flex items-center gap-4 mx-[2px] mb-12 pix-frame pix-soft pix-bv bg-black/70 backdrop-blur-sm px-4 pt-5 pb-3.5"
+          className="relative inline-flex items-center gap-4 mx-[2px] mb-12 pix-frame pix-soft pix-bv bg-black/85 px-4 pt-5 pb-3.5"
           role="img"
           aria-label={`${cleared} of ${levels} levels cleared`}
         >

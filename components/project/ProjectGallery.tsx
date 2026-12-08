@@ -13,10 +13,16 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { press } from "../shared/pixel-fonts";
+import sizes from "@/lib/shot-sizes.json";
 
 type Shot = { src: string; alt: string };
+
+const dims = sizes as Record<string, { width: number; height: number }>;
+const FALLBACK = { width: 1920, height: 1080 };
+const dimOf = (src: string) => dims[src] ?? FALLBACK;
 
 /** Screenshot grid with a click-to-enlarge viewer. Missing images are hidden. */
 export default function ProjectGallery({ shots }: { shots: Shot[] }) {
@@ -63,6 +69,7 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
         {shots.map((s) => {
           if (failed.has(s.src)) return null;
           const i = visible.findIndex((v) => v.src === s.src);
+          const { width, height } = dimOf(s.src);
           return (
             <figure
               key={s.src}
@@ -77,13 +84,16 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
                 aria-label={`Enlarge screenshot ${i + 1}`}
                 className="block w-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={s.src}
                   alt={s.alt}
+                  width={width}
+                  height={height}
+                  sizes="(min-width: 640px) 50vw, 100vw"
                   loading="lazy"
                   onError={() => setFailed((f) => new Set(f).add(s.src))}
-                  className="w-full h-auto block"
+                  style={{ width: "100%", height: "auto" }}
+                  className="block"
                 />
               </button>
             </figure>
@@ -136,12 +146,16 @@ export default function ProjectGallery({ shots }: { shots: Shot[] }) {
             </>
           )}
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={current.src}
             alt={current.alt}
+            width={dimOf(current.src).width}
+            height={dimOf(current.src).height}
+            sizes="100vw"
+            priority
             onClick={(e) => e.stopPropagation()}
-            className="max-w-full max-h-[78vh] w-auto h-auto object-contain bg-white"
+            style={{ width: "auto", height: "auto" }}
+            className="max-w-full max-h-[78vh] object-contain bg-white"
           />
           <p
             onClick={(e) => e.stopPropagation()}

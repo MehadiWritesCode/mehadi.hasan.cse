@@ -17,7 +17,6 @@ import Link from "next/link";
 import { Home, RotateCcw } from "lucide-react";
 import { pixel, press } from "@/components/shared/pixel-fonts";
 import PixelSprite from "@/components/shared/PixelSprite";
-import ThemeToggle from "@/components/layout/ThemeToggle";
 
 export default function Error({
   error,
@@ -42,9 +41,7 @@ export default function Error({
         }}
       />
 
-      <div className="fixed top-4 right-4 z-10">
-        <ThemeToggle />
-      </div>
+      <div className="fixed top-4 right-4 z-10"></div>
 
       <div className="relative w-full max-w-xl text-center" role="alert">
         {/* lives: one left, you can still continue */}

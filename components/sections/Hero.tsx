@@ -389,7 +389,7 @@ export default function Hero() {
           {/* ── Text ── */}
           <div>
             {/* Status badge */}
-            <div className="inline-flex items-center gap-3 px-4 py-2.5 mx-[2px] mb-10 pix-frame pix-soft bg-black/70 backdrop-blur-sm opacity-0 animate-fadeUp delay-1">
+            <div className="inline-flex items-center gap-3 px-4 py-2.5 mx-[2px] mb-10 pix-frame pix-soft bg-black/85 opacity-0 animate-fadeUp delay-1">
               <span className="w-2 h-2 bg-emerald-500 animate-pulse flex-shrink-0" />
               <span
                 className={`${press.className} text-[9px] leading-none text-white/70`}
@@ -432,7 +432,7 @@ export default function Hero() {
               <Link
                 href="/resume.pdf"
                 download="Mehadi-Hasan-CV.pdf"
-                className={`${pixel.className} inline-flex items-center gap-2 mx-[2px] px-6 py-3 text-base font-semibold uppercase tracking-wide pix-frame pix-soft pix-bv pix-hot pix-amber pix-press bg-black/70 backdrop-blur-sm text-white`}
+                className={`${pixel.className} inline-flex items-center gap-2 mx-[2px] px-6 py-3 text-base font-semibold uppercase tracking-wide pix-frame pix-soft pix-bv pix-hot pix-amber pix-press bg-black/85 text-white`}
               >
                 <Download size={16} strokeWidth={2.5} />
                 Download CV
@@ -440,7 +440,7 @@ export default function Hero() {
             </div>
 
             {/* Stats HUD */}
-            <div className="relative flex w-[calc(100%-4px)] sm:w-auto sm:inline-flex mx-[2px] mt-2 pix-frame pix-soft pix-bv bg-black/70 backdrop-blur-sm opacity-0 animate-fadeUp delay-6">
+            <div className="relative flex w-[calc(100%-4px)] sm:w-auto sm:inline-flex mx-[2px] mt-2 pix-frame pix-soft pix-bv bg-black/85 opacity-0 animate-fadeUp delay-6">
               <span
                 className={`${press.className} absolute -top-[7px] left-3 px-2 bg-black text-[8px] leading-none text-violet-300`}
               >

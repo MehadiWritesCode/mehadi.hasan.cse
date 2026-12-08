@@ -107,7 +107,7 @@ export default function About({ theme = "blackhole" }: { theme?: AboutTheme }) {
             </div>
 
             {/* Player card */}
-            <div className="relative mt-11 pix-frame pix-bv pix-dr bg-black/70 backdrop-blur-sm p-5 pt-7">
+            <div className="relative mt-11 pix-frame pix-bv pix-dr bg-black/85 p-5 pt-7">
               <span
                 className={`${press.className} absolute -top-[7px] left-4 px-2 bg-black text-[9px] leading-none ${a.text}`}
               >
@@ -178,7 +178,7 @@ export default function About({ theme = "blackhole" }: { theme?: AboutTheme }) {
               {hobbies.map(({ icon: Icon, label }, i) => (
                 <li
                   key={label}
-                  className="group relative pix-frame pix-soft pix-bv pix-hot pix-lift bg-black/70 backdrop-blur-sm flex flex-col items-center gap-2.5 pt-7 pb-4 px-2 cursor-default"
+                  className="group relative pix-frame pix-soft pix-bv pix-hot pix-lift bg-black/85 flex flex-col items-center gap-2.5 pt-7 pb-4 px-2 cursor-default"
                 >
                   <span
                     aria-hidden
@@ -201,7 +201,7 @@ export default function About({ theme = "blackhole" }: { theme?: AboutTheme }) {
             </ul>
 
             {/* Dialogue box */}
-            <figure className="relative mt-12 pix-frame pix-bv bg-black/70 backdrop-blur-sm p-5 pt-6 pb-7">
+            <figure className="relative mt-12 pix-frame pix-bv bg-black/85 p-5 pt-6 pb-7">
               <figcaption
                 className={`${press.className} absolute -top-[9px] left-4 px-2 py-1 bg-amber-300 text-black text-[9px] leading-none`}
               >

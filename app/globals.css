@@ -77,10 +77,6 @@
 }
 
 html {
-  background-color: #fff;
-}
-/* .dark class lives ON <html>, so this must be html.dark (not ".dark html") */
-html.dark {
   background-color: #000;
 }
 
