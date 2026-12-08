@@ -21,16 +21,16 @@ import { GithubIcon } from "../../utils/project.utils";
 import { pixel, press, clear } from "../shared/pixel-fonts";
 import PixelSprite from "../shared/PixelSprite";
 import RepoLink from "../project/RepoLink";
-import { CityScene } from "../shared/CityScene";
+import { SkyCityScene } from "../shared/SkyCityScene";
 
 // Small square icon button (GitHub / live link): amber fill on hover
 const iconBtn =
   "w-8 h-8 flex items-center justify-center pix-frame pix-soft pix-hover-line pix-amber pix-press bg-white dark:bg-black text-black/60 dark:text-white/60 outline-none focus-visible:ring-2 focus-visible:ring-violet-500";
 
 // Glass card: the city reads through, a light blur keeps the text calm.
-// Tint is dark purple (not pure black) so the neon glow stays colourful.
+// Tint is deep blue so the sky-city colours stay bright behind it.
 const CARD =
-  "group relative pix-frame pix-soft pix-bv pix-hot pix-lift bg-[#0a0218]/65 backdrop-blur-[6px] backdrop-saturate-150 p-5 sm:p-7";
+  "group relative pix-frame pix-soft pix-bv pix-hot pix-lift bg-[#0b1252]/40 backdrop-blur-[6px] backdrop-saturate-150 p-5 sm:p-7";
 // Text sits on a see-through surface, so give it a soft dark halo
 const SHADOW = "[text-shadow:0_1px_8px_rgba(0,0,0,0.85)]";
 
@@ -78,9 +78,9 @@ export default function Projects() {
     // to the viewport while the section scrolls.
     <section
       id="projects"
-      className="dark lg:ml-[240px] pt-20 pb-16 relative overflow-clip bg-[#02000a] min-h-[320px]"
+      className="dark lg:ml-[240px] pt-20 pb-16 relative overflow-clip bg-[#0a1260] min-h-[320px]"
     >
-      <CityScene />
+      <SkyCityScene />
 
       {/* Chapter break */}
       <div className="absolute top-0 inset-x-0 h-2 pix-dither pointer-events-none" />
@@ -183,7 +183,7 @@ export default function Projects() {
 
         {/* Grid */}
         {filtered.length === 0 ? (
-          <div className="pix-frame pix-soft py-14 text-center mx-[2px] bg-[#0a0218]/50 backdrop-blur-[4px]">
+          <div className="pix-frame pix-soft py-14 text-center mx-[2px] bg-[#0b1252]/40 backdrop-blur-[4px]">
             <p
               className={`${press.className} text-[10px] leading-none text-white/60`}
             >
