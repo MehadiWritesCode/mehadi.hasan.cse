@@ -19,7 +19,6 @@ import { projects } from "@/data/project.data";
 import { projectDetails } from "@/data/project.details";
 import { GithubIcon } from "@/utils/project.utils";
 import { pixel, press, clear } from "@/components/shared/pixel-fonts";
-import ThemeToggle from "@/components/layout/ThemeToggle";
 import ProjectGallery from "@/components/project/ProjectGallery";
 import ReadingProgress from "@/components/project/ReadingProgress";
 import TocNav from "@/components/project/TocNav";
@@ -186,7 +185,6 @@ export default async function ProjectPage({
               {String(idx + 1).padStart(2, "0")} /{" "}
               {String(cased.length).padStart(2, "0")}
             </span>
-            <ThemeToggle />
           </div>
         </div>
       </header>

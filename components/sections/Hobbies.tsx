@@ -32,7 +32,7 @@ import {
 } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { Film, Gamepad2, Compass, BookOpen } from "lucide-react";
-import { itemVariants } from "@/ui/animation";
+import { itemVariants } from "@/components/ui/animation";
 import { pixel, press } from "../shared/pixel-fonts";
 import PixelSprite from "../shared/PixelSprite";
 import { RAIN_A, RAIN_B, CITY_CSS, rng } from "../shared/CyberCity";

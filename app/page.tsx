@@ -19,7 +19,7 @@ import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
 import Sidebar from "@/components/layout/Sidebar";
 import Hobbies from "@/components/sections/Hobbies";
-import SectionWrapper from "@/ui/SectionWrapper";
+import SectionWrapper from "@/components/ui/SectionWrapper";
 import RabbitHoles from "@/components/sections/RabbitHoles";
 import FootballPet from "@/components/shared/FootballPet";
 import Education from "@/components/sections/Education";
